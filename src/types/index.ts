@@ -234,6 +234,7 @@ export type TeamMember = {
   department: TeamDepartment;
   bio: LocalizedText;
   linkedIn?: string;
+  imageUrl?: string;
   order: number;
   accent: string;
 };

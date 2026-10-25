@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardCheck, Package, Search } from "lucide-react";
+import { ClipboardCheck, LockKeyhole, MessageCircle, Package, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
@@ -29,15 +29,21 @@ export function ProductOrderCta({ productSlug, primaryLabel, secondaryLabel }: P
 
   return (
     <div className="space-y-3">
-      <Button size="lg" className="w-full" onClick={handleOrder}>
-        <Package aria-hidden="true" className="size-4" />
-        {primaryLabel}
-      </Button>
-      <Button size="lg" variant="outline" className="w-full" onClick={() => router.push("/contact")}>
-        {secondaryLabel}
-      </Button>
+      <div className="grid gap-3 sm:grid-cols-[1.35fr_1fr]">
+        <Button size="lg" className="min-h-14 w-full rounded-2xl" onClick={handleOrder}>
+          <Package aria-hidden="true" className="size-4" />
+          {primaryLabel}
+        </Button>
+        <Button size="lg" variant="outline" className="min-h-14 w-full rounded-2xl" onClick={() => router.push("/contact")}>
+          <MessageCircle aria-hidden="true" className="size-4" />
+          {secondaryLabel}
+        </Button>
+      </div>
       {!isAuthenticated && (
-        <p className="text-center text-xs leading-6 text-muted">{products("loginHint")}</p>
+        <p className="flex items-center justify-center gap-1.5 text-center text-xs leading-6 text-muted">
+          <LockKeyhole aria-hidden="true" className="size-3.5" />
+          {products("loginHint")}
+        </p>
       )}
     </div>
   );

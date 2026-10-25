@@ -22,20 +22,24 @@ export function RelatedProducts({ products, locale }: RelatedProductsProps) {
   if (products.length === 0) return null;
 
   return (
-    <section className="border-t bg-surface py-12 sm:py-14">
+    <section className="border-t bg-surface py-14 sm:py-16">
       <div className="container-shell">
         <div className="flex items-end justify-between gap-4">
-          <SectionHeading title={t("relatedTitle")} description={t("relatedDescription")} />
+          <SectionHeading
+            eyebrow={t("relatedDescription")}
+            title={t("relatedTitle")}
+            eyebrowClassName="pd-eyebrow"
+          />
           <Link
             href="/products"
-            className="hidden shrink-0 items-center gap-2 text-sm font-bold text-brand-red hover:text-brand-red-dark sm:inline-flex"
+            className="group hidden shrink-0 items-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-extrabold text-brand-navy transition hover:border-brand-red hover:bg-brand-red hover:text-white sm:inline-flex"
           >
             {t("viewAll")}
             <Arrow aria-hidden="true" className="size-4" />
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <ProductCard key={product.slug} product={product} locale={locale} variant="compact" />
           ))}

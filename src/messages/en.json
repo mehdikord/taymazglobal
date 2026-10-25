@@ -298,8 +298,43 @@
     "timelineTitle": "Growth timeline",
     "timelineDescription": "Key milestones in Taymaz history.",
     "geographyTitle": "Geographic presence",
-    "geographyDescription": "Offices in Istanbul, Tehran, Dubai and Moscow — plus partners in 40+ countries.",
-    "officesCount": "offices"
+    "geographyDescription": "Our offices sit at the heart of the region's trade routes, backed by a partner network in 40+ countries.",
+    "officesCount": "offices",
+    "storyEyebrow": "From 2010 to today",
+    "storyLead": "We build <hl>bridges between businesses</hl> and global markets.",
+    "storyBody": "We started with a small office in Istanbul. Today a multilingual team manages every step from sourcing to delivery with precision, transparency and accountability. To us, every shipment is a commitment — not just an order.",
+    "storyPillars": {
+      "sourcing": "Sourcing",
+      "trade": "Export & import",
+      "customs": "Customs clearance",
+      "logistics": "International logistics"
+    },
+    "storySince": "Since",
+    "storyFounded": "Founded in Istanbul",
+    "statYears": "Years of experience",
+    "statOffices": "Active offices",
+    "statCountries": "Partner countries",
+    "statLanguages": "Working languages",
+    "teamEyebrow": "The people behind every shipment",
+    "teamTitle": "Taymaz Global team",
+    "teamDescription": "Specialists in leadership, sales, customs, operations and logistics who guide your trade path from the first call to final delivery.",
+    "teamMembers": "Team members",
+    "teamDepartments": "Departments",
+    "teamViewAll": "Meet the full team",
+    "teamJoinTitle": "One team, four languages, one goal",
+    "teamJoinText": "Talk directly with the specialist behind your project.",
+    "teamFeatured": "Leadership",
+    "valuesEyebrow": "Our principles",
+    "valuesPledge": "Our pledge",
+    "timelineEyebrow": "Milestones",
+    "timelineNow": "Today",
+    "timelineNowTitle": "An active multi-country network",
+    "timelineNowDescription": "Regional offices and trusted partners for sourcing, export and logistics projects.",
+    "geographyEyebrow": "Our network",
+    "geographyHq": "Head office",
+    "geographyBranch": "Regional office",
+    "geographyPartners": "Partner countries",
+    "geographyLive": "Network live"
   },
   "Contact": {
     "metaTitle": "Contact",
@@ -442,7 +477,62 @@
     "orderEyebrow": "Order",
     "orderTitle": "Submit order request",
     "orderDescription": "Enter contact and destination details to register your request.",
-    "orderBreadcrumb": "Order"
+    "orderBreadcrumb": "Order",
+    "keySpecs": "Key specifications",
+    "priceNote": "Final price depends on volume, destination and delivery terms.",
+    "priceCaption": "Indicative price",
+    "showcaseVerified": "Verified supply",
+    "showcaseWorldwide": "Worldwide delivery",
+    "trust": {
+      "quality": "Pre-shipment QC",
+      "suppliers": "Verified suppliers",
+      "tracking": "Live tracking"
+    },
+    "overviewEyebrow": "Overview",
+    "overviewTitle": "Product details",
+    "specsDescription": "Technical data provided by our suppliers. Custom specifications are available on request.",
+    "specsEmpty": "Detailed specifications are shared with your quotation.",
+    "includedEyebrow": "Every order includes",
+    "includedTitle": "End-to-end supply, handled for you",
+    "included": {
+      "sourcing": {
+        "title": "Sourcing & negotiation",
+        "text": "We shortlist vetted suppliers and negotiate price and terms."
+      },
+      "inspection": {
+        "title": "Quality inspection",
+        "text": "Samples and cargo are checked before anything leaves the factory."
+      },
+      "documents": {
+        "title": "Customs & documents",
+        "text": "Export, origin and customs paperwork prepared by our team."
+      },
+      "logistics": {
+        "title": "Door-to-door logistics",
+        "text": "Sea, road, rail or air freight with live status updates."
+      }
+    },
+    "processEyebrow": "How ordering works",
+    "processTitle": "From request to delivery in four steps",
+    "process": {
+      "request": {
+        "title": "Submit a request",
+        "text": "Tell us quantity, destination and any specification needs."
+      },
+      "quote": {
+        "title": "Receive a quotation",
+        "text": "Get pricing, lead time and delivery terms from a specialist."
+      },
+      "contract": {
+        "title": "Confirm & inspect",
+        "text": "Sign off the order; production and QC are scheduled."
+      },
+      "delivery": {
+        "title": "Ship & track",
+        "text": "Follow your cargo with a tracking code until it arrives."
+      }
+    },
+    "stepLabel": "Step"
   },
   "Order": {
     "productLabel": "Product",
@@ -537,7 +627,24 @@
     "openGallery": "Enlarge",
     "relatedTitle": "Related projects",
     "relatedDescription": "Similar case studies",
-    "similarCta": "I want a similar project"
+    "similarCta": "I want a similar project",
+    "caseLabel": "Case study",
+    "dossierTitle": "Project file",
+    "dossierMarket": "Market",
+    "dossierService": "Service",
+    "dossierYear": "Year",
+    "dossierRoute": "Route",
+    "dossierStatus": "Status",
+    "statusDelivered": "Successfully delivered",
+    "metricYear": "Project year",
+    "storyEyebrow": "How we did it",
+    "stepLabel": "Step",
+    "resultEyebrow": "The result",
+    "serviceUsed": "Service behind this project",
+    "viewService": "View service",
+    "galleryEyebrow": "On the ground",
+    "similarTitle": "Have a similar project in mind?",
+    "similarText": "Share your route and cargo — we will plan it end to end."
   },
   "Team": {
     "metaTitle": "Team",

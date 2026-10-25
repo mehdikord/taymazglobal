@@ -16,6 +16,7 @@ function mapTeamMember(
     id: { toString(): string };
     department: TeamDepartment;
     accent: string | null;
+    imagePath: string | null;
     linkedinUrl: string | null;
     sortOrder: number;
     translations: TranslationRow[];
@@ -28,6 +29,7 @@ function mapTeamMember(
     department: member.department,
     bio: fromRows(member.translations, (row) => row.bio ?? ""),
     linkedIn: member.linkedinUrl ?? undefined,
+    imageUrl: member.imagePath ?? undefined,
     order: member.sortOrder,
     accent: member.accent ?? "#123977",
   };

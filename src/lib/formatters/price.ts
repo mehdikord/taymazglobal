@@ -1,13 +1,15 @@
 import type { AppLocale } from "@/i18n/routing";
-import { getLocalizedText } from "@/lib/i18n/get-localized-text";
 import type { Product } from "@/types";
 
-export function formatProductPrice(
+type PriceLabels = { inquiry: string; from: string; perUnit: string };
+
+/** Price split into display parts: `value` is the amount (or the inquiry label), `prefix`/`suffix` are the surrounding words. */
+export function formatProductPriceParts(
   product: Product,
   locale: AppLocale,
-  labels: { inquiry: string; from: string; perUnit: string },
-): string {
-  if (product.priceType === "inquiry") return labels.inquiry;
+  labels: PriceLabels,
+): { value: string; prefix?: string; suffix?: string; isInquiry: boolean } {
+  if (product.priceType === "inquiry") return { value: labels.inquiry, isInquiry: true };
 
   const formatter = new Intl.NumberFormat(locale === "fa" ? "fa-IR" : locale, {
     style: "currency",
@@ -16,12 +18,17 @@ export function formatProductPrice(
   });
 
   if (product.priceType === "fixed" && product.price) {
-    return `${formatter.format(product.price)} ${labels.perUnit}`;
+    return { value: formatter.format(product.price), suffix: labels.perUnit, isInquiry: false };
   }
 
   if (product.priceType === "range" && product.price && product.priceMax) {
-    return `${labels.from} ${formatter.format(product.price)} – ${formatter.format(product.priceMax)}`;
+    return { value: `${formatter.format(product.price)} – ${formatter.format(product.priceMax)}`, prefix: labels.from, isInquiry: false };
   }
 
-  return labels.inquiry;
+  return { value: labels.inquiry, isInquiry: true };
+}
+
+export function formatProductPrice(product: Product, locale: AppLocale, labels: PriceLabels): string {
+  const { value, prefix, suffix } = formatProductPriceParts(product, locale, labels);
+  return [prefix, value, suffix].filter(Boolean).join(" ");
 }

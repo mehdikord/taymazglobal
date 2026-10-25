@@ -91,7 +91,7 @@ export async function SiteFooter({ settings, offices = [] }: SiteFooterProps) {
         <div className="grid gap-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <SiteLogo className="[&>span:last-child]:text-white" />
+            <SiteLogo variant="footer" />
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">{footer("tagline")}</p>
             <p className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-slate-400">
               <span className="footer-live-dot" />

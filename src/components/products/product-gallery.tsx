@@ -2,7 +2,7 @@
 
 import { Play } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { getLocalizedText } from "@/lib/i18n/get-localized-text";
 import type { AppLocale } from "@/i18n/routing";
@@ -13,46 +13,54 @@ type ProductGalleryProps = {
   media: ProductMedia[];
   locale: AppLocale;
   videoLabel: string;
+  /** Rendered instead of the gallery when the product has no media. */
+  fallback?: ReactNode;
 };
 
-export function ProductGallery({ media, locale, videoLabel }: ProductGalleryProps) {
+export function ProductGallery({ media, locale, videoLabel, fallback = null }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = media[activeIndex] ?? media[0];
 
-  if (!active) return null;
+  if (!active) return <>{fallback}</>;
 
   return (
-    <div className="space-y-4">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border shadow-[var(--shadow-card)]">
+    <div className="space-y-3">
+      <div className="pd-frame relative aspect-[4/3] overflow-hidden">
         {active.imageUrl ? (
           <Image
+            key={active.id}
             src={active.imageUrl}
             alt={getLocalizedText(active.alt, locale)}
             fill
             priority
             sizes="(min-width: 1024px) 52vw, 100vw"
-            className="object-cover"
+            className="pd-frame-image object-cover"
           />
         ) : (
-          <>
-            <div className={cn("absolute inset-0 bg-gradient-to-br", active.gradient)} />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.3),transparent_55%)]" />
-          </>
+          <div className="absolute inset-0" style={{ background: active.gradient }} />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/45 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/40 via-transparent to-transparent" />
 
         {active.type === "video" && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex size-16 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-xl backdrop-blur-sm">
+            <div className="flex size-18 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-xl backdrop-blur-sm">
               <Play aria-hidden="true" className="ms-0.5 size-7 fill-current" />
             </div>
             <span className="sr-only">{videoLabel}</span>
           </div>
         )}
 
-        <div className="absolute bottom-4 start-4 end-4 rounded-xl bg-white/10 p-3 text-sm font-medium text-white backdrop-blur-md">
-          {getLocalizedText(active.alt, locale)}
-        </div>
+        {media.length > 1 && (
+          <span className="absolute end-4 top-4 rounded-full bg-brand-navy/60 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-md">
+            {activeIndex + 1} / {media.length}
+          </span>
+        )}
+
+        {getLocalizedText(active.alt, locale) && (
+          <div className="absolute bottom-4 start-4 end-4 rounded-xl bg-white/10 p-3 text-sm font-medium text-white backdrop-blur-md">
+            {getLocalizedText(active.alt, locale)}
+          </div>
+        )}
       </div>
 
       {media.length > 1 && (
@@ -63,24 +71,18 @@ export function ProductGallery({ media, locale, videoLabel }: ProductGalleryProp
               type="button"
               onClick={() => setActiveIndex(index)}
               className={cn(
-                "relative size-20 shrink-0 overflow-hidden rounded-xl border-2 transition-all",
+                "relative size-20 shrink-0 overflow-hidden rounded-2xl border-2 transition-all",
                 index === activeIndex
                   ? "border-brand-red shadow-[0_8px_24px_-8px_rgba(252,20,34,0.5)]"
-                  : "border-transparent opacity-70 hover:opacity-100",
+                  : "border-transparent opacity-60 hover:opacity-100",
               )}
               aria-label={getLocalizedText(item.alt, locale)}
               aria-current={index === activeIndex}
             >
               {item.imageUrl ? (
-                <Image
-                  src={item.imageUrl}
-                  alt=""
-                  fill
-                  sizes="80px"
-                  className="object-cover"
-                />
+                <Image src={item.imageUrl} alt="" fill sizes="80px" className="object-cover" />
               ) : (
-                <div className={cn("absolute inset-0 bg-gradient-to-br", item.gradient)} />
+                <div className="absolute inset-0" style={{ background: item.gradient }} />
               )}
               {item.type === "video" && (
                 <div className="absolute inset-0 flex items-center justify-center bg-brand-navy/20">

@@ -25,8 +25,11 @@ export function RelatedPortfolio({ items, locale }: RelatedPortfolioProps) {
     <section className="border-t bg-surface py-16 sm:py-20">
       <div className="container-shell">
         <div className="flex items-end justify-between gap-4">
-          <SectionHeading title={portfolio("relatedTitle")} description={portfolio("relatedDescription")} />
-          <Link href="/portfolio" className="hidden items-center gap-2 text-sm font-bold text-brand-red hover:text-brand-red-dark sm:inline-flex">
+          <SectionHeading eyebrow={portfolio("relatedDescription")} title={portfolio("relatedTitle")} eyebrowClassName="pf-eyebrow" />
+          <Link
+            href="/portfolio"
+            className="hidden shrink-0 items-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-extrabold text-brand-navy transition hover:border-brand-red hover:bg-brand-red hover:text-white sm:inline-flex"
+          >
             {portfolio("viewAll")}
             <Arrow aria-hidden="true" className="size-4" />
           </Link>

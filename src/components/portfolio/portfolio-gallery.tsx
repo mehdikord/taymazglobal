@@ -30,13 +30,16 @@ export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: Por
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {gallery.map((item, index) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setLightboxIndex(index)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80 bg-[#f1f3f5] shadow-[var(--shadow-soft)] focus-visible:outline-3 focus-visible:outline-brand-red"
+            className={cn(
+              "group relative aspect-[4/3] overflow-hidden rounded-[1.4rem] border border-slate-200/80 bg-[#f1f3f5] shadow-[var(--shadow-soft)] focus-visible:outline-3 focus-visible:outline-brand-red",
+              index === 0 && gallery.length > 2 && "col-span-2 lg:row-span-2 lg:aspect-auto",
+            )}
             aria-label={`${openLabel}: ${getLocalizedText(item.alt, locale)}`}
           >
             <GalleryVisual
@@ -85,7 +88,7 @@ export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: Por
                   />
                 ) : (
                   <div className="absolute inset-0">
-                    <div className={cn("absolute inset-0 bg-gradient-to-br", active.gradient)} />
+                    <div className="absolute inset-0" style={{ background: active.gradient }} />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.25),transparent_55%)]" />
                     <div className="portfolio-card-grid absolute inset-0 opacity-[0.12]" aria-hidden="true" />
                   </div>
@@ -145,7 +148,7 @@ function GalleryVisual({
 
   return (
     <>
-      <div className={cn("absolute inset-0 bg-gradient-to-br", item.gradient, className)} />
+      <div className={cn("absolute inset-0", className)} style={{ background: item.gradient }} />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.25),transparent_55%)]" />
       <div className="portfolio-card-grid absolute inset-0 opacity-[0.12]" aria-hidden="true" />
     </>

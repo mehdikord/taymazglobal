@@ -298,8 +298,43 @@
     "timelineTitle": "Büyüme zaman çizelgesi",
     "timelineDescription": "Taymaz tarihindeki önemli dönüm noktaları.",
     "geographyTitle": "Coğrafi varlık",
-    "geographyDescription": "İstanbul, Tahran, Dubai ve Moskova ofisleri — 40'tan fazla ülkede ortaklar.",
-    "officesCount": "ofis"
+    "geographyDescription": "Ofislerimiz bölgenin ticaret yollarının merkezinde yer alır ve 40'tan fazla ülkedeki ortak ağıyla desteklenir.",
+    "officesCount": "ofis",
+    "storyEyebrow": "2010'dan bugüne",
+    "storyLead": "İşletmeler ile küresel pazarlar arasında <hl>köprüler kuruyoruz</hl>.",
+    "storyBody": "İstanbul'daki küçük bir ofisle başladık. Bugün çok dilli ekibimiz tedarikten teslimata her adımı hassasiyet, şeffaflık ve sorumlulukla yönetiyor. Bizim için her sevkiyat bir sipariş değil, bir taahhüttür.",
+    "storyPillars": {
+      "sourcing": "Tedarik",
+      "trade": "İhracat ve ithalat",
+      "customs": "Gümrükleme",
+      "logistics": "Uluslararası lojistik"
+    },
+    "storySince": "Kuruluş",
+    "storyFounded": "İstanbul'da kuruldu",
+    "statYears": "Yıllık deneyim",
+    "statOffices": "Aktif ofis",
+    "statCountries": "Ortak ülke",
+    "statLanguages": "Çalışma dili",
+    "teamEyebrow": "Her sevkiyatın arkasındaki insanlar",
+    "teamTitle": "Taymaz Global ekibi",
+    "teamDescription": "Yönetim, satış, gümrük, operasyon ve lojistik uzmanlarımız ticari yolculuğunuza ilk görüşmeden son teslimata kadar eşlik eder.",
+    "teamMembers": "Ekip üyesi",
+    "teamDepartments": "Departman",
+    "teamViewAll": "Tüm ekibi görün",
+    "teamJoinTitle": "Tek ekip, dört dil, tek hedef",
+    "teamJoinText": "Projenizle ilgilenen uzmanla doğrudan iletişime geçin.",
+    "teamFeatured": "Yönetim",
+    "valuesEyebrow": "İlkelerimiz",
+    "valuesPledge": "Taahhüdümüz",
+    "timelineEyebrow": "Dönüm noktaları",
+    "timelineNow": "Bugün",
+    "timelineNowTitle": "Çok ülkeli aktif bir ağ",
+    "timelineNowDescription": "Tedarik, ihracat ve lojistik projeleri için bölgesel ofisler ve güvenilir ortaklar.",
+    "geographyEyebrow": "Ağımız",
+    "geographyHq": "Merkez ofis",
+    "geographyBranch": "Bölge ofisi",
+    "geographyPartners": "Ortak ülke",
+    "geographyLive": "Ağ aktif"
   },
   "Contact": {
     "metaTitle": "İletişim",
@@ -442,7 +477,62 @@
     "orderEyebrow": "Sipariş",
     "orderTitle": "Sipariş talebi gönder",
     "orderDescription": "Talebinizi kaydetmek için iletişim ve varış bilgilerini girin.",
-    "orderBreadcrumb": "Sipariş"
+    "orderBreadcrumb": "Sipariş",
+    "keySpecs": "Temel özellikler",
+    "priceNote": "Nihai fiyat miktar, varış noktası ve teslim koşullarına bağlıdır.",
+    "priceCaption": "Tahmini fiyat",
+    "showcaseVerified": "Doğrulanmış tedarik",
+    "showcaseWorldwide": "Dünya çapında teslimat",
+    "trust": {
+      "quality": "Sevkiyat öncesi KK",
+      "suppliers": "Doğrulanmış tedarikçiler",
+      "tracking": "Canlı takip"
+    },
+    "overviewEyebrow": "Genel bakış",
+    "overviewTitle": "Ürün detayları",
+    "specsDescription": "Tedarikçilerimizden alınan teknik veriler. İsteğe bağlı özel spesifikasyonlar mümkündür.",
+    "specsEmpty": "Detaylı özellikler teklifinizle birlikte paylaşılır.",
+    "includedEyebrow": "Her siparişte",
+    "includedTitle": "Uçtan uca tedarik, sizin için yönetilir",
+    "included": {
+      "sourcing": {
+        "title": "Tedarik ve pazarlık",
+        "text": "Doğrulanmış tedarikçileri seçer, fiyat ve koşulları müzakere ederiz."
+      },
+      "inspection": {
+        "title": "Kalite denetimi",
+        "text": "Numuneler ve yük fabrikadan çıkmadan önce kontrol edilir."
+      },
+      "documents": {
+        "title": "Gümrük ve belgeler",
+        "text": "İhracat, menşe ve gümrük evrakları ekibimizce hazırlanır."
+      },
+      "logistics": {
+        "title": "Kapıdan kapıya lojistik",
+        "text": "Deniz, kara, demiryolu veya hava taşımacılığı, canlı durum bilgisiyle."
+      }
+    },
+    "processEyebrow": "Sipariş süreci",
+    "processTitle": "Talepten teslimata dört adım",
+    "process": {
+      "request": {
+        "title": "Talep gönderin",
+        "text": "Miktar, varış noktası ve özellik ihtiyaçlarınızı bildirin."
+      },
+      "quote": {
+        "title": "Teklif alın",
+        "text": "Uzmanımızdan fiyat, hazırlık süresi ve teslim koşullarını alın."
+      },
+      "contract": {
+        "title": "Onay ve denetim",
+        "text": "Siparişi onaylayın; üretim ve KK planlanır."
+      },
+      "delivery": {
+        "title": "Sevk ve takip",
+        "text": "Yükünüzü takip koduyla varışa kadar izleyin."
+      }
+    },
+    "stepLabel": "Adım"
   },
   "Order": {
     "productLabel": "Ürün",
@@ -537,7 +627,24 @@
     "openGallery": "Büyüt",
     "relatedTitle": "İlgili projeler",
     "relatedDescription": "Benzer vaka çalışmaları",
-    "similarCta": "Benzer proje istiyorum"
+    "similarCta": "Benzer proje istiyorum",
+    "caseLabel": "Vaka çalışması",
+    "dossierTitle": "Proje dosyası",
+    "dossierMarket": "Pazar",
+    "dossierService": "Hizmet",
+    "dossierYear": "Yıl",
+    "dossierRoute": "Rota",
+    "dossierStatus": "Durum",
+    "statusDelivered": "Başarıyla teslim edildi",
+    "metricYear": "Proje yılı",
+    "storyEyebrow": "Nasıl yaptık",
+    "stepLabel": "Adım",
+    "resultEyebrow": "Sonuç",
+    "serviceUsed": "Bu projenin arkasındaki hizmet",
+    "viewService": "Hizmeti görüntüle",
+    "galleryEyebrow": "Sahadan",
+    "similarTitle": "Benzer bir projeniz mi var?",
+    "similarText": "Rotanızı ve yükünüzü paylaşın — uçtan uca planlayalım."
   },
   "Team": {
     "metaTitle": "Ekip",

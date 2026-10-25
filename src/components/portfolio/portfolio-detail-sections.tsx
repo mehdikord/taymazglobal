@@ -1,87 +1,211 @@
-import { ArrowLeft, ArrowRight, Lightbulb, Route, Target, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Layers, Lightbulb, MapPin, Route, Target, Trophy } from "lucide-react";
 
-import { getLocalizedText } from "@/lib/i18n/get-localized-text";
+import { formatIndex } from "@/components/about/about-format";
 import type { AppLocale } from "@/i18n/routing";
+import { lookupCity, type CityGeo } from "@/lib/geo/cities";
+import { buildDotsPath, createProjection, fitDotMap } from "@/lib/geo/dot-map";
+import { getLocalizedText } from "@/lib/i18n/get-localized-text";
 import type { PortfolioItem } from "@/types";
 
-type PortfolioStoryProps = {
-  item: PortfolioItem;
-  locale: AppLocale;
-  challengeLabel: string;
-  solutionLabel: string;
-  outcomeLabel: string;
+/** Representative city per market (English country name, lower-case) to pin the market on the map. */
+const COUNTRY_HUB: Record<string, string> = {
+  "türkiye": "istanbul",
+  turkey: "istanbul",
+  iran: "tehran",
+  uae: "dubai",
+  "united arab emirates": "dubai",
+  iraq: "baghdad",
+  oman: "muscat",
+  russia: "moscow",
+  china: "beijing",
+  turkmenistan: "ashgabat",
+  uzbekistan: "tashkent",
+  azerbaijan: "baku",
+  afghanistan: "kabul",
+  germany: "berlin",
 };
 
-export function PortfolioStory({ item, locale, challengeLabel, solutionLabel, outcomeLabel }: PortfolioStoryProps) {
-  const blocks = [
-    {
-      icon: Target,
-      label: challengeLabel,
-      text: getLocalizedText(item.challenge, locale),
-      step: "01",
-      accent: "border-brand-red/15 bg-brand-red/5 text-brand-red",
-    },
-    {
-      icon: Lightbulb,
-      label: solutionLabel,
-      text: getLocalizedText(item.solution, locale),
-      step: "02",
-      accent: "border-brand-navy/15 bg-brand-navy-soft text-brand-navy",
-    },
-    {
-      icon: Trophy,
-      label: outcomeLabel,
-      text: getLocalizedText(item.outcome, locale),
-      step: "03",
-      accent: "border-success/20 bg-success/5 text-success",
-    },
-  ];
+export function parseRoute(route: string) {
+  const match = route.match(/^(.*?)\s*\(([^)]+)\)$/);
+  const body = match ? match[1] : route;
+  return {
+    stops: body.split(/\s*(?:[←→]|->)\s*/).map((stop) => stop.trim()).filter(Boolean),
+    mode: match?.[2],
+  };
+}
+
+const MAP_W = 600;
+const MAP_H = 360;
+
+type MapPoint = { label: string; geo: CityGeo };
+
+/** Route stops (from the English route text) when they resolve to known cities, otherwise the market's hub city. */
+function resolveMapPoints(item: PortfolioItem, locale: AppLocale): MapPoint[] {
+  const localStops = parseRoute(getLocalizedText(item.route, locale)).stops;
+  const routeStops = parseRoute(item.route.en).stops
+    .map((stop, index) => ({ label: localStops[index] ?? stop, geo: lookupCity(stop) }))
+    .filter((point): point is MapPoint => Boolean(point.geo));
+  if (routeStops.length >= 2) return routeStops;
+
+  const hub = COUNTRY_HUB[item.country.en.trim().toLowerCase()];
+  const geo = hub ? lookupCity(hub) : undefined;
+  return geo ? [{ label: getLocalizedText(item.country, locale), geo }] : [];
+}
+
+type DossierLabels = {
+  title: string;
+  caseLabel: string;
+  market: string;
+  service: string;
+  year: string;
+  route: string;
+  status: string;
+  delivered: string;
+};
+
+export function PortfolioDossier({ item, locale, labels }: { item: PortfolioItem; locale: AppLocale; labels: DossierLabels }) {
+  const points = resolveMapPoints(item, locale);
+  const map = points.length ? fitDotMap(points.map((point) => point.geo), MAP_W, MAP_H, { minLonSpan: 34, radius: 2.6 }) : null;
+  const projection = map ? createProjection(map) : null;
+  const dots = map ? buildDotsPath(map) : "";
+  const xy = projection ? points.map((point) => ({ ...point, x: projection.px(point.geo.lon), y: projection.py(point.geo.lat) })) : [];
+  const route = getLocalizedText(item.route, locale);
+  const rows = [
+    { icon: MapPin, label: labels.market, value: getLocalizedText(item.country, locale) },
+    { icon: Layers, label: labels.service, value: item.serviceName ? getLocalizedText(item.serviceName, locale) : "" },
+    { icon: CalendarDays, label: labels.year, value: formatYear(item.year, locale) },
+    { icon: Route, label: labels.route, value: route },
+  ].filter((row) => row.value);
 
   return (
-    <div className="relative grid gap-5 lg:grid-cols-3">
-      <div
-        aria-hidden="true"
-        className="absolute start-[16%] end-[16%] top-12 hidden border-t-2 border-dashed border-brand-navy/15 lg:block"
-      />
-      {blocks.map(({ icon: Icon, label, text, step, accent }) => (
-        <article
-          key={step}
-          className="group relative flex flex-col rounded-[1.6rem] border border-slate-200/80 bg-white p-7 shadow-[0_14px_38px_-28px_rgba(15,23,42,0.38)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-navy/15 hover:shadow-[0_26px_54px_-30px_rgba(18,57,119,0.42)]"
-        >
-          <div className="flex items-center justify-between">
-            <span className={`inline-flex size-12 items-center justify-center rounded-2xl border ${accent}`}>
-              <Icon aria-hidden="true" className="size-5" />
-            </span>
-            <span className="font-mono text-xs font-black tracking-widest text-slate-300">{step}</span>
+    <div className="pf-dossier">
+      <div className="pf-dossier-head">
+        <span className="pf-dossier-tab">{labels.title}</span>
+        <span className="pf-dossier-code">#{item.slug.split("-").map((part) => part[0]).join("").toUpperCase()}-{item.year}</span>
+      </div>
+
+      {map && (
+        <div className="pf-dossier-map">
+          <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="block h-auto w-full" aria-hidden="true">
+            <path d={dots} className="pf-map-dots" />
+            {xy.slice(1).map((point, index) => {
+              const from = xy[index];
+              const mx = (from.x + point.x) / 2;
+              const my = (from.y + point.y) / 2 - Math.max(30, Math.hypot(point.x - from.x, point.y - from.y) * 0.3);
+              const d = `M${from.x.toFixed(1)} ${from.y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+              return (
+                <g key={`${point.label}-${index}`}>
+                  <path d={d} className="pf-map-arc" />
+                  <path d={d} className="pf-map-arc-flow" />
+                </g>
+              );
+            })}
+            {xy.map((point, index) => {
+              const isEnd = index === xy.length - 1;
+              const width = point.label.length * 10 + 26;
+              return (
+                <g key={`${point.label}-${index}`} transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`}>
+                  <circle r="14" className="pf-map-ping" />
+                  <circle r={isEnd ? 7 : 5} className={isEnd ? "pf-map-pin-end" : "pf-map-pin"} />
+                  <g transform={`translate(${-width / 2} -42)`}>
+                    <rect width={width} height="26" rx="13" className={isEnd ? "pf-map-label-end" : "pf-map-label"} />
+                    <text x={width / 2} y="17.5" textAnchor="middle" className="pf-map-label-text">{point.label}</text>
+                  </g>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      )}
+
+      <dl className="pf-dossier-rows">
+        {rows.map(({ icon: Icon, label, value }) => (
+          <div key={label}>
+            <dt>
+              <Icon aria-hidden="true" className="size-4" />
+              {label}
+            </dt>
+            <dd>{value}</dd>
           </div>
-          <h3 className="mt-5 text-lg font-extrabold text-brand-navy">{label}</h3>
-          <p className="mt-3 text-sm leading-8 text-muted">{text}</p>
-        </article>
-      ))}
+        ))}
+      </dl>
+
+      <div className="pf-dossier-status">
+        <span className="pf-dossier-status-icon">
+          <CheckCircle2 aria-hidden="true" className="size-5" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-white/50">{labels.status}</span>
+          <span className="block truncate text-sm font-extrabold">{labels.delivered}</span>
+        </span>
+        <span aria-hidden="true" className="pf-stamp">{labels.caseLabel}</span>
+      </div>
     </div>
   );
+}
+
+function formatYear(year: number, locale: AppLocale) {
+  return new Intl.NumberFormat(locale === "fa" ? "fa-IR" : locale, { useGrouping: false }).format(year);
 }
 
 type PortfolioMetricsProps = {
   metrics: PortfolioItem["metrics"];
   locale: AppLocale;
+  year: number;
+  yearLabel: string;
 };
 
-export function PortfolioMetrics({ metrics, locale }: PortfolioMetricsProps) {
+export function PortfolioMetrics({ metrics, locale, year, yearLabel }: PortfolioMetricsProps) {
+  const tiles = [
+    ...metrics.map((metric) => ({ value: metric.value, label: getLocalizedText(metric.label, locale) })),
+    { value: formatYear(year, locale), label: yearLabel },
+  ];
+
   return (
-    <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-0 sm:divide-x sm:divide-white/10">
-      {metrics.map((metric, index) => (
-        <div
-          key={getLocalizedText(metric.label, locale)}
-          className={`sm:px-8 ${index === 0 ? "sm:ps-0" : ""} ${index === metrics.length - 1 ? "sm:pe-0" : ""}`}
-        >
-          <p className="text-2xl font-black tracking-tight text-white sm:text-3xl">{metric.value}</p>
-          <p className="mt-1 text-xs font-bold uppercase tracking-wider text-white/60">
-            {getLocalizedText(metric.label, locale)}
-          </p>
+    <dl className="pf-metrics">
+      {tiles.map((tile, index) => (
+        <div key={`${tile.label}-${index}`} className="pf-metric">
+          <dt>{tile.label}</dt>
+          <dd>{tile.value}</dd>
+          <span aria-hidden="true" className="pf-metric-index">{formatIndex(index + 1, locale)}</span>
         </div>
       ))}
-    </div>
+    </dl>
+  );
+}
+
+type PortfolioStoryProps = {
+  item: PortfolioItem;
+  locale: AppLocale;
+  stepLabel: string;
+  challengeLabel: string;
+  solutionLabel: string;
+  outcomeLabel: string;
+};
+
+export function PortfolioStory({ item, locale, stepLabel, challengeLabel, solutionLabel, outcomeLabel }: PortfolioStoryProps) {
+  const blocks = [
+    { key: "challenge", icon: Target, label: challengeLabel, text: getLocalizedText(item.challenge, locale) },
+    { key: "solution", icon: Lightbulb, label: solutionLabel, text: getLocalizedText(item.solution, locale) },
+    { key: "outcome", icon: Trophy, label: outcomeLabel, text: getLocalizedText(item.outcome, locale) },
+  ].filter((block) => block.text);
+
+  return (
+    <ol className="pf-steps">
+      {blocks.map(({ key, icon: Icon, label, text }, index) => (
+        <li key={key} className={`pf-step pf-step-${key}`}>
+          <span className="pf-step-node">
+            <Icon aria-hidden="true" className="size-5" />
+          </span>
+          <div className="pf-step-card">
+            <p className="pf-step-label">
+              {stepLabel} {formatIndex(index + 1, locale)} · {label}
+            </p>
+            <p className="pf-step-text">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -90,61 +214,23 @@ type PortfolioRouteProps = {
   label: string;
 };
 
-function parseRoute(route: string) {
-  const match = route.match(/^(.*?)\s*\(([^)]+)\)$/);
-  if (match) {
-    return {
-      stops: match[1].split(/\s*[←→]\s*/).map((stop) => stop.trim()).filter(Boolean),
-      mode: match[2],
-    };
-  }
-  return {
-    stops: route.split(/\s*[←→]\s*/).map((stop) => stop.trim()).filter(Boolean),
-    mode: undefined,
-  };
-}
-
 export function PortfolioRoute({ route, label }: PortfolioRouteProps) {
   const { stops, mode } = parseRoute(route);
   const isRtl = route.includes("←");
   const Arrow = isRtl ? ArrowLeft : ArrowRight;
+  if (stops.length === 0) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-[1.6rem] border border-slate-200/80 bg-gradient-to-r from-brand-navy-soft/80 via-white to-white p-6 sm:p-7">
-      <div aria-hidden="true" className="absolute -end-16 -top-16 size-44 rounded-full bg-brand-red/5 blur-2xl" />
-      <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-3.5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-navy text-white shadow-[0_14px_28px_-16px_rgba(18,57,119,0.85)]">
-            <Route aria-hidden="true" className="size-5" />
+    <div className="pf-route">
+      <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-red">{label}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {stops.map((stop, index) => (
+          <span key={`${stop}-${index}`} className="flex items-center gap-2">
+            <span className="rounded-full border border-brand-navy/15 bg-white px-3.5 py-1.5 text-sm font-extrabold text-brand-navy">{stop}</span>
+            {index < stops.length - 1 && <Arrow aria-hidden="true" className="size-4 text-brand-red" />}
           </span>
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-red">{label}</p>
-            <p className="mt-1 text-sm font-bold text-slate-500">
-              {stops[0]} {isRtl ? "←" : "→"} {stops[stops.length - 1]}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {stops.map((stop, index) => (
-            <span key={`${stop}-${index}`} className="flex items-center gap-2">
-              <span className="rounded-full border border-brand-navy/15 bg-white px-4 py-2 text-sm font-extrabold text-brand-navy shadow-sm">
-                {stop}
-              </span>
-              {index < stops.length - 1 && (
-                <span className="inline-flex items-center gap-1.5 text-brand-navy/40">
-                  <span aria-hidden="true" className="hidden h-px w-6 border-t-2 border-dashed border-brand-navy/25 sm:block" />
-                  <Arrow aria-hidden="true" className="size-4 text-brand-red" />
-                </span>
-              )}
-            </span>
-          ))}
-          {mode && (
-            <span className="inline-flex items-center rounded-full bg-brand-red px-3.5 py-2 text-xs font-extrabold text-white shadow-[0_10px_22px_-12px_rgba(252,20,34,0.8)]">
-              {mode}
-            </span>
-          )}
-        </div>
+        ))}
+        {mode && <span className="rounded-full bg-brand-red px-3 py-1.5 text-xs font-extrabold text-white">{mode}</span>}
       </div>
     </div>
   );
