@@ -12,9 +12,11 @@ import type { Product } from "@/types";
 type RelatedProductsProps = {
   products: Product[];
   locale: AppLocale;
+  /** لینک «مشاهده همه» به این دسته (معمولاً دسته‌ی اصلی محصول) فیلتر می‌شود */
+  categorySlug?: string;
 };
 
-export function RelatedProducts({ products, locale }: RelatedProductsProps) {
+export function RelatedProducts({ products, locale, categorySlug }: RelatedProductsProps) {
   const t = useTranslations("Products");
   const isRtl = locale === "fa";
   const Arrow = isRtl ? ArrowLeft : ArrowRight;
@@ -31,7 +33,7 @@ export function RelatedProducts({ products, locale }: RelatedProductsProps) {
             eyebrowClassName="pd-eyebrow"
           />
           <Link
-            href="/products"
+            href={categorySlug ? `/products?category=${encodeURIComponent(categorySlug)}` : "/products"}
             className="group hidden shrink-0 items-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-extrabold text-brand-navy transition hover:border-brand-red hover:bg-brand-red hover:text-white sm:inline-flex"
           >
             {t("viewAll")}

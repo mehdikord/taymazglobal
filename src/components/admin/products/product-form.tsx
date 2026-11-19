@@ -65,7 +65,7 @@ export function ProductForm({
   tagOptions,
 }: Readonly<{
   defaultValues?: ProductFormValues & { id: string };
-  categoryOptions: Array<{ value: string; label: string }>;
+  categoryOptions: Array<{ value: string; label: string; pathLabel?: string; depth?: number }>;
   tagOptions: Array<{ value: string; label: string }>;
 }>) {
   const router = useRouter();
@@ -152,6 +152,12 @@ export function ProductForm({
               ))}
             </Select>
             {errors.categoryId ? <p className="text-xs font-medium text-red-600">{errors.categoryId.message}</p> : null}
+            {(() => {
+              const selected = categoryOptions.find((option) => option.value === watch("categoryId"));
+              return selected?.depth ? (
+                <p className="text-xs font-medium text-slate-500">مسیر: {selected.pathLabel}</p>
+              ) : null;
+            })()}
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="type">نوع</Label>

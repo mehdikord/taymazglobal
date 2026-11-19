@@ -3,6 +3,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db/prisma";
 import type { Locale } from "@/lib/admin/helpers";
+import { collectDescendantIds, getAncestorChain } from "@/lib/categories/tree";
 
 export type ProductAdminRow = {
   id: string;
@@ -56,6 +57,21 @@ export async function listProductsAdmin(params: ListParams = {}): Promise<{
   const pageSize = params.pageSize ?? 20;
   const q = params.q?.trim();
 
+  // درخت دسته‌ها: فیلتر یک دسته شامل محصولات زیردسته‌ها هم می‌شود و ستون دسته مسیر کامل را نشان می‌دهد
+  const categoryNodes = (
+    await prisma.productCategory.findMany({
+      select: { id: true, parentId: true, slug: true, translations: { where: { locale: "fa" }, select: { title: true } } },
+    })
+  ).map((node) => ({
+    id: String(node.id),
+    parentId: node.parentId != null ? String(node.parentId) : null,
+    title: node.translations[0]?.title || node.slug,
+  }));
+  const categoryFilterIds =
+    params.category && /^\d+$/.test(params.category)
+      ? [...collectDescendantIds(categoryNodes, params.category)].map((id) => BigInt(id))
+      : null;
+
   const where: Prisma.ProductWhereInput = {
     AND: [
       q
@@ -67,7 +83,7 @@ export async function listProductsAdmin(params: ListParams = {}): Promise<{
             ],
           }
         : {},
-      params.category ? { categoryId: BigInt(params.category) } : {},
+      categoryFilterIds ? { categoryId: { in: categoryFilterIds } } : {},
       params.type === "physical" || params.type === "service" ? { type: params.type } : {},
       params.priceType === "fixed" || params.priceType === "inquiry" || params.priceType === "range"
         ? { priceType: params.priceType }
@@ -109,7 +125,10 @@ export async function listProductsAdmin(params: ListParams = {}): Promise<{
     return {
       id: String(item.id),
       slug: item.slug,
-      categoryName: item.category.translations[0]?.title ?? item.category.slug,
+      categoryName:
+        getAncestorChain(categoryNodes, String(item.categoryId))
+          .map((node) => node.title)
+          .join(" › ") || (item.category.translations[0]?.title ?? item.category.slug),
       type: item.type,
       priceType: item.priceType,
       priceText,

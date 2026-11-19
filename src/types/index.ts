@@ -125,6 +125,18 @@ export type ProductCategory = {
   description: LocalizedText;
   gradient: string;
   accent: string;
+  /** اسلاگ دسته‌ی والد؛ null برای دسته‌های اصلی */
+  parentSlug?: string | null;
+  /** عمق در درخت (۰ = دسته‌ی اصلی) */
+  depth?: number;
+  childCount?: number;
+  /** تعداد محصولات فعال این دسته و همه‌ی زیردسته‌ها */
+  productCount?: number;
+};
+
+export type CategoryTrailItem = {
+  slug: string;
+  title: LocalizedText;
 };
 
 export type Product = {
@@ -135,6 +147,8 @@ export type Product = {
   type: ProductType;
   categorySlug: string;
   categoryTitle?: LocalizedText;
+  /** مسیر دسته از ریشه تا دسته‌ی خود محصول */
+  categoryPath?: CategoryTrailItem[];
   price?: number;
   priceMax?: number;
   priceType: PriceType;

@@ -24,6 +24,7 @@ import { CategoryIcon, ProductShowcase } from "@/components/products/product-sho
 import { ProductSpecs } from "@/components/products/product-specs";
 import { RelatedProducts } from "@/components/products/related-products";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { formatProductPrice, formatProductPriceParts } from "@/lib/formatters/price";
 import { getLocalizedText } from "@/lib/i18n/get-localized-text";
@@ -70,6 +71,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   const t = await getTranslations({ locale, namespace: "Products" });
   const related = await getRelatedProducts(product);
   const categoryTitle = product.categoryTitle ? getLocalizedText(product.categoryTitle, locale) : null;
+  const categoryTrail = product.categoryPath ?? [];
+  // آیکون از دسته‌ی ریشه گرفته می‌شود تا محصولات زیردسته‌ها هم آیکون درست داشته باشند
+  const iconSlug = categoryTrail[0]?.slug ?? product.categorySlug;
+  const parentTrail = categoryTrail.slice(0, -1).map((item) => getLocalizedText(item.title, locale));
   const title = getLocalizedText(product.title, locale);
   const summary = getLocalizedText(product.summary, locale);
   const description = getLocalizedText(product.description, locale);
@@ -88,6 +93,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             items={[
               { href: "/", label: t("breadcrumbHome") },
               { href: "/products", label: t("breadcrumbProducts") },
+              ...categoryTrail.map((item) => ({
+                href: `/products?category=${encodeURIComponent(item.slug)}`,
+                label: getLocalizedText(item.title, locale),
+              })),
               { label: title },
             ]}
           />
@@ -101,7 +110,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 fallback={
                   <ProductShowcase
                     title={title}
-                    categorySlug={product.categorySlug}
+                    categorySlug={iconSlug}
                     categoryTitle={categoryTitle}
                     specs={specs}
                     verifiedLabel={t("showcaseVerified")}
@@ -114,10 +123,16 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 {categoryTitle && (
-                  <span className="pd-chip pd-chip-navy">
-                    <CategoryIcon slug={product.categorySlug} aria-hidden="true" className="size-3.5" />
+                  <Link
+                    href={`/products?category=${encodeURIComponent(product.categorySlug)}`}
+                    className="pd-chip pd-chip-navy transition-opacity hover:opacity-85"
+                  >
+                    <CategoryIcon slug={iconSlug} aria-hidden="true" className="size-3.5" />
+                    {parentTrail.length > 0 && (
+                      <span className="font-semibold opacity-60">{parentTrail.join(" / ")} /</span>
+                    )}
                     {categoryTitle}
-                  </span>
+                  </Link>
                 )}
                 <span className="pd-chip">{product.type === "physical" ? t("typePhysical") : t("typeService")}</span>
                 {product.featured && (
@@ -146,7 +161,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   <p className="mt-3 text-xs leading-6 text-white/55">{t("priceNote")}</p>
                 </div>
                 <span aria-hidden="true" className="pd-price-icon">
-                  <CategoryIcon slug={product.categorySlug} className="size-7" strokeWidth={1.6} />
+                  <CategoryIcon slug={iconSlug} className="size-7" strokeWidth={1.6} />
                 </span>
               </div>
 
@@ -250,7 +265,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         </div>
       </section>
 
-      <RelatedProducts products={related} locale={locale} />
+      <RelatedProducts products={related} locale={locale} categorySlug={iconSlug} />
 
       <div className="pb-24 lg:pb-0">
         <ProductStickyBar productSlug={product.slug} title={title} priceLabel={priceLabel} orderLabel={t("orderCta")} />

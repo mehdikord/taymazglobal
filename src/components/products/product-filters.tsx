@@ -4,6 +4,7 @@ import { ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from "lucide-rea
 import { useTranslations } from "next-intl";
 import { useCallback, useState, useTransition, type ReactNode } from "react";
 
+import { CategoryTreeFilter } from "@/components/products/category-tree-filter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -17,9 +18,11 @@ type ProductFiltersBarProps = {
   initialFilters: ProductFilters;
   resultCount: number;
   categories: ProductCategory[];
+  /** تعداد کل محصولات فعال (برای گزینه‌ی «همه دسته‌ها») */
+  totalCount: number;
 };
 
-export function ProductFiltersBar({ locale, initialFilters, resultCount, categories }: ProductFiltersBarProps) {
+export function ProductFiltersBar({ locale, initialFilters, resultCount, categories, totalCount }: ProductFiltersBarProps) {
   const products = useTranslations("Products");
   const router = useRouter();
   const pathname = usePathname();
@@ -160,25 +163,16 @@ export function ProductFiltersBar({ locale, initialFilters, resultCount, categor
 
         <div className={cn("space-y-6 p-4 sm:p-5", !filtersOpen && "hidden lg:block")}>
           <FilterGroup title={products("categoryLabel")}>
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-              <FilterOption
-                active={!initialFilters.category}
-                onClick={() => updateFilters({ category: undefined })}
-                label={products("allCategories")}
-              />
-              {categories.map((category) => (
-                <FilterOption
-                  key={category.slug}
-                  active={initialFilters.category === category.slug}
-                  onClick={() =>
-                    updateFilters({
-                      category: initialFilters.category === category.slug ? undefined : category.slug,
-                    })
-                  }
-                  label={getLocalizedText(category.title, locale)}
-                />
-              ))}
-            </div>
+            <CategoryTreeFilter
+              categories={categories}
+              locale={locale}
+              selected={initialFilters.category}
+              allLabel={products("allCategories")}
+              totalCount={totalCount}
+              expandLabel={products("expandCategory")}
+              collapseLabel={products("collapseCategory")}
+              onSelect={(slug) => updateFilters({ category: slug })}
+            />
           </FilterGroup>
 
           <FilterGroup title={products("filterType")}>

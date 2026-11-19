@@ -351,6 +351,7 @@ model ServiceTag {
 
 model ProductCategory {
   id        BigInt  @id @default(autoincrement())
+  parentId  BigInt? @map("parent_id")
   slug      String  @unique @db.VarChar(255)
   gradient  String? @db.VarChar(255)
   accent    String? @db.VarChar(255)
@@ -358,9 +359,12 @@ model ProductCategory {
   sortOrder Int     @default(0) @map("sort_order")
   createdAt DateTime? @map("created_at") @db.Timestamp(0)
   updatedAt DateTime? @map("updated_at") @db.Timestamp(0)
+  parent       ProductCategory?  @relation("ProductCategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children     ProductCategory[] @relation("ProductCategoryTree")
   translations ProductCategoryTranslation[]
   products     Product[]
 
+  @@index([parentId])
   @@map("product_categories")
 }
 

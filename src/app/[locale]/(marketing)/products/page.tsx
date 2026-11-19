@@ -3,12 +3,13 @@ import { Boxes, ShieldCheck, Sparkles } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ProductCard } from "@/components/products/product-card";
+import { ProductCategoryNav } from "@/components/products/product-category-nav";
 import { ProductFiltersBar } from "@/components/products/product-filters";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHero } from "@/components/shared/page-hero";
 import type { AppLocale } from "@/i18n/routing";
 import { getProductCategories } from "@/lib/repositories/categories";
-import { getProducts } from "@/lib/repositories/products";
+import { countActiveProducts, getProducts } from "@/lib/repositories/products";
 import type { ProductFilters, ProductType } from "@/types";
 
 type ProductsPageProps = {
@@ -38,9 +39,10 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
 
   const products = await getTranslations({ locale, namespace: "Products" });
   const filters = parseFilters(resolvedSearchParams);
-  const [results, categories] = await Promise.all([
+  const [results, categories, totalCount] = await Promise.all([
     getProducts(filters, locale),
     getProductCategories(),
+    countActiveProducts(),
   ]);
 
   return (
@@ -96,21 +98,16 @@ export default async function ProductsPage({ params, searchParams }: ProductsPag
               initialFilters={filters}
               resultCount={results.length}
               categories={categories}
+              totalCount={totalCount}
             />
 
             <div className="min-w-0">
-              <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-4 shadow-[0_10px_30px_-28px_rgba(15,23,42,0.4)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                <div>
-                  <h2 className="text-base font-extrabold text-slate-900">{products("browseTitle")}</h2>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">{products("browseDescription")}</p>
-                </div>
-                <div className="inline-flex w-fit items-center gap-2 rounded-xl bg-brand-navy-soft px-3 py-2 text-xs font-bold text-brand-navy">
-                  <span className="flex size-6 items-center justify-center rounded-lg bg-white font-black shadow-sm">
-                    {results.length}
-                  </span>
-                  {products("resultsCount")}
-                </div>
-              </div>
+              <ProductCategoryNav
+                locale={locale}
+                categories={categories}
+                filters={filters}
+                resultCount={results.length}
+              />
 
               {results.length === 0 ? (
                 <div className="rounded-[1.6rem] border border-slate-200 bg-white py-8">

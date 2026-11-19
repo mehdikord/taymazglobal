@@ -309,6 +309,7 @@ export type ServiceTagScalarFieldEnum = (typeof ServiceTagScalarFieldEnum)[keyof
 
 export const ProductCategoryScalarFieldEnum = {
   id: 'id',
+  parentId: 'parentId',
   slug: 'slug',
   gradient: 'gradient',
   accent: 'accent',

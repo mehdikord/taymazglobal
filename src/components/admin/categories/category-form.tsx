@@ -2,7 +2,8 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { FolderTree } from "lucide-react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -17,7 +18,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { slugify } from "@/lib/admin/helpers";
+import { collectDescendantIds } from "@/lib/categories/tree";
+import type { CategoryOption } from "@/lib/repositories/categories.admin";
 import type { LocalizedText } from "@/types";
 
 const localized = z.object({
@@ -29,6 +33,7 @@ const localized = z.object({
 
 const schema = z.object({
   slug: z.string().min(2, "اسلاگ را وارد کنید"),
+  parentId: z.string(),
   gradient: z.string(),
   accent: z.string(),
   sortOrder: z.coerce.number().int().min(0),
@@ -42,6 +47,7 @@ type FormData = z.output<typeof schema>;
 
 type CategoryDefaults = {
   id: string;
+  parentId: string | null;
   slug: string;
   gradient: string | null;
   accent: string | null;
@@ -53,10 +59,28 @@ type CategoryDefaults = {
 
 export function CategoryForm({
   defaultValues,
-}: Readonly<{ defaultValues?: CategoryDefaults }>) {
+  parentOptions,
+  initialParentId = "",
+  inheritStyle,
+}: Readonly<{
+  defaultValues?: CategoryDefaults;
+  parentOptions: CategoryOption[];
+  initialParentId?: string;
+  inheritStyle?: { gradient: string | null; accent: string | null };
+}>) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const editing = Boolean(defaultValues);
+
+  // در ویرایش، خود دسته و زیردسته‌هایش نمی‌توانند والد باشند (جلوگیری از چرخه)
+  const allowedParents = useMemo(() => {
+    if (!defaultValues) return parentOptions;
+    const blocked = collectDescendantIds(
+      parentOptions.map((option) => ({ id: option.value, parentId: option.parentId })),
+      defaultValues.id,
+    );
+    return parentOptions.filter((option) => !blocked.has(option.value));
+  }, [defaultValues, parentOptions]);
 
   const {
     register,
@@ -68,8 +92,9 @@ export function CategoryForm({
     resolver: zodResolver(schema),
     defaultValues: {
       slug: defaultValues?.slug ?? "",
-      gradient: defaultValues?.gradient ?? "linear-gradient(135deg,#123977,#1c55c0)",
-      accent: defaultValues?.accent ?? "#123977",
+      parentId: defaultValues ? (defaultValues.parentId ?? "") : initialParentId,
+      gradient: defaultValues?.gradient ?? inheritStyle?.gradient ?? "linear-gradient(135deg,#123977,#1c55c0)",
+      accent: defaultValues?.accent ?? inheritStyle?.accent ?? "#123977",
       sortOrder: defaultValues?.sortOrder ?? 0,
       isActive: defaultValues?.isActive ?? true,
       title: defaultValues?.title ?? { fa: "", en: "", tr: "", ru: "" },
@@ -81,6 +106,12 @@ export function CategoryForm({
     setValue("title", value);
     if (!editing && !watch("slug") && value.en) setValue("slug", slugify(value.en));
   }
+
+  const selectedParent = parentOptions.find((option) => option.value === watch("parentId"));
+  const ownTitle = watch("title")?.fa || "دسته‌ی جدید";
+  const childCount = defaultValues
+    ? parentOptions.filter((option) => option.parentId === defaultValues.id).length
+    : 0;
 
   async function onSubmit(data: FormData) {
     setPending(true);
@@ -100,6 +131,42 @@ export function CategoryForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="mb-1 text-base font-extrabold text-slate-900">جایگاه در درخت</h2>
+        <p className="mb-4 text-sm text-slate-500">
+          برای ساخت دسته‌ی اصلی «بدون والد» را انتخاب کنید؛ در غیر این صورت این دسته زیرمجموعه‌ی دسته‌ی انتخابی می‌شود.
+        </p>
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-end">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="parentId">دسته‌ی والد</Label>
+            <Select id="parentId" {...register("parentId")}>
+              <option value="">— بدون والد (دسته‌ی اصلی) —</option>
+              {allowedParents.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div className="flex min-h-11 flex-wrap items-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm">
+            <FolderTree aria-hidden="true" className="size-4 shrink-0 text-brand-navy" />
+            <span className="font-medium text-slate-500">مسیر:</span>
+            {selectedParent ? (
+              <span className="font-bold text-slate-600">{selectedParent.pathLabel}</span>
+            ) : (
+              <span className="font-bold text-slate-600">ریشه</span>
+            )}
+            <span aria-hidden="true" className="text-slate-300">›</span>
+            <span className="rounded-lg bg-brand-navy px-2 py-0.5 font-extrabold text-white">{ownTitle}</span>
+            {childCount > 0 ? (
+              <span className="ms-auto text-xs font-bold text-slate-400">
+                {childCount.toLocaleString("fa-IR")} زیردسته همراه این دسته جابه‌جا می‌شود
+              </span>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات پایه</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
