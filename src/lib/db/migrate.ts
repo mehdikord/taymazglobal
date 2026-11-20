@@ -6,11 +6,34 @@ import mysql from "mysql2/promise";
 const MIGRATIONS_DIR = path.join(process.cwd(), "migrations");
 const MIGRATIONS_TABLE = "migrations";
 
-const DATABASE_URL =
-  process.env.DATABASE_URL ?? "";
+function getDatabaseUrl(): URL {
+  const raw = process.env.DATABASE_URL?.trim();
+  if (!raw) {
+    throw new Error("DATABASE_URL is not set. Add it to .env in the project root.");
+  }
+  try {
+    return new URL(raw);
+  } catch {
+    throw new Error(
+      "DATABASE_URL is not a valid URL. Special characters in the password (@ # % & * ! $ ^ : /) must be URL-encoded, e.g. @ → %40, # → %23.",
+    );
+  }
+}
 
 async function connect(): Promise<mysql.Connection> {
-  return mysql.createConnection({ uri: DATABASE_URL, multipleStatements: true });
+  const url = getDatabaseUrl();
+  const user = decodeURIComponent(url.username);
+  const database = decodeURIComponent(url.pathname.slice(1));
+  console.log(`[db] ${user}@${url.hostname}:${url.port || 3306}/${database}`);
+
+  return mysql.createConnection({
+    host: url.hostname,
+    port: Number(url.port) || 3306,
+    user,
+    password: decodeURIComponent(url.password),
+    database,
+    multipleStatements: true,
+  });
 }
 
 async function ensureMigrationsTable(conn: mysql.Connection) {
