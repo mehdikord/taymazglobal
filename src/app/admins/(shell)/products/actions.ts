@@ -1,7 +1,7 @@
 "use server";
 
 import type { Prisma } from "@/generated/prisma/client";
-import { actionError, buildTranslations, revalidateFrontend, slugify } from "@/lib/admin/crud";
+import { actionError, buildTranslations, LOCALES, revalidateFrontend, slugify } from "@/lib/admin/crud";
 import { getCurrentAdmin } from "@/lib/admin/session";
 import { prisma } from "@/lib/db/prisma";
 import type { LocalizedText } from "@/types";
@@ -28,6 +28,16 @@ export type ProductFormValues = {
 const PRICE_TYPES = ["fixed", "inquiry", "range"] as const;
 const PRODUCT_TYPES = ["physical", "service"] as const;
 const CURRENCIES = ["USD", "EUR", "TRY"] as const;
+
+function productFrontendPaths(slugs: Array<string | null | undefined> = []): string[] {
+  const bases = ["", ...LOCALES.map((locale) => `/${locale}`)];
+  const paths = bases.map((base) => `${base}/products`);
+  const uniqueSlugs = new Set(slugs.filter((slug): slug is string => Boolean(slug)));
+  for (const slug of uniqueSlugs) {
+    for (const base of bases) paths.push(`${base}/products/${slug}`);
+  }
+  return paths;
+}
 
 function productData(values: ProductFormValues) {
   const price = values.priceType === "inquiry" ? null : values.price.trim() ? values.price.trim() : null;
@@ -92,7 +102,7 @@ export async function createProduct(values: ProductFormValues) {
         },
       },
     });
-    revalidateFrontend(["/products", "/fa/products", "/en/products", "/tr/products", "/ru/products"]);
+    revalidateFrontend(productFrontendPaths([created.slug]));
     return { ok: true as const, id: String(created.id) };
   } catch (error) {
     return actionError(error);
@@ -108,6 +118,11 @@ export async function updateProduct(id: string, values: ProductFormValues) {
 
   const productId = BigInt(id);
   try {
+    const previous = await prisma.product.findUnique({
+      where: { id: productId },
+      select: { slug: true },
+    });
+    const nextSlug = slugify(values.slug);
     await prisma.$transaction(async (tx) => {
       await tx.product.update({ where: { id: productId }, data: productData(values) });
 
@@ -153,7 +168,7 @@ export async function updateProduct(id: string, values: ProductFormValues) {
         data: values.tagIds.map((tagId) => ({ productId, tagId: BigInt(tagId) })),
       });
     });
-    revalidateFrontend(["/products", "/fa/products", "/en/products", "/tr/products", "/ru/products"]);
+    revalidateFrontend(productFrontendPaths([previous?.slug, nextSlug]));
     return { ok: true as const, id };
   } catch (error) {
     return actionError(error);
@@ -165,8 +180,11 @@ export async function deleteProduct(id: string) {
   if (!admin) return { ok: false as const, error: "ابتدا وارد شوید." };
 
   try {
-    await prisma.product.delete({ where: { id: BigInt(id) } });
-    revalidateFrontend(["/products", "/fa/products", "/en/products", "/tr/products", "/ru/products"]);
+    const deleted = await prisma.product.delete({
+      where: { id: BigInt(id) },
+      select: { slug: true },
+    });
+    revalidateFrontend(productFrontendPaths([deleted.slug]));
     return { ok: true as const };
   } catch (error) {
     return actionError(error);
@@ -178,8 +196,12 @@ export async function toggleProductActive(id: string, isActive: boolean) {
   if (!admin) return { ok: false as const, error: "ابتدا وارد شوید." };
 
   try {
-    await prisma.product.update({ where: { id: BigInt(id) }, data: { isActive } });
-    revalidateFrontend(["/products", "/fa/products", "/en/products", "/tr/products", "/ru/products"]);
+    const updated = await prisma.product.update({
+      where: { id: BigInt(id) },
+      data: { isActive },
+      select: { slug: true },
+    });
+    revalidateFrontend(productFrontendPaths([updated.slug]));
     return { ok: true as const };
   } catch (error) {
     return actionError(error);

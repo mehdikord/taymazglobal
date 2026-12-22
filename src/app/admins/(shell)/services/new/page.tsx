@@ -13,6 +13,7 @@ export default async function NewServicePage() {
   return (
     <div>
       <PageHeader
+        tour="services-new"
         title="افزودن خدمت"
         description="خدمت را با ترجمه چهار زبانه، کشورها و تگ‌ها ثبت کنید."
         breadcrumb={[{ label: "خدمات", href: "/admins/services" }, { label: "افزودن خدمت" }]}

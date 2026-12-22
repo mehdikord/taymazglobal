@@ -708,14 +708,6 @@ export type EnumOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.OrderStatus
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type OrderCreateNestedOneWithoutLogsInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutLogsInput, Prisma.OrderUncheckedCreateWithoutLogsInput>
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutLogsInput

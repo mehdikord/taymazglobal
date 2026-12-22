@@ -56,6 +56,7 @@ export function OfficesTable({ rows, total, page, q, filters }: OfficesTableProp
     {
       key: "city",
       header: "شهر",
+      tour: "offices-row-city",
       render: (row: OfficeAdminRow) => (
         <span className="font-bold text-slate-800">{row.cityFa || "—"}</span>
       ),
@@ -68,6 +69,7 @@ export function OfficesTable({ rows, total, page, q, filters }: OfficesTableProp
     {
       key: "contact",
       header: "تماس",
+      tour: "offices-row-contact",
       render: (row: OfficeAdminRow) => (
         <div className="flex flex-col gap-0.5 text-xs text-slate-500" dir="ltr">
           <span>{row.phone}</span>
@@ -94,6 +96,7 @@ export function OfficesTable({ rows, total, page, q, filters }: OfficesTableProp
       key: "status",
       header: "وضعیت",
       className: "w-28",
+      tour: "offices-row-status",
       render: (row: OfficeAdminRow) => (
         <StatusBadge status={row.isActive ? "active" : "inactive"} />
       ),
@@ -102,6 +105,7 @@ export function OfficesTable({ rows, total, page, q, filters }: OfficesTableProp
       key: "actions",
       header: "اکشن‌ها",
       className: "w-48",
+      tour: "offices-row-actions",
       render: (row: OfficeAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/offices/${row.id}/edit`}>

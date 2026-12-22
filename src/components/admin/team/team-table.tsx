@@ -77,6 +77,7 @@ export function TeamTable({ rows, total, page, q, filters }: TeamTableProps) {
     {
       key: "name",
       header: "نام",
+      tour: "team-row-name",
       render: (row: TeamAdminRow) => (
         <div className="flex flex-col">
           <span className="font-bold text-slate-800">{row.nameFa || "—"}</span>
@@ -87,6 +88,7 @@ export function TeamTable({ rows, total, page, q, filters }: TeamTableProps) {
     {
       key: "department",
       header: "بخش",
+      tour: "team-row-department",
       render: (row: TeamAdminRow) => (
         <span className="inline-flex rounded-full bg-brand-navy/10 px-2.5 py-1 text-xs font-bold text-brand-navy">
           {DEPARTMENT_LABELS[row.department]}
@@ -105,6 +107,7 @@ export function TeamTable({ rows, total, page, q, filters }: TeamTableProps) {
       key: "status",
       header: "وضعیت",
       className: "w-28",
+      tour: "team-row-status",
       render: (row: TeamAdminRow) => (
         <StatusBadge status={row.isActive ? "active" : "inactive"} />
       ),
@@ -113,6 +116,7 @@ export function TeamTable({ rows, total, page, q, filters }: TeamTableProps) {
       key: "actions",
       header: "اکشن‌ها",
       className: "w-48",
+      tour: "team-row-actions",
       render: (row: TeamAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/team/${row.id}/edit`}>

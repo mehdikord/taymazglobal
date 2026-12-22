@@ -107,7 +107,7 @@ export function TeamMemberForm({
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات پایه</h2>
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2" data-tour="team-department">
               <Label htmlFor="department">بخش</Label>
               <Select id="department" {...register("department")}>
                 {Object.entries(DEPARTMENT_LABELS).map(([value, label]) => (
@@ -117,23 +117,24 @@ export function TeamMemberForm({
                 ))}
               </Select>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2" data-tour="team-linkedin">
               <Label htmlFor="linkedinUrl">لینک LinkedIn</Label>
               <Input id="linkedinUrl" dir="ltr" placeholder="https://linkedin.com/in/…" {...register("linkedinUrl")} />
               {errors.linkedinUrl ? <p className="text-xs font-medium text-red-600">{errors.linkedinUrl.message}</p> : null}
             </div>
-            <div className="flex items-center gap-6">
-              <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-6" data-tour="team-sort-flags">
+              <div className="flex flex-col gap-2" data-tour="team-sort-order">
                 <Label htmlFor="sortOrder">ترتیب نمایش</Label>
                 <Input id="sortOrder" type="number" min={0} className="max-w-28" {...register("sortOrder")} />
               </div>
-              <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700">
+              <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700" data-tour="team-active">
                 <Checkbox {...register("isActive")} />
                 فعال
               </label>
             </div>
           </div>
           <ImageInput
+            tour="team-image"
             label="تصویر عضو تیم"
             value={watch("imagePath")}
             onChange={(v) => setValue("imagePath", v ?? "")}
@@ -146,13 +147,13 @@ export function TeamMemberForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">محتوا (۴ زبان)</h2>
         <div className="flex flex-col gap-6">
-          <TranslationsEditor label="نام و نام خانوادگی" value={watch("name")} onChange={(v) => setValue("name", v)} />
-          <TranslationsEditor label="سمت" value={watch("role")} onChange={(v) => setValue("role", v)} />
-          <TranslationsEditor label="بیوگرافی" type="textarea" rows={4} value={watch("bio")} onChange={(v) => setValue("bio", v)} />
+          <TranslationsEditor tour="team-name" label="نام و نام خانوادگی" value={watch("name")} onChange={(v) => setValue("name", v)} />
+          <TranslationsEditor tour="team-role" label="سمت" value={watch("role")} onChange={(v) => setValue("role", v)} />
+          <TranslationsEditor tour="team-bio" label="بیوگرافی" type="textarea" rows={4} value={watch("bio")} onChange={(v) => setValue("bio", v)} />
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

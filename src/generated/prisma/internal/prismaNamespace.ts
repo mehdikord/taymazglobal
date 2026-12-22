@@ -3152,6 +3152,11 @@ export const MediaItemScalarFieldEnum = {
   path: 'path',
   mimeType: 'mimeType',
   sizeBytes: 'sizeBytes',
+  originalSizeBytes: 'originalSizeBytes',
+  width: 'width',
+  height: 'height',
+  optimizationStatus: 'optimizationStatus',
+  optimizedAt: 'optimizedAt',
   altText: 'altText',
   uploadedById: 'uploadedById',
   createdAt: 'createdAt',
@@ -3448,6 +3453,7 @@ export type PortfolioMetricTranslationScalarFieldEnum = (typeof PortfolioMetricT
 export const PortfolioGalleryItemScalarFieldEnum = {
   id: 'id',
   portfolioItemId: 'portfolioItemId',
+  type: 'type',
   path: 'path',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
@@ -4004,6 +4010,13 @@ export type EnumLocaleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
  * Reference to a field of type 'UploadedFileType'
  */
 export type EnumUploadedFileTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UploadedFileType'>
+    
+
+
+/**
+ * Reference to a field of type 'MediaOptimizationStatus'
+ */
+export type EnumMediaOptimizationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaOptimizationStatus'>
     
 
 

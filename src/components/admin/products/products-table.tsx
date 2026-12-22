@@ -78,6 +78,7 @@ export function ProductsTable({ rows, total, page, q, filters }: ProductsTablePr
     {
       key: "title",
       header: "عنوان",
+      tour: "products-row-title",
       render: (row: ProductAdminRow) => (
         <div className="flex flex-col">
           <span className="font-bold text-slate-800">{row.titleFa || "—"}</span>
@@ -90,6 +91,7 @@ export function ProductsTable({ rows, total, page, q, filters }: ProductsTablePr
     {
       key: "category",
       header: "دسته",
+      tour: "products-row-category",
       render: (row: ProductAdminRow) => <span className="text-slate-600">{row.categoryName}</span>,
     },
     {
@@ -102,6 +104,7 @@ export function ProductsTable({ rows, total, page, q, filters }: ProductsTablePr
     {
       key: "price",
       header: "قیمت",
+      tour: "products-row-price",
       render: (row: ProductAdminRow) => (
         <span className="text-xs font-bold text-slate-700" dir="ltr">
           {row.priceText}
@@ -123,6 +126,7 @@ export function ProductsTable({ rows, total, page, q, filters }: ProductsTablePr
       key: "status",
       header: "وضعیت",
       className: "w-28",
+      tour: "products-row-status",
       render: (row: ProductAdminRow) => (
         <StatusBadge status={row.isActive ? "active" : "inactive"} />
       ),
@@ -131,6 +135,7 @@ export function ProductsTable({ rows, total, page, q, filters }: ProductsTablePr
       key: "actions",
       header: "اکشن‌ها",
       className: "w-48",
+      tour: "products-row-actions",
       render: (row: ProductAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/products/${row.id}/edit`}>

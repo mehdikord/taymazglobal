@@ -15,6 +15,7 @@ export default async function AdminsPage() {
   return (
     <div>
       <PageHeader
+        tour="admins"
         title="مدیران سیستم"
         description="مدیران دسترسی به پنل را مدیریت کنید."
         breadcrumb={[{ label: "مدیران" }]}

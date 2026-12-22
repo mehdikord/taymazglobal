@@ -92,7 +92,7 @@ export function OfficeForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات تماس</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="office-country">
             <Label htmlFor="countryId">کشور</Label>
             <Select id="countryId" {...register("countryId")}>
               <option value="">انتخاب کشور…</option>
@@ -103,18 +103,18 @@ export function OfficeForm({
               ))}
             </Select>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="office-phone">
             <Label htmlFor="phone">تلفن</Label>
             <Input id="phone" dir="ltr" placeholder="+98…" {...register("phone")} />
             {errors.phone ? <p className="text-xs font-medium text-red-600">{errors.phone.message}</p> : null}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="office-email">
             <Label htmlFor="email">ایمیل</Label>
             <Input id="email" dir="ltr" type="email" placeholder="office@taymaz.global" {...register("email")} />
             {errors.email ? <p className="text-xs font-medium text-red-600">{errors.email.message}</p> : null}
           </div>
-          <div className="flex items-end gap-6 pb-1">
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-700">
+          <div className="flex items-end gap-6 pb-1" data-tour="office-flags">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-700" data-tour="office-head-office">
               <Checkbox {...register("isHeadOffice")} />
               دفتر مرکزی
             </label>
@@ -124,7 +124,7 @@ export function OfficeForm({
             </label>
           </div>
         </div>
-        <div className="mt-5 max-w-28">
+        <div className="mt-5 max-w-28" data-tour="office-sort-order">
           <Label htmlFor="sortOrder">ترتیب نمایش</Label>
           <Input id="sortOrder" type="number" min={0} className="mt-2" {...register("sortOrder")} />
         </div>
@@ -133,13 +133,13 @@ export function OfficeForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات دفتر (۴ زبان)</h2>
         <div className="flex flex-col gap-6">
-          <TranslationsEditor label="شهر" value={watch("city")} onChange={(v) => setValue("city", v)} />
-          <TranslationsEditor label="آدرس" type="textarea" rows={3} value={watch("address")} onChange={(v) => setValue("address", v)} />
-          <TranslationsEditor label="ساعات کاری" value={watch("hours")} onChange={(v) => setValue("hours", v)} />
+          <TranslationsEditor tour="office-city" label="شهر" value={watch("city")} onChange={(v) => setValue("city", v)} />
+          <TranslationsEditor tour="office-address" label="آدرس" type="textarea" rows={3} value={watch("address")} onChange={(v) => setValue("address", v)} />
+          <TranslationsEditor tour="office-hours" label="ساعات کاری" value={watch("hours")} onChange={(v) => setValue("hours", v)} />
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

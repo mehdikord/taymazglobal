@@ -36,7 +36,10 @@ export function AdminList({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_40px_-30px_rgba(15,23,42,0.4)]">
+    <div
+      data-tour="list-table"
+      className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_40px_-30px_rgba(15,23,42,0.4)]"
+    >
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-sm">
           <thead>
@@ -49,9 +52,16 @@ export function AdminList({
             </tr>
           </thead>
           <tbody>
-            {items.map((admin) => (
-              <tr key={admin.id} className="border-b border-slate-50 last:border-0">
-                <td className="px-5 py-4 font-bold text-slate-900">
+            {items.map((admin, rowIndex) => (
+              <tr
+                key={admin.id}
+                data-tour={rowIndex === 0 ? "table-row-first" : undefined}
+                className="border-b border-slate-50 last:border-0"
+              >
+                <td
+                  data-tour={rowIndex === 0 ? "admins-row-name" : undefined}
+                  className="px-5 py-4 font-bold text-slate-900"
+                >
                   {admin.name}
                   {admin.id === currentAdminId ? (
                     <span className="ms-2 inline-flex items-center gap-1 rounded-md bg-brand-navy-soft px-2 py-0.5 text-[0.65rem] font-extrabold text-brand-navy">
@@ -59,12 +69,23 @@ export function AdminList({
                     </span>
                   ) : null}
                 </td>
-                <td className="px-5 py-4 text-muted" dir="ltr">{admin.phone}</td>
-                <td className="px-5 py-4 text-muted">{admin.email}</td>
-                <td className="px-5 py-4">
+                <td
+                  data-tour={rowIndex === 0 ? "admins-row-phone" : undefined}
+                  className="px-5 py-4 text-muted"
+                  dir="ltr"
+                >
+                  {admin.phone}
+                </td>
+                <td
+                  data-tour={rowIndex === 0 ? "admins-row-email" : undefined}
+                  className="px-5 py-4 text-muted"
+                >
+                  {admin.email}
+                </td>
+                <td data-tour={rowIndex === 0 ? "admins-row-status" : undefined} className="px-5 py-4">
                   <StatusBadge status={admin.isActive ? "active" : "inactive"} />
                 </td>
-                <td className="px-5 py-4">
+                <td data-tour={rowIndex === 0 ? "admins-row-actions" : undefined} className="px-5 py-4">
                   <div className="flex items-center justify-end gap-2">
                     <Button variant="ghost" size="sm" asChild>
                       <Link href={`/admins/admins/${admin.id}/edit`}>

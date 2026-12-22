@@ -50,6 +50,7 @@ export default async function TeamPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="team"
         title="اعضای تیم"
         description="مدیریت اعضای تیم در بخش‌های مختلف."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "تیم" }]}

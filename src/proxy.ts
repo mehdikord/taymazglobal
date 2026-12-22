@@ -52,6 +52,9 @@ export const config = {
   matcher: [
     "/",
     "/(fa|en|tr|ru)/:path*",
-    "/admins/:path*",
+    "/admins",
+    // مسیرهای API از پروکسی مستثنا هستند تا بدنه آپلود (تا ۱۵۰ مگابایت) در پروکسی بافر نشود؛
+    // احراز هویت هر Route Handler در خودش بررسی می‌شود.
+    "/admins/((?!api/).*)",
   ],
 };

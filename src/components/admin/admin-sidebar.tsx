@@ -10,9 +10,9 @@ export function AdminSidebarContent({ onNavigate }: { onNavigate?: () => void })
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-col gap-6" aria-label="ناوبری پنل مدیریت">
-      {ADMIN_NAV.map((group) => (
-        <div key={group.label} className="flex flex-col gap-1">
+    <nav data-tour="shell-nav" className="flex flex-col gap-6" aria-label="ناوبری پنل مدیریت">
+      {ADMIN_NAV.map((group, groupIndex) => (
+        <div key={group.label} data-tour={`shell-nav-group-${groupIndex}`} className="flex flex-col gap-1">
           <p className="px-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
             {group.label}
           </p>

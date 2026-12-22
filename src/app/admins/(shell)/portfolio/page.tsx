@@ -64,6 +64,7 @@ export default async function PortfolioPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="portfolio"
         title="نمونه‌کارها"
         description="پروژه‌های موفق با خدمت مرتبط، کشور، شاخص‌ها و گالری."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "نمونه‌کارها" }]}

@@ -41,6 +41,7 @@ export type PortfolioGalleryItemSumAggregateOutputType = {
 export type PortfolioGalleryItemMinAggregateOutputType = {
   id: bigint | null
   portfolioItemId: bigint | null
+  type: $Enums.MediaType | null
   path: string | null
   sortOrder: number | null
   createdAt: Date | null
@@ -50,6 +51,7 @@ export type PortfolioGalleryItemMinAggregateOutputType = {
 export type PortfolioGalleryItemMaxAggregateOutputType = {
   id: bigint | null
   portfolioItemId: bigint | null
+  type: $Enums.MediaType | null
   path: string | null
   sortOrder: number | null
   createdAt: Date | null
@@ -59,6 +61,7 @@ export type PortfolioGalleryItemMaxAggregateOutputType = {
 export type PortfolioGalleryItemCountAggregateOutputType = {
   id: number
   portfolioItemId: number
+  type: number
   path: number
   sortOrder: number
   createdAt: number
@@ -82,6 +85,7 @@ export type PortfolioGalleryItemSumAggregateInputType = {
 export type PortfolioGalleryItemMinAggregateInputType = {
   id?: true
   portfolioItemId?: true
+  type?: true
   path?: true
   sortOrder?: true
   createdAt?: true
@@ -91,6 +95,7 @@ export type PortfolioGalleryItemMinAggregateInputType = {
 export type PortfolioGalleryItemMaxAggregateInputType = {
   id?: true
   portfolioItemId?: true
+  type?: true
   path?: true
   sortOrder?: true
   createdAt?: true
@@ -100,6 +105,7 @@ export type PortfolioGalleryItemMaxAggregateInputType = {
 export type PortfolioGalleryItemCountAggregateInputType = {
   id?: true
   portfolioItemId?: true
+  type?: true
   path?: true
   sortOrder?: true
   createdAt?: true
@@ -196,6 +202,7 @@ export type PortfolioGalleryItemGroupByArgs<ExtArgs extends runtime.Types.Extens
 export type PortfolioGalleryItemGroupByOutputType = {
   id: bigint
   portfolioItemId: bigint
+  type: $Enums.MediaType
   path: string | null
   sortOrder: number
   createdAt: Date | null
@@ -228,6 +235,7 @@ export type PortfolioGalleryItemWhereInput = {
   NOT?: Prisma.PortfolioGalleryItemWhereInput | Prisma.PortfolioGalleryItemWhereInput[]
   id?: Prisma.BigIntFilter<"PortfolioGalleryItem"> | bigint | number
   portfolioItemId?: Prisma.BigIntFilter<"PortfolioGalleryItem"> | bigint | number
+  type?: Prisma.EnumMediaTypeFilter<"PortfolioGalleryItem"> | $Enums.MediaType
   path?: Prisma.StringNullableFilter<"PortfolioGalleryItem"> | string | null
   sortOrder?: Prisma.IntFilter<"PortfolioGalleryItem"> | number
   createdAt?: Prisma.DateTimeNullableFilter<"PortfolioGalleryItem"> | Date | string | null
@@ -239,6 +247,7 @@ export type PortfolioGalleryItemWhereInput = {
 export type PortfolioGalleryItemOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   portfolioItemId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   path?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -254,6 +263,7 @@ export type PortfolioGalleryItemWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PortfolioGalleryItemWhereInput[]
   NOT?: Prisma.PortfolioGalleryItemWhereInput | Prisma.PortfolioGalleryItemWhereInput[]
   portfolioItemId?: Prisma.BigIntFilter<"PortfolioGalleryItem"> | bigint | number
+  type?: Prisma.EnumMediaTypeFilter<"PortfolioGalleryItem"> | $Enums.MediaType
   path?: Prisma.StringNullableFilter<"PortfolioGalleryItem"> | string | null
   sortOrder?: Prisma.IntFilter<"PortfolioGalleryItem"> | number
   createdAt?: Prisma.DateTimeNullableFilter<"PortfolioGalleryItem"> | Date | string | null
@@ -265,6 +275,7 @@ export type PortfolioGalleryItemWhereUniqueInput = Prisma.AtLeast<{
 export type PortfolioGalleryItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   portfolioItemId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   path?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -282,6 +293,7 @@ export type PortfolioGalleryItemScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PortfolioGalleryItemScalarWhereWithAggregatesInput | Prisma.PortfolioGalleryItemScalarWhereWithAggregatesInput[]
   id?: Prisma.BigIntWithAggregatesFilter<"PortfolioGalleryItem"> | bigint | number
   portfolioItemId?: Prisma.BigIntWithAggregatesFilter<"PortfolioGalleryItem"> | bigint | number
+  type?: Prisma.EnumMediaTypeWithAggregatesFilter<"PortfolioGalleryItem"> | $Enums.MediaType
   path?: Prisma.StringNullableWithAggregatesFilter<"PortfolioGalleryItem"> | string | null
   sortOrder?: Prisma.IntWithAggregatesFilter<"PortfolioGalleryItem"> | number
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PortfolioGalleryItem"> | Date | string | null
@@ -290,6 +302,7 @@ export type PortfolioGalleryItemScalarWhereWithAggregatesInput = {
 
 export type PortfolioGalleryItemCreateInput = {
   id?: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -301,6 +314,7 @@ export type PortfolioGalleryItemCreateInput = {
 export type PortfolioGalleryItemUncheckedCreateInput = {
   id?: bigint | number
   portfolioItemId: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -310,6 +324,7 @@ export type PortfolioGalleryItemUncheckedCreateInput = {
 
 export type PortfolioGalleryItemUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -321,6 +336,7 @@ export type PortfolioGalleryItemUpdateInput = {
 export type PortfolioGalleryItemUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   portfolioItemId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -331,6 +347,7 @@ export type PortfolioGalleryItemUncheckedUpdateInput = {
 export type PortfolioGalleryItemCreateManyInput = {
   id?: bigint | number
   portfolioItemId: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -339,6 +356,7 @@ export type PortfolioGalleryItemCreateManyInput = {
 
 export type PortfolioGalleryItemUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -348,6 +366,7 @@ export type PortfolioGalleryItemUpdateManyMutationInput = {
 export type PortfolioGalleryItemUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   portfolioItemId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -373,6 +392,7 @@ export type PortfolioGalleryItemOrderByRelevanceInput = {
 export type PortfolioGalleryItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   portfolioItemId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   path?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -388,6 +408,7 @@ export type PortfolioGalleryItemAvgOrderByAggregateInput = {
 export type PortfolioGalleryItemMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   portfolioItemId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   path?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -397,6 +418,7 @@ export type PortfolioGalleryItemMaxOrderByAggregateInput = {
 export type PortfolioGalleryItemMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   portfolioItemId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   path?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -472,6 +494,7 @@ export type PortfolioGalleryItemUpdateOneRequiredWithoutTranslationsNestedInput 
 
 export type PortfolioGalleryItemCreateWithoutPortfolioItemInput = {
   id?: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -481,6 +504,7 @@ export type PortfolioGalleryItemCreateWithoutPortfolioItemInput = {
 
 export type PortfolioGalleryItemUncheckedCreateWithoutPortfolioItemInput = {
   id?: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -520,6 +544,7 @@ export type PortfolioGalleryItemScalarWhereInput = {
   NOT?: Prisma.PortfolioGalleryItemScalarWhereInput | Prisma.PortfolioGalleryItemScalarWhereInput[]
   id?: Prisma.BigIntFilter<"PortfolioGalleryItem"> | bigint | number
   portfolioItemId?: Prisma.BigIntFilter<"PortfolioGalleryItem"> | bigint | number
+  type?: Prisma.EnumMediaTypeFilter<"PortfolioGalleryItem"> | $Enums.MediaType
   path?: Prisma.StringNullableFilter<"PortfolioGalleryItem"> | string | null
   sortOrder?: Prisma.IntFilter<"PortfolioGalleryItem"> | number
   createdAt?: Prisma.DateTimeNullableFilter<"PortfolioGalleryItem"> | Date | string | null
@@ -528,6 +553,7 @@ export type PortfolioGalleryItemScalarWhereInput = {
 
 export type PortfolioGalleryItemCreateWithoutTranslationsInput = {
   id?: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -538,6 +564,7 @@ export type PortfolioGalleryItemCreateWithoutTranslationsInput = {
 export type PortfolioGalleryItemUncheckedCreateWithoutTranslationsInput = {
   id?: bigint | number
   portfolioItemId: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -562,6 +589,7 @@ export type PortfolioGalleryItemUpdateToOneWithWhereWithoutTranslationsInput = {
 
 export type PortfolioGalleryItemUpdateWithoutTranslationsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -572,6 +600,7 @@ export type PortfolioGalleryItemUpdateWithoutTranslationsInput = {
 export type PortfolioGalleryItemUncheckedUpdateWithoutTranslationsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   portfolioItemId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -580,6 +609,7 @@ export type PortfolioGalleryItemUncheckedUpdateWithoutTranslationsInput = {
 
 export type PortfolioGalleryItemCreateManyPortfolioItemInput = {
   id?: bigint | number
+  type?: $Enums.MediaType
   path?: string | null
   sortOrder?: number
   createdAt?: Date | string | null
@@ -588,6 +618,7 @@ export type PortfolioGalleryItemCreateManyPortfolioItemInput = {
 
 export type PortfolioGalleryItemUpdateWithoutPortfolioItemInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -597,6 +628,7 @@ export type PortfolioGalleryItemUpdateWithoutPortfolioItemInput = {
 
 export type PortfolioGalleryItemUncheckedUpdateWithoutPortfolioItemInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -606,6 +638,7 @@ export type PortfolioGalleryItemUncheckedUpdateWithoutPortfolioItemInput = {
 
 export type PortfolioGalleryItemUncheckedUpdateManyWithoutPortfolioItemInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   path?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -646,6 +679,7 @@ export type PortfolioGalleryItemCountOutputTypeCountTranslationsArgs<ExtArgs ext
 export type PortfolioGalleryItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   portfolioItemId?: boolean
+  type?: boolean
   path?: boolean
   sortOrder?: boolean
   createdAt?: boolean
@@ -660,13 +694,14 @@ export type PortfolioGalleryItemSelect<ExtArgs extends runtime.Types.Extensions.
 export type PortfolioGalleryItemSelectScalar = {
   id?: boolean
   portfolioItemId?: boolean
+  type?: boolean
   path?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PortfolioGalleryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "portfolioItemId" | "path" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["portfolioGalleryItem"]>
+export type PortfolioGalleryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "portfolioItemId" | "type" | "path" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["portfolioGalleryItem"]>
 export type PortfolioGalleryItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   portfolioItem?: boolean | Prisma.PortfolioItemDefaultArgs<ExtArgs>
   translations?: boolean | Prisma.PortfolioGalleryItem$translationsArgs<ExtArgs>
@@ -682,6 +717,7 @@ export type $PortfolioGalleryItemPayload<ExtArgs extends runtime.Types.Extension
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
     portfolioItemId: bigint
+    type: $Enums.MediaType
     path: string | null
     sortOrder: number
     createdAt: Date | null
@@ -1059,6 +1095,7 @@ export interface Prisma__PortfolioGalleryItemClient<T, Null = never, ExtArgs ext
 export interface PortfolioGalleryItemFieldRefs {
   readonly id: Prisma.FieldRef<"PortfolioGalleryItem", 'BigInt'>
   readonly portfolioItemId: Prisma.FieldRef<"PortfolioGalleryItem", 'BigInt'>
+  readonly type: Prisma.FieldRef<"PortfolioGalleryItem", 'MediaType'>
   readonly path: Prisma.FieldRef<"PortfolioGalleryItem", 'String'>
   readonly sortOrder: Prisma.FieldRef<"PortfolioGalleryItem", 'Int'>
   readonly createdAt: Prisma.FieldRef<"PortfolioGalleryItem", 'DateTime'>

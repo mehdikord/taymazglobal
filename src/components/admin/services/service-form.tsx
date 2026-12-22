@@ -134,12 +134,12 @@ export function ServiceForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات پایه</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="service-slug">
             <Label htmlFor="slug">اسلاگ</Label>
             <Input id="slug" dir="ltr" placeholder="export-consulting" disabled={editing} {...register("slug")} />
             {errors.slug ? <p className="text-xs font-medium text-red-600">{errors.slug.message}</p> : null}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="service-icon">
             <Label htmlFor="icon">آیکون</Label>
             <Select id="icon" {...register("icon")}>
               {Object.entries(ICON_LABELS).map(([value, label]) => (
@@ -149,11 +149,11 @@ export function ServiceForm({
               ))}
             </Select>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="service-sort-order">
             <Label htmlFor="sortOrder">ترتیب نمایش</Label>
             <Input id="sortOrder" type="number" min={0} {...register("sortOrder")} />
           </div>
-          <div className="flex items-end gap-6 pb-1">
+          <div className="flex items-end gap-6 pb-1" data-tour="service-flags">
             <label className="flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-700">
               <Checkbox {...register("isFeatured")} />
               ویژه
@@ -169,33 +169,33 @@ export function ServiceForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">محتوا (۴ زبان)</h2>
         <div className="flex flex-col gap-6">
-          <TranslationsEditor label="عنوان" value={watch("title")} onChange={handleTitleChange} />
-          <TranslationsEditor label="خلاصه" type="textarea" rows={2} value={watch("summary")} onChange={(v) => setValue("summary", v)} />
-          <TranslationsEditor label="توضیحات" type="textarea" rows={5} value={watch("description")} onChange={(v) => setValue("description", v)} />
+          <TranslationsEditor tour="service-title" label="عنوان" value={watch("title")} onChange={handleTitleChange} />
+          <TranslationsEditor tour="service-summary" label="خلاصه" type="textarea" rows={2} value={watch("summary")} onChange={(v) => setValue("summary", v)} />
+          <TranslationsEditor tour="service-description" label="توضیحات" type="textarea" rows={5} value={watch("description")} onChange={(v) => setValue("description", v)} />
         </div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">مزایا و مراحل</h2>
         <div className="grid gap-8 lg:grid-cols-2">
-          <LocalizedListEditor label="مزایا" value={watch("benefits") ?? []} onChange={(v) => setValue("benefits", v)} />
-          <LocalizedListEditor label="مراحل" value={watch("steps") ?? []} onChange={(v) => setValue("steps", v)} />
+          <LocalizedListEditor tour="service-benefits" label="مزایا" value={watch("benefits") ?? []} onChange={(v) => setValue("benefits", v)} />
+          <LocalizedListEditor tour="service-steps" label="مراحل" value={watch("steps") ?? []} onChange={(v) => setValue("steps", v)} />
         </div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <FaqEditor label="پرسش‌های متداول" value={watch("faq") ?? []} onChange={(v) => setValue("faq", v)} />
+        <FaqEditor tour="service-faq" label="پرسش‌های متداول" value={watch("faq") ?? []} onChange={(v) => setValue("faq", v)} />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">ارتباطات</h2>
         <div className="grid gap-8 lg:grid-cols-2">
-          <MultiCheckbox label="کشورهای تحت پوشش" options={countryOptions} selected={watch("countryIds") ?? []} onChange={(v) => setValue("countryIds", v)} />
-          <MultiCheckbox label="تگ‌ها" options={tagOptions} selected={watch("tagIds") ?? []} onChange={(v) => setValue("tagIds", v)} />
+          <MultiCheckbox tour="service-countries" label="کشورهای تحت پوشش" options={countryOptions} selected={watch("countryIds") ?? []} onChange={(v) => setValue("countryIds", v)} />
+          <MultiCheckbox tour="service-tags" label="تگ‌ها" options={tagOptions} selected={watch("tagIds") ?? []} onChange={(v) => setValue("tagIds", v)} />
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

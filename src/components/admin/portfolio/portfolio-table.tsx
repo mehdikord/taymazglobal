@@ -56,6 +56,7 @@ export function PortfolioTable({ rows, total, page, q, filters }: PortfolioTable
     {
       key: "title",
       header: "عنوان",
+      tour: "portfolio-row-title",
       render: (row: PortfolioAdminRow) => (
         <div className="flex flex-col">
           <span className="font-bold text-slate-800">{row.titleFa || "—"}</span>
@@ -68,6 +69,7 @@ export function PortfolioTable({ rows, total, page, q, filters }: PortfolioTable
     {
       key: "service",
       header: "خدمت",
+      tour: "portfolio-row-service",
       render: (row: PortfolioAdminRow) => <span className="text-slate-600">{row.serviceName}</span>,
     },
     {
@@ -79,6 +81,7 @@ export function PortfolioTable({ rows, total, page, q, filters }: PortfolioTable
       key: "year",
       header: "سال",
       className: "w-20",
+      tour: "portfolio-row-year",
       render: (row: PortfolioAdminRow) => (
         <span className="tabular-nums text-slate-600">{row.year}</span>
       ),
@@ -98,6 +101,7 @@ export function PortfolioTable({ rows, total, page, q, filters }: PortfolioTable
       key: "status",
       header: "وضعیت",
       className: "w-28",
+      tour: "portfolio-row-status",
       render: (row: PortfolioAdminRow) => (
         <StatusBadge status={row.isActive ? "active" : "inactive"} />
       ),
@@ -106,6 +110,7 @@ export function PortfolioTable({ rows, total, page, q, filters }: PortfolioTable
       key: "actions",
       header: "اکشن‌ها",
       className: "w-48",
+      tour: "portfolio-row-actions",
       render: (row: PortfolioAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/portfolio/${row.id}/edit`}>

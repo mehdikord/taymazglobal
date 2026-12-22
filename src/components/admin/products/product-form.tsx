@@ -58,6 +58,7 @@ type FormData = z.output<typeof schema>;
 
 const EMPTY_LOCALE = { fa: "", en: "", tr: "", ru: "" };
 const EMPTY_SPEC: SpecRow = { label: { ...EMPTY_LOCALE }, value: { ...EMPTY_LOCALE } };
+const GALLERY_MEDIA_TYPES = ["image", "video"] as const;
 
 export function ProductForm({
   defaultValues,
@@ -107,10 +108,13 @@ export function ProductForm({
     if (!editing && !watch("slug") && value.en) setValue("slug", slugify(value.en));
   }
 
-  function handleMediaChange(paths: string[]) {
-    const next = paths.map((path) => {
-      const existing = (watch("media") ?? []).find((m) => m.path === path);
-      return existing ?? { path, type: "image" as const, alt: { ...EMPTY_LOCALE } };
+  function handleMediaChange(items: Array<{ path: string; type: "image" | "video" }>) {
+    const current = watch("media") ?? [];
+    const next = items.map((item) => {
+      const existing = current.find((media) => media.path === item.path);
+      return existing
+        ? { ...existing, type: item.type }
+        : { path: item.path, type: item.type, alt: { ...EMPTY_LOCALE } };
     });
     setValue("media", next);
   }
@@ -136,12 +140,12 @@ export function ProductForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات پایه</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="product-slug">
             <Label htmlFor="slug">اسلاگ</Label>
             <Input id="slug" dir="ltr" placeholder="cement-clinker" disabled={editing} {...register("slug")} />
             {errors.slug ? <p className="text-xs font-medium text-red-600">{errors.slug.message}</p> : null}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="product-category">
             <Label htmlFor="categoryId">دسته‌بندی</Label>
             <Select id="categoryId" {...register("categoryId")}>
               <option value="">انتخاب دسته…</option>
@@ -159,14 +163,14 @@ export function ProductForm({
               ) : null;
             })()}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="product-type">
             <Label htmlFor="type">نوع</Label>
             <Select id="type" {...register("type")}>
               <option value="physical">محصول فیزیکی</option>
               <option value="service">محصول خدمتی</option>
             </Select>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="product-price-type">
             <Label htmlFor="priceType">نحوه قیمت‌گذاری</Label>
             <Select id="priceType" {...register("priceType")}>
               <option value="fixed">قیمت ثابت</option>
@@ -179,17 +183,17 @@ export function ProductForm({
         <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {priceType !== "inquiry" ? (
             <>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2" data-tour="product-price">
                 <Label htmlFor="price">قیمت</Label>
                 <Input id="price" dir="ltr" type="number" step="0.01" placeholder="1200.00" {...register("price")} />
               </div>
               {priceType === "range" ? (
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2" data-tour="product-price-max">
                   <Label htmlFor="priceMax">حداکثر قیمت</Label>
                   <Input id="priceMax" dir="ltr" type="number" step="0.01" placeholder="2500.00" {...register("priceMax")} />
                 </div>
               ) : null}
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2" data-tour="product-currency">
                 <Label htmlFor="currency">ارز</Label>
                 <Select id="currency" {...register("currency")}>
                   <option value="USD">USD</option>
@@ -199,50 +203,64 @@ export function ProductForm({
               </div>
             </>
           ) : (
-            <p className="col-span-full rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-500">
+            <p
+              data-tour="product-price-note"
+              className="col-span-full rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-500"
+            >
               برای این محصول قیمت نمایش داده نمی‌شود و مشتری درخواست استعلام ثبت می‌کند.
             </p>
           )}
         </div>
 
         <div className="mt-5 flex items-end gap-8">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="product-sort-order">
             <Label htmlFor="sortOrder">ترتیب نمایش</Label>
             <Input id="sortOrder" type="number" min={0} className="max-w-28" {...register("sortOrder")} />
           </div>
-          <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700">
-            <Checkbox {...register("isFeatured")} />
-            ویژه
-          </label>
-          <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700">
-            <Checkbox {...register("isActive")} />
-            فعال
-          </label>
+          <div className="flex items-end gap-8" data-tour="product-flags">
+            <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700">
+              <Checkbox {...register("isFeatured")} />
+              ویژه
+            </label>
+            <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700">
+              <Checkbox {...register("isActive")} />
+              فعال
+            </label>
+          </div>
         </div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">محتوا (۴ زبان)</h2>
         <div className="flex flex-col gap-6">
-          <TranslationsEditor label="عنوان" value={watch("title")} onChange={handleTitleChange} />
-          <TranslationsEditor label="خلاصه" type="textarea" rows={2} value={watch("summary")} onChange={(v) => setValue("summary", v)} />
-          <TranslationsEditor label="توضیحات" type="textarea" rows={5} value={watch("description")} onChange={(v) => setValue("description", v)} />
+          <TranslationsEditor tour="product-title" label="عنوان" value={watch("title")} onChange={handleTitleChange} />
+          <TranslationsEditor tour="product-summary" label="خلاصه" type="textarea" rows={2} value={watch("summary")} onChange={(v) => setValue("summary", v)} />
+          <TranslationsEditor tour="product-description" label="توضیحات" type="textarea" rows={5} value={watch("description")} onChange={(v) => setValue("description", v)} />
         </div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <SpecsEditor label="مشخصات فنی" value={watch("specs") ?? []} onChange={(v) => setValue("specs", v)} />
+        <SpecsEditor tour="product-specs" label="مشخصات فنی" value={watch("specs") ?? []} onChange={(v) => setValue("specs", v)} />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-4 text-base font-extrabold text-slate-900">گالری تصاویر</h2>
-        <MediaManager label="افزودن تصویر" value={media.map((m) => m.path)} onChange={handleMediaChange} folder="products" maxItems={10} />
+        <h2 className="mb-4 text-base font-extrabold text-slate-900">گالری تصاویر و ویدیو</h2>
+        <MediaManager
+          tour="product-media"
+          mode="typed"
+          label="افزودن تصویر یا ویدیو"
+          value={media.map((item) => ({ path: item.path, type: item.type }))}
+          onChange={handleMediaChange}
+          folder="products"
+          maxItems={10}
+          allowedTypes={GALLERY_MEDIA_TYPES}
+        />
         {media.length > 0 ? (
           <div className="mt-4 flex flex-col gap-4">
             {media.map((item, index) => (
               <TranslationsEditor
                 key={item.path}
-                label={`متن جایگزین تصویر ${index + 1}`}
+                label={`متن جایگزین ${item.type === "video" ? "ویدیو" : "تصویر"} ${index + 1}`}
                 value={item.alt}
                 onChange={(alt) =>
                   setValue(
@@ -258,10 +276,10 @@ export function ProductForm({
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">تگ‌ها</h2>
-        <MultiCheckbox label="تگ‌های محصول" options={tagOptions} selected={watch("tagIds") ?? []} onChange={(v) => setValue("tagIds", v)} />
+        <MultiCheckbox tour="product-tags" label="تگ‌های محصول" options={tagOptions} selected={watch("tagIds") ?? []} onChange={(v) => setValue("tagIds", v)} />
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

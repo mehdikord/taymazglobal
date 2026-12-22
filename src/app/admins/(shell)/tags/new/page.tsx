@@ -10,6 +10,7 @@ export default async function NewTagPage() {
   return (
     <div>
       <PageHeader
+        tour="tags-new"
         title="افزودن تگ"
         description="اسلاگ یکتا و نام در هر چهار زبان."
         breadcrumb={[{ label: "تگ‌ها", href: "/admins/tags" }, { label: "افزودن تگ" }]}

@@ -23,6 +23,7 @@ export function OrdersTable({ rows, total, page, q, filters }: OrdersTableProps)
     {
       key: "order",
       header: "سفارش",
+      tour: "orders-row-order",
       render: (row: OrderAdminRow) => (
         <div className="flex flex-col">
           <span className="font-mono text-xs font-bold text-brand-navy" dir="ltr">
@@ -40,6 +41,7 @@ export function OrdersTable({ rows, total, page, q, filters }: OrdersTableProps)
     {
       key: "customer",
       header: "مشتری",
+      tour: "orders-row-customer",
       render: (row: OrderAdminRow) => (
         <div className="flex flex-col text-slate-600">
           <span className="font-bold text-slate-700">{row.contactName}</span>
@@ -57,6 +59,7 @@ export function OrdersTable({ rows, total, page, q, filters }: OrdersTableProps)
     {
       key: "status",
       header: "وضعیت",
+      tour: "orders-row-status",
       render: (row: OrderAdminRow) => (
         <span className="inline-flex rounded-full bg-brand-navy/10 px-2.5 py-1 text-xs font-bold text-brand-navy">
           {ORDER_STATUS_LABELS[row.status]}
@@ -67,6 +70,7 @@ export function OrdersTable({ rows, total, page, q, filters }: OrdersTableProps)
       key: "actions",
       header: "",
       className: "w-24",
+      tour: "orders-row-actions",
       render: (row: OrderAdminRow) => (
         <Link href={`/admins/orders/${row.id}`}>
           <Button variant="outline" size="sm">

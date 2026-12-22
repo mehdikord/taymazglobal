@@ -10,6 +10,7 @@ export default async function NewCountryPage() {
   return (
     <div>
       <PageHeader
+        tour="countries-new"
         title="افزودن کشور"
         description="کد ISO دوبخشی و نام/منطقه در هر چهار زبان."
         breadcrumb={[{ label: "کشورها", href: "/admins/countries" }, { label: "افزودن کشور" }]}

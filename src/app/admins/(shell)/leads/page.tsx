@@ -77,15 +77,20 @@ export default async function LeadsPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="leads"
         title="لیدها"
         description="پیام‌های تماس و درخواست‌های استعلام مشتریان."
         breadcrumb={[{ label: "مدیریت فروش", href: "/admins/dashboard" }, { label: "لیدها" }]}
       />
 
-      <div className="mb-6 flex gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200">
+      <div
+        data-tour="leads-tabs"
+        className="mb-6 flex gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200"
+      >
         {TABS.map((item) => (
           <Link
             key={item.key}
+            data-tour={item.key === "contact" ? "leads-tab-contact" : "leads-tab-inquiry"}
             href={item.key === "contact" ? "/admins/leads?tab=contact" : "/admins/leads?tab=inquiry"}
             className={cn(
               "flex-1 rounded-lg px-4 py-2 text-center text-sm font-bold transition-colors",

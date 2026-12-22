@@ -37,6 +37,7 @@ export default async function OfficesPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="offices"
         title="دفاتر"
         description="دفاتر و شعب در کشورهای مختلف؛ در صفحه تماس نمایش داده می‌شوند."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "دفاتر" }]}

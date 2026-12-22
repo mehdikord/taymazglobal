@@ -95,6 +95,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="products"
         title="محصولات"
         description="محصولات و خدمات با دسته‌بندی، قیمت‌گذاری، مشخصات و گالری."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "محصولات" }]}

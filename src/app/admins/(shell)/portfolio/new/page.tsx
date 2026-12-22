@@ -13,6 +13,7 @@ export default async function NewPortfolioPage() {
   return (
     <div>
       <PageHeader
+        tour="portfolio-new"
         title="افزودن نمونه‌کار"
         description="نمونه‌کار را با خدمت، کشور، شاخص‌ها و گالری ثبت کنید."
         breadcrumb={[{ label: "نمونه‌کارها", href: "/admins/portfolio" }, { label: "افزودن نمونه‌کار" }]}

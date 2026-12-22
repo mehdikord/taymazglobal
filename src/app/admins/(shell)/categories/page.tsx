@@ -16,6 +16,7 @@ export default async function CategoriesPage() {
   return (
     <div>
       <PageHeader
+        tour="categories"
         title="دسته‌بندی محصولات"
         description="ساختار درختی دسته‌ها؛ هر دسته می‌تواند زیردسته‌های چندسطحی داشته باشد."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "دسته‌بندی‌ها" }]}

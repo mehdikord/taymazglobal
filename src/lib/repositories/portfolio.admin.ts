@@ -31,7 +31,7 @@ export type PortfolioAdminDetail = {
   outcome: Record<Locale, string>;
   route: Record<Locale, string>;
   metrics: Array<{ value: string; label: Record<Locale, string> }>;
-  gallery: string[];
+  gallery: Array<{ path: string; type: "image" | "video" }>;
 };
 
 type ListParams = {
@@ -138,7 +138,9 @@ export async function getPortfolioAdmin(id: string): Promise<PortfolioAdminDetai
       for (const t of metric.translations) label[t.locale] = t.label ?? "";
       return { value: metric.value, label };
     }),
-    gallery: item.galleryItems.map((g) => g.path ?? "").filter(Boolean),
+    gallery: item.galleryItems
+      .filter((g) => Boolean(g.path))
+      .map((g) => ({ path: g.path ?? "", type: g.type })),
   };
 
   for (const t of item.translations) {

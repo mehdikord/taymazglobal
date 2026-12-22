@@ -27,6 +27,7 @@ type AdminListShellProps<T> = {
   q: string;
   searchPlaceholder?: string;
   filters?: ListFilter[];
+  toolbar?: React.ReactNode;
   loading?: boolean;
   emptyState?: React.ReactNode;
   emptyText?: string;
@@ -44,6 +45,7 @@ export function AdminListShell<T>({
   q,
   searchPlaceholder,
   filters = [],
+  toolbar,
   loading = false,
   emptyState,
   emptyText,
@@ -71,7 +73,7 @@ export function AdminListShell<T>({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className={cn("flex items-center gap-2", isPending && "opacity-60")}>
+      <div data-tour="list-filters" className={cn("flex flex-wrap items-center gap-2", isPending && "opacity-60")}>
         {filters.map((filter) => (
           <Select
             key={filter.key}
@@ -102,6 +104,7 @@ export function AdminListShell<T>({
         onPageChange={(nextPage) => buildQuery({ page: nextPage })}
         searchValue={q}
         onSearch={(value) => buildQuery({ q: value, page: 1 })}
+        toolbar={toolbar}
         loading={loading || isPending}
         emptyState={emptyState ?? (emptyText ? <p className="p-6 text-center text-sm text-slate-400">{emptyText}</p> : undefined)}
       />

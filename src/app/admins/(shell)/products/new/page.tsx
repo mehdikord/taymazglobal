@@ -13,6 +13,7 @@ export default async function NewProductPage() {
   return (
     <div>
       <PageHeader
+        tour="products-new"
         title="افزودن محصول"
         description="محصول را با دسته‌بندی، قیمت‌گذاری، مشخصات و گالری ثبت کنید."
         breadcrumb={[{ label: "محصولات", href: "/admins/products" }, { label: "افزودن محصول" }]}

@@ -61,6 +61,7 @@ export function ContactMessagesTable({ rows, total, page, q, filters }: ContactM
     {
       key: "name",
       header: "فرستنده",
+      tour: "leads-contact-row-name",
       render: (row: ContactMessageAdminRow) => (
         <div className="flex flex-col">
           <span className="font-bold text-slate-800">{row.name}</span>
@@ -73,6 +74,7 @@ export function ContactMessagesTable({ rows, total, page, q, filters }: ContactM
     {
       key: "subject",
       header: "موضوع",
+      tour: "leads-contact-row-subject",
       render: (row: ContactMessageAdminRow) => (
         <span className="font-medium text-slate-700">{row.subject}</span>
       ),
@@ -96,6 +98,7 @@ export function ContactMessagesTable({ rows, total, page, q, filters }: ContactM
     {
       key: "status",
       header: "وضعیت",
+      tour: "leads-contact-row-status",
       render: (row: ContactMessageAdminRow) => (
         <span className="inline-flex rounded-full bg-brand-navy/10 px-2.5 py-1 text-xs font-bold text-brand-navy">
           {LEAD_STATUS_LABELS[row.status]}
@@ -106,6 +109,7 @@ export function ContactMessagesTable({ rows, total, page, q, filters }: ContactM
       key: "actions",
       header: "اکشن‌ها",
       className: "w-56",
+      tour: "leads-contact-row-actions",
       render: (row: ContactMessageAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/leads/contact/${row.id}`}>

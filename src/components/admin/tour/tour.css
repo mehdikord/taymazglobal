@@ -1,0 +1,345 @@
+/* استایل پاپ‌اور تور مدیریت — همه انتخابگرها با .driver-popover.admin-tour شروع می‌شوند
+   تا از all:unset و قواعد driver.css با specificity بالاتر جلو بزنند. */
+
+.driver-popover.admin-tour {
+  all: unset;
+  box-sizing: border-box;
+  direction: rtl;
+  text-align: start;
+  width: min(360px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  min-width: 0;
+  padding: 18px 18px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    0 24px 60px -26px rgba(10, 36, 82, 0.5),
+    0 6px 18px -10px rgba(15, 23, 42, 0.22);
+  font-family: var(--font-vazirmatn), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.95;
+  z-index: 1000000000;
+  pointer-events: auto;
+  position: fixed;
+  top: 0;
+  right: 0;
+}
+
+.driver-popover.admin-tour *,
+.driver-popover.admin-tour *::before,
+.driver-popover.admin-tour *::after {
+  box-sizing: border-box;
+}
+
+.driver-popover.admin-tour .driver-popover-title {
+  all: unset;
+  display: block;
+  padding-inline-end: 30px;
+  color: #123977;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.driver-popover.admin-tour .driver-popover-title:not([style*="none"]) + .driver-popover-description {
+  margin-top: 7px;
+}
+
+.driver-popover.admin-tour .driver-popover-description {
+  all: unset;
+  display: block;
+  color: #475569;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.95;
+}
+
+.driver-popover.admin-tour .driver-popover-description p {
+  margin: 0;
+}
+
+.driver-popover.admin-tour .driver-popover-description p + p {
+  margin-top: 6px;
+}
+
+.driver-popover.admin-tour .driver-popover-description ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.driver-popover.admin-tour .driver-popover-description li {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 15px;
+}
+
+.driver-popover.admin-tour .driver-popover-description li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.82em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5b8df6, #2f62e6);
+  transform: translateY(-50%);
+}
+
+.driver-popover.admin-tour .driver-popover-description b,
+.driver-popover.admin-tour .driver-popover-description strong {
+  color: #123977;
+  font-weight: 800;
+}
+
+.driver-popover.admin-tour .driver-popover-description kbd {
+  display: inline-block;
+  margin-inline: 2px;
+  padding: 1px 6px;
+  border: 1px solid #e2e8f0;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  direction: ltr;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.driver-popover.admin-tour .tour-note {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 7px 10px;
+  border: 1px solid rgba(91, 141, 246, 0.18);
+  border-radius: 10px;
+  background: rgba(91, 141, 246, 0.08);
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.driver-popover.admin-tour .tour-note::before {
+  content: "نکته:";
+  flex: none;
+  color: #2f62e6;
+  font-weight: 800;
+}
+
+.driver-popover.admin-tour .driver-popover-close-btn {
+  all: unset;
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.driver-popover.admin-tour .driver-popover-close-btn:hover,
+.driver-popover.admin-tour .driver-popover-close-btn:focus-visible {
+  background: #f1f5f9;
+  color: #123977;
+  outline: none;
+}
+
+.driver-popover.admin-tour .driver-popover-close-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(252, 20, 34, 0.18);
+}
+
+.driver-popover.admin-tour .driver-popover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  direction: rtl;
+  text-align: start;
+}
+
+.driver-popover.admin-tour .driver-popover-progress-text {
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.driver-popover.admin-tour .driver-popover-navigation-btns {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.driver-popover.admin-tour .driver-popover-navigation-btns button + button {
+  margin-inline-start: 0;
+}
+
+.driver-popover.admin-tour .driver-popover-footer-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.driver-popover.admin-tour .driver-popover-next-btn {
+  border: 1px solid transparent;
+  background: #123977;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -10px rgba(18, 57, 119, 0.85);
+}
+
+.driver-popover.admin-tour .driver-popover-next-btn:hover {
+  background: #0a2452;
+}
+
+.driver-popover.admin-tour .driver-popover-next-btn:active {
+  transform: scale(0.98);
+}
+
+.driver-popover.admin-tour .driver-popover-prev-btn {
+  border: 1px solid #dbe3ef;
+  background: #ffffff;
+  color: #123977;
+}
+
+.driver-popover.admin-tour .driver-popover-prev-btn:hover {
+  border-color: rgba(18, 57, 119, 0.3);
+  background: #eaf0f9;
+}
+
+.driver-popover.admin-tour .driver-popover-prev-btn:active {
+  transform: scale(0.98);
+}
+
+.driver-popover.admin-tour .driver-popover-footer-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(47, 98, 230, 0.28);
+}
+
+.driver-popover.admin-tour .driver-popover-footer .driver-popover-btn-disabled {
+  display: none !important;
+}
+
+.driver-popover.admin-tour .driver-popover-arrow {
+  border: 7px solid #ffffff;
+}
+
+.driver-popover.admin-tour .driver-popover-arrow.driver-popover-arrow-side-top {
+  top: 100%;
+  bottom: auto;
+  border-top-color: #ffffff;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.driver-popover.admin-tour .driver-popover-arrow.driver-popover-arrow-side-bottom {
+  top: auto;
+  bottom: 100%;
+  border-bottom-color: #ffffff;
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.driver-popover.admin-tour .driver-popover-arrow.driver-popover-arrow-side-left {
+  left: 100%;
+  right: auto;
+  border-left-color: #ffffff;
+  border-right-color: transparent;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.driver-popover.admin-tour .driver-popover-arrow.driver-popover-arrow-side-right {
+  left: auto;
+  right: 100%;
+  border-right-color: #ffffff;
+  border-left-color: transparent;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.driver-popover.admin-tour.driver-popover-waiting .driver-popover-title,
+.driver-popover.admin-tour.driver-popover-waiting .driver-popover-description,
+.driver-popover.admin-tour.driver-popover-waiting .driver-popover-footer {
+  opacity: 0.6;
+}
+
+@media (max-width: 420px) {
+  .driver-popover.admin-tour {
+    padding: 16px 15px 12px;
+    border-radius: 16px;
+  }
+
+  .driver-popover.admin-tour .driver-popover-title {
+    font-size: 14px;
+  }
+
+  .driver-popover.admin-tour .driver-popover-description {
+    font-size: 12.5px;
+  }
+
+  .driver-popover.admin-tour .driver-popover-footer {
+    gap: 6px;
+  }
+
+  .driver-popover.admin-tour .driver-popover-footer-btn {
+    min-height: 36px;
+    padding: 0 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .driver-popover.admin-tour,
+  .driver-popover.admin-tour *,
+  .driver-popover.admin-tour *::before,
+  .driver-popover.admin-tour *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

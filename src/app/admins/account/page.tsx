@@ -10,6 +10,7 @@ export default async function AccountPage() {
   return (
     <div>
       <PageHeader
+        tour="account"
         title="تنظیمات حساب"
         description={`ورود به عنوان ${admin.name}`}
         breadcrumb={[{ label: "حساب" }]}

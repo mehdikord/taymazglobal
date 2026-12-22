@@ -12,6 +12,7 @@ export default async function NewOfficePage() {
   return (
     <div>
       <PageHeader
+        tour="offices-new"
         title="افزودن دفتر"
         description="اطلاعات تماس و آدرس دفتر در چهار زبان."
         breadcrumb={[{ label: "دفاتر", href: "/admins/offices" }, { label: "افزودن دفتر" }]}

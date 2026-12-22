@@ -9,12 +9,15 @@ import { MediaPickerDialog } from "@/components/admin/media/media-picker-dialog"
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
+const IMAGE_ONLY_TYPES = ["image"] as const;
+
 type ImageInputProps = {
   label?: string;
   value: string | null;
   onChange: (path: string | null) => void;
   folder?: string;
   aspectClass?: string;
+  tour?: string;
 };
 
 export function ImageInput({
@@ -22,11 +25,12 @@ export function ImageInput({
   value,
   onChange,
   aspectClass = "aspect-video",
+  tour,
 }: ImageInputProps) {
   const [pickerOpen, setPickerOpen] = useState(false);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" data-tour={tour}>
       {label ? <Label className="text-sm font-bold text-slate-700">{label}</Label> : null}
 
       <div
@@ -81,6 +85,7 @@ export function ImageInput({
         open={pickerOpen}
         onOpenChange={setPickerOpen}
         mode="single"
+        allowedTypes={IMAGE_ONLY_TYPES}
         seedPaths={value ? [value] : []}
         onConfirm={(paths) => {
           const next = paths[0] ?? null;

@@ -10,6 +10,7 @@ export default async function NewAdminPage() {
   return (
     <div>
       <PageHeader
+        tour="admins-new"
         title="افزودن مدیر"
         description="دسترسی جدید به پنل مدیریت ایجاد کنید."
         breadcrumb={[{ label: "مدیران", href: "/admins/admins" }, { label: "افزودن مدیر" }]}

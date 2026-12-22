@@ -52,6 +52,7 @@ export default async function ServicesPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="services"
         title="خدمات"
         description="خدمات صادراتی و تجاری؛ با ترجمه، کشورها و تگ‌های مرتبط."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "خدمات" }]}

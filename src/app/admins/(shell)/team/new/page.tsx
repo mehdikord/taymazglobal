@@ -10,6 +10,7 @@ export default async function NewTeamMemberPage() {
   return (
     <div>
       <PageHeader
+        tour="team-new"
         title="افزودن عضو تیم"
         description="اطلاعات پایه، تصویر و محتوای چهار زبانه."
         breadcrumb={[{ label: "تیم", href: "/admins/team" }, { label: "افزودن عضو" }]}

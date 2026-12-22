@@ -123,7 +123,7 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
 
   return (
     <>
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div data-tour="list-stats" className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <TreeStat icon={Layers} label="کل دسته‌ها" value={fa(stats.total)} />
         <TreeStat icon={FolderTree} label="دسته‌های اصلی" value={fa(stats.roots)} />
         <TreeStat icon={CornerDownLeft} label="زیردسته‌ها" value={fa(stats.subs)} />
@@ -131,9 +131,12 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          data-tour="list-filters"
+          className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative w-full sm:w-72">
+            <div data-tour="list-search" className="relative w-full sm:w-72">
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
@@ -168,7 +171,7 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
               <option value="inactive">غیرفعال</option>
             </Select>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div data-tour="list-toolbar" className="flex items-center gap-1.5">
             <Button
               variant="ghost"
               size="sm"
@@ -190,7 +193,7 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" data-tour="list-table">
           <table className="w-full min-w-[760px] border-collapse text-start">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/70">
@@ -229,19 +232,23 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
                   </td>
                 </tr>
               ) : (
-                visible.map((row) => {
+                visible.map((row, rowIndex) => {
                   const isCollapsed = !filtering && collapsed.has(row.id);
                   const dimmed = filtering && !matched.has(row.id);
                   return (
                     <tr
                       key={row.id}
+                      data-tour={rowIndex === 0 ? "table-row-first" : undefined}
                       className={cn(
                         "transition-colors hover:bg-slate-50/60",
                         row.depth === 0 && "bg-slate-50/30",
                         dimmed && "opacity-55",
                       )}
                     >
-                      <td className="px-4 py-3">
+                      <td
+                        data-tour={rowIndex === 0 ? "categories-row-title" : undefined}
+                        className="px-4 py-3"
+                      >
                         <div className="flex items-center" style={{ paddingInlineStart: `${row.depth * 1.75}rem` }}>
                           {row.depth > 0 ? (
                             <span
@@ -303,7 +310,10 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-sm">
+                      <td
+                        data-tour={rowIndex === 0 ? "categories-row-products" : undefined}
+                        className="px-4 py-3 text-sm"
+                      >
                         <span className="inline-flex items-center gap-1.5 font-bold text-slate-700 tabular-nums">
                           <Package aria-hidden="true" className="size-3.5 text-slate-400" />
                           {fa(row.productCount)}
@@ -314,11 +324,22 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
                           </span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3 text-sm tabular-nums text-slate-600">{fa(row.sortOrder)}</td>
-                      <td className="px-4 py-3 text-sm">
+                      <td
+                        data-tour={rowIndex === 0 ? "categories-row-sort" : undefined}
+                        className="px-4 py-3 text-sm tabular-nums text-slate-600"
+                      >
+                        {fa(row.sortOrder)}
+                      </td>
+                      <td
+                        data-tour={rowIndex === 0 ? "categories-row-status" : undefined}
+                        className="px-4 py-3 text-sm"
+                      >
                         <StatusBadge status={row.isActive ? "active" : "inactive"} label={row.isActive ? "فعال" : "غیرفعال"} />
                       </td>
-                      <td className="px-4 py-3">
+                      <td
+                        data-tour={rowIndex === 0 ? "categories-row-actions" : undefined}
+                        className="px-4 py-3"
+                      >
                         <div className="flex items-center gap-1">
                           <Link href={`/admins/categories/new?parent=${row.id}`}>
                             <Button variant="ghost" size="sm" className="text-brand-navy" title="افزودن زیردسته">
@@ -359,7 +380,10 @@ export function CategoriesTree({ rows }: Readonly<{ rows: CategoryAdminRow[] }>)
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 text-xs font-medium text-slate-500">
+        <div
+          data-tour="list-pagination"
+          className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 text-xs font-medium text-slate-500"
+        >
           <span>
             {filtering
               ? `${fa(matched.size)} مورد منطبق از ${fa(rows.length)} دسته`

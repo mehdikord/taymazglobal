@@ -87,7 +87,7 @@ export function CountryForm({
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="grid gap-5 sm:grid-cols-2">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="country-code">
             <Label htmlFor="code">کد ISO</Label>
             <Input
               id="code"
@@ -100,7 +100,7 @@ export function CountryForm({
               <p className="text-xs font-medium text-red-600">{errors.code.message}</p>
             ) : null}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="country-sort-order">
             <Label htmlFor="sortOrder">ترتیب نمایش</Label>
             <Input
               id="sortOrder"
@@ -112,13 +112,13 @@ export function CountryForm({
           </div>
         </div>
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <TranslationsEditor label="نام کشور" value={watch("name")} onChange={(v) => setValue("name", v)} />
-          <TranslationsEditor label="منطقه" value={watch("region")} onChange={(v) => setValue("region", v)} />
+          <TranslationsEditor tour="country-name" label="نام کشور" value={watch("name")} onChange={(v) => setValue("name", v)} />
+          <TranslationsEditor tour="country-region" label="منطقه" value={watch("region")} onChange={(v) => setValue("region", v)} />
         </div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <label className="flex cursor-pointer items-center justify-between gap-4">
+        <label className="flex cursor-pointer items-center justify-between gap-4" data-tour="country-active">
           <div>
             <p className="text-sm font-bold text-slate-800">کشور فعال</p>
             <p className="mt-0.5 text-xs text-slate-500">کشورهای غیرفعال در فرم‌های عمومی نمایش داده نمی‌شوند.</p>
@@ -127,7 +127,7 @@ export function CountryForm({
         </label>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

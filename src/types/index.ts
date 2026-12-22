@@ -205,6 +205,7 @@ export type CreateOrderInput = {
 
 export type PortfolioGalleryItem = {
   id: string;
+  type: "image" | "video";
   alt: LocalizedText;
   gradient: string;
   imageUrl?: string;

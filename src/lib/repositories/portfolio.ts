@@ -29,6 +29,7 @@ function mapPortfolio(
     }>;
     galleryItems: Array<{
       id: { toString(): string };
+      type: "image" | "video";
       path: string | null;
       translations: Array<{ locale: string; alt: string | null }>;
     }>;
@@ -55,6 +56,7 @@ function mapPortfolio(
     })),
     gallery: item.galleryItems.map((gallery) => ({
       id: gallery.id.toString(),
+      type: gallery.type,
       alt: fromRows(gallery.translations, (row) => row.alt ?? ""),
       gradient: item.gradient ?? "linear-gradient(135deg,#123977,#0b5e8a)",
       imageUrl: gallery.path ?? undefined,

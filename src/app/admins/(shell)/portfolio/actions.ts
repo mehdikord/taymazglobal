@@ -1,7 +1,7 @@
 "use server";
 
 import type { Prisma } from "@/generated/prisma/client";
-import { actionError, buildTranslations, revalidateFrontend, slugify } from "@/lib/admin/crud";
+import { actionError, buildTranslations, LOCALES, revalidateFrontend, slugify } from "@/lib/admin/crud";
 import { getCurrentAdmin } from "@/lib/admin/session";
 import { prisma } from "@/lib/db/prisma";
 import type { LocalizedText } from "@/types";
@@ -22,8 +22,18 @@ export type PortfolioFormValues = {
   outcome: LocalizedText;
   route: LocalizedText;
   metrics: Array<{ value: string; label: LocalizedText }>;
-  gallery: string[];
+  gallery: Array<{ path: string; type: "image" | "video" }>;
 };
+
+function portfolioFrontendPaths(slugs: Array<string | null | undefined> = []): string[] {
+  const bases = ["", ...LOCALES.map((locale) => `/${locale}`)];
+  const paths = bases.map((base) => `${base}/portfolio`);
+  const uniqueSlugs = new Set(slugs.filter((slug): slug is string => Boolean(slug)));
+  for (const slug of uniqueSlugs) {
+    for (const base of bases) paths.push(`${base}/portfolio/${slug}`);
+  }
+  return paths;
+}
 
 export async function createPortfolio(values: PortfolioFormValues) {
   const admin = await getCurrentAdmin();
@@ -61,11 +71,15 @@ export async function createPortfolio(values: PortfolioFormValues) {
           })),
         },
         galleryItems: {
-          create: values.gallery.map((path, index) => ({ path, sortOrder: index })),
+          create: values.gallery.map((item, index) => ({
+            path: item.path,
+            type: item.type,
+            sortOrder: index,
+          })),
         },
       },
     });
-    revalidateFrontend(["/portfolio", "/fa/portfolio", "/en/portfolio", "/tr/portfolio", "/ru/portfolio"]);
+    revalidateFrontend(portfolioFrontendPaths([created.slug]));
     return { ok: true as const, id: String(created.id) };
   } catch (error) {
     return actionError(error);
@@ -79,6 +93,11 @@ export async function updatePortfolio(id: string, values: PortfolioFormValues) {
 
   const portfolioId = BigInt(id);
   try {
+    const previous = await prisma.portfolioItem.findUnique({
+      where: { id: portfolioId },
+      select: { slug: true },
+    });
+    const nextSlug = slugify(values.slug);
     await prisma.$transaction(async (tx) => {
       await tx.portfolioItem.update({
         where: { id: portfolioId },
@@ -122,10 +141,15 @@ export async function updatePortfolio(id: string, values: PortfolioFormValues) {
 
       await tx.portfolioGalleryItem.deleteMany({ where: { portfolioItemId: portfolioId } });
       await tx.portfolioGalleryItem.createMany({
-        data: values.gallery.map((path, index) => ({ portfolioItemId: portfolioId, path, sortOrder: index })),
+        data: values.gallery.map((item, index) => ({
+          portfolioItemId: portfolioId,
+          path: item.path,
+          type: item.type,
+          sortOrder: index,
+        })),
       });
     });
-    revalidateFrontend(["/portfolio", "/fa/portfolio", "/en/portfolio", "/tr/portfolio", "/ru/portfolio"]);
+    revalidateFrontend(portfolioFrontendPaths([previous?.slug, nextSlug]));
     return { ok: true as const, id };
   } catch (error) {
     return actionError(error);
@@ -137,8 +161,11 @@ export async function deletePortfolio(id: string) {
   if (!admin) return { ok: false as const, error: "ابتدا وارد شوید." };
 
   try {
-    await prisma.portfolioItem.delete({ where: { id: BigInt(id) } });
-    revalidateFrontend(["/portfolio", "/fa/portfolio", "/en/portfolio", "/tr/portfolio", "/ru/portfolio"]);
+    const deleted = await prisma.portfolioItem.delete({
+      where: { id: BigInt(id) },
+      select: { slug: true },
+    });
+    revalidateFrontend(portfolioFrontendPaths([deleted.slug]));
     return { ok: true as const };
   } catch (error) {
     return actionError(error);
@@ -150,8 +177,12 @@ export async function togglePortfolioActive(id: string, isActive: boolean) {
   if (!admin) return { ok: false as const, error: "ابتدا وارد شوید." };
 
   try {
-    await prisma.portfolioItem.update({ where: { id: BigInt(id) }, data: { isActive } });
-    revalidateFrontend(["/portfolio", "/fa/portfolio", "/en/portfolio", "/tr/portfolio", "/ru/portfolio"]);
+    const updated = await prisma.portfolioItem.update({
+      where: { id: BigInt(id) },
+      data: { isActive },
+      select: { slug: true },
+    });
+    revalidateFrontend(portfolioFrontendPaths([updated.slug]));
     return { ok: true as const };
   } catch (error) {
     return actionError(error);

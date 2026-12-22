@@ -1,6 +1,9 @@
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 
+import { TourButton } from "@/components/admin/tour/tour-button";
+import type { TourKey } from "@/components/admin/tour/tours";
+
 export type BreadcrumbItem = { label: string; href?: string };
 
 type PageHeaderProps = {
@@ -8,12 +11,15 @@ type PageHeaderProps = {
   description?: string;
   breadcrumb?: BreadcrumbItem[];
   actions?: React.ReactNode;
+  tour?: TourKey;
 };
 
-export function PageHeader({ title, description, breadcrumb, actions }: PageHeaderProps) {
+export function PageHeader({ title, description, breadcrumb, actions, tour }: PageHeaderProps) {
+  const showActions = Boolean(actions || tour);
+
   return (
     <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0">
+      <div className="min-w-0" data-tour="page-heading">
         {breadcrumb && breadcrumb.length > 0 ? (
           <nav
             aria-label="مسیر صفحه"
@@ -38,7 +44,12 @@ export function PageHeader({ title, description, breadcrumb, actions }: PageHead
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{title}</h1>
         {description ? <p className="mt-1 text-sm text-slate-500">{description}</p> : null}
       </div>
-      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {showActions ? (
+        <div className="flex shrink-0 flex-wrap items-center gap-2" data-tour="page-actions">
+          {actions}
+          {tour ? <TourButton tour={tour} /> : null}
+        </div>
+      ) : null}
     </div>
   );
 }

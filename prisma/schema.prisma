@@ -51,6 +51,13 @@ enum UploadedFileType {
   other
 }
 
+enum MediaOptimizationStatus {
+  pending
+  processing
+  ready
+  failed
+}
+
 enum TeamDepartment {
   leadership
   operations
@@ -197,19 +204,25 @@ model MediaItem {
   originalName   String           @map("original_name") @db.VarChar(255)
   filename       String           @map("filename") @db.VarChar(255)
   path           String           @unique @map("path") @db.VarChar(255)
-  mimeType       String           @map("mime_type") @db.VarChar(100)
-  sizeBytes      Int              @map("size_bytes")
-  altText        String?          @map("alt_text") @db.VarChar(255)
-  uploadedById   BigInt?          @map("uploaded_by_id")
-  createdAt      DateTime?        @map("created_at") @db.Timestamp(0)
-  updatedAt      DateTime?        @map("updated_at") @db.Timestamp(0)
-  folder         MediaFolder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
-  uploadedBy     Admin?           @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  mimeType           String                  @map("mime_type") @db.VarChar(100)
+  sizeBytes          Int                     @map("size_bytes")
+  originalSizeBytes  Int?                    @map("original_size_bytes")
+  width              Int?
+  height             Int?
+  optimizationStatus MediaOptimizationStatus @default(ready) @map("optimization_status")
+  optimizedAt        DateTime?               @map("optimized_at") @db.Timestamp(0)
+  altText            String?                 @map("alt_text") @db.VarChar(255)
+  uploadedById       BigInt?                 @map("uploaded_by_id")
+  createdAt          DateTime?               @map("created_at") @db.Timestamp(0)
+  updatedAt          DateTime?               @map("updated_at") @db.Timestamp(0)
+  folder             MediaFolder?            @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  uploadedBy         Admin?                  @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
 
   @@index([folderId])
   @@index([type])
   @@index([uploadedById])
   @@index([createdAt])
+  @@index([optimizationStatus])
   @@map("media_items")
 }
 
@@ -578,6 +591,7 @@ model PortfolioMetricTranslation {
 model PortfolioGalleryItem {
   id              BigInt  @id @default(autoincrement())
   portfolioItemId BigInt  @map("portfolio_item_id")
+  type            MediaType @default(image)
   path            String? @db.VarChar(255)
   sortOrder       Int     @default(0) @map("sort_order")
   createdAt       DateTime? @map("created_at") @db.Timestamp(0)

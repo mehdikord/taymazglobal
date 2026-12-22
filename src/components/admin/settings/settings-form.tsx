@@ -74,11 +74,13 @@ export function SettingsForm({ defaultValues }: Readonly<{ defaultValues: SiteSe
         </CardHeader>
         <CardContent className="space-y-5">
           <TranslationsEditor
+            tour="settings-name"
             label="نام سایت"
             value={name}
             onChange={(value) => setValue("name", value)}
           />
           <TranslationsEditor
+            tour="settings-tagline"
             label="شعار / معرفی کوتاه"
             type="textarea"
             rows={2}
@@ -93,11 +95,11 @@ export function SettingsForm({ defaultValues }: Readonly<{ defaultValues: SiteSe
           <CardTitle>اطلاعات تماس</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-5 sm:grid-cols-2">
-          <div>
+          <div data-tour="settings-phones">
             <Label htmlFor="phones">تلفن‌ها (هر مورد در یک خط)</Label>
             <Textarea id="phones" rows={3} placeholder="+98912xxx" {...register("phones")} />
           </div>
-          <div>
+          <div data-tour="settings-emails">
             <Label htmlFor="emails">ایمیل‌ها (هر مورد در یک خط)</Label>
             <Textarea id="emails" rows={3} placeholder="info@taymazglobal.com" {...register("emails")} />
           </div>
@@ -109,26 +111,26 @@ export function SettingsForm({ defaultValues }: Readonly<{ defaultValues: SiteSe
           <CardTitle>شبکه‌های اجتماعی</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-5 sm:grid-cols-2">
-          <div>
+          <div data-tour="settings-telegram">
             <Label htmlFor="telegram">تلگرام</Label>
             <Input id="telegram" dir="ltr" placeholder="https://t.me/..." {...register("telegram")} />
           </div>
-          <div>
+          <div data-tour="settings-instagram">
             <Label htmlFor="instagram">اینستاگرام</Label>
             <Input id="instagram" dir="ltr" placeholder="https://instagram.com/..." {...register("instagram")} />
           </div>
-          <div>
+          <div data-tour="settings-whatsapp">
             <Label htmlFor="whatsapp">واتساپ</Label>
             <Input id="whatsapp" dir="ltr" placeholder="https://wa.me/..." {...register("whatsapp")} />
           </div>
-          <div>
+          <div data-tour="settings-linkedin">
             <Label htmlFor="linkedin">لینکدین</Label>
             <Input id="linkedin" dir="ltr" placeholder="https://linkedin.com/in/..." {...register("linkedin")} />
           </div>
         </CardContent>
       </Card>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3" data-tour="settings-actions">
         <Button type="submit" disabled={pending}>
           ذخیره تنظیمات
         </Button>

@@ -30,6 +30,9 @@ export type MediaItemAvgAggregateOutputType = {
   id: number | null
   folderId: number | null
   sizeBytes: number | null
+  originalSizeBytes: number | null
+  width: number | null
+  height: number | null
   uploadedById: number | null
 }
 
@@ -37,6 +40,9 @@ export type MediaItemSumAggregateOutputType = {
   id: bigint | null
   folderId: bigint | null
   sizeBytes: number | null
+  originalSizeBytes: number | null
+  width: number | null
+  height: number | null
   uploadedById: bigint | null
 }
 
@@ -49,6 +55,11 @@ export type MediaItemMinAggregateOutputType = {
   path: string | null
   mimeType: string | null
   sizeBytes: number | null
+  originalSizeBytes: number | null
+  width: number | null
+  height: number | null
+  optimizationStatus: $Enums.MediaOptimizationStatus | null
+  optimizedAt: Date | null
   altText: string | null
   uploadedById: bigint | null
   createdAt: Date | null
@@ -64,6 +75,11 @@ export type MediaItemMaxAggregateOutputType = {
   path: string | null
   mimeType: string | null
   sizeBytes: number | null
+  originalSizeBytes: number | null
+  width: number | null
+  height: number | null
+  optimizationStatus: $Enums.MediaOptimizationStatus | null
+  optimizedAt: Date | null
   altText: string | null
   uploadedById: bigint | null
   createdAt: Date | null
@@ -79,6 +95,11 @@ export type MediaItemCountAggregateOutputType = {
   path: number
   mimeType: number
   sizeBytes: number
+  originalSizeBytes: number
+  width: number
+  height: number
+  optimizationStatus: number
+  optimizedAt: number
   altText: number
   uploadedById: number
   createdAt: number
@@ -91,6 +112,9 @@ export type MediaItemAvgAggregateInputType = {
   id?: true
   folderId?: true
   sizeBytes?: true
+  originalSizeBytes?: true
+  width?: true
+  height?: true
   uploadedById?: true
 }
 
@@ -98,6 +122,9 @@ export type MediaItemSumAggregateInputType = {
   id?: true
   folderId?: true
   sizeBytes?: true
+  originalSizeBytes?: true
+  width?: true
+  height?: true
   uploadedById?: true
 }
 
@@ -110,6 +137,11 @@ export type MediaItemMinAggregateInputType = {
   path?: true
   mimeType?: true
   sizeBytes?: true
+  originalSizeBytes?: true
+  width?: true
+  height?: true
+  optimizationStatus?: true
+  optimizedAt?: true
   altText?: true
   uploadedById?: true
   createdAt?: true
@@ -125,6 +157,11 @@ export type MediaItemMaxAggregateInputType = {
   path?: true
   mimeType?: true
   sizeBytes?: true
+  originalSizeBytes?: true
+  width?: true
+  height?: true
+  optimizationStatus?: true
+  optimizedAt?: true
   altText?: true
   uploadedById?: true
   createdAt?: true
@@ -140,6 +177,11 @@ export type MediaItemCountAggregateInputType = {
   path?: true
   mimeType?: true
   sizeBytes?: true
+  originalSizeBytes?: true
+  width?: true
+  height?: true
+  optimizationStatus?: true
+  optimizedAt?: true
   altText?: true
   uploadedById?: true
   createdAt?: true
@@ -242,6 +284,11 @@ export type MediaItemGroupByOutputType = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes: number | null
+  width: number | null
+  height: number | null
+  optimizationStatus: $Enums.MediaOptimizationStatus
+  optimizedAt: Date | null
   altText: string | null
   uploadedById: bigint | null
   createdAt: Date | null
@@ -280,6 +327,11 @@ export type MediaItemWhereInput = {
   path?: Prisma.StringFilter<"MediaItem"> | string
   mimeType?: Prisma.StringFilter<"MediaItem"> | string
   sizeBytes?: Prisma.IntFilter<"MediaItem"> | number
+  originalSizeBytes?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  width?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  height?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFilter<"MediaItem"> | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.DateTimeNullableFilter<"MediaItem"> | Date | string | null
   altText?: Prisma.StringNullableFilter<"MediaItem"> | string | null
   uploadedById?: Prisma.BigIntNullableFilter<"MediaItem"> | bigint | number | null
   createdAt?: Prisma.DateTimeNullableFilter<"MediaItem"> | Date | string | null
@@ -297,6 +349,11 @@ export type MediaItemOrderByWithRelationInput = {
   path?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  originalSizeBytes?: Prisma.SortOrderInput | Prisma.SortOrder
+  width?: Prisma.SortOrderInput | Prisma.SortOrder
+  height?: Prisma.SortOrderInput | Prisma.SortOrder
+  optimizationStatus?: Prisma.SortOrder
+  optimizedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
   uploadedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -318,6 +375,11 @@ export type MediaItemWhereUniqueInput = Prisma.AtLeast<{
   filename?: Prisma.StringFilter<"MediaItem"> | string
   mimeType?: Prisma.StringFilter<"MediaItem"> | string
   sizeBytes?: Prisma.IntFilter<"MediaItem"> | number
+  originalSizeBytes?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  width?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  height?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFilter<"MediaItem"> | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.DateTimeNullableFilter<"MediaItem"> | Date | string | null
   altText?: Prisma.StringNullableFilter<"MediaItem"> | string | null
   uploadedById?: Prisma.BigIntNullableFilter<"MediaItem"> | bigint | number | null
   createdAt?: Prisma.DateTimeNullableFilter<"MediaItem"> | Date | string | null
@@ -335,6 +397,11 @@ export type MediaItemOrderByWithAggregationInput = {
   path?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  originalSizeBytes?: Prisma.SortOrderInput | Prisma.SortOrder
+  width?: Prisma.SortOrderInput | Prisma.SortOrder
+  height?: Prisma.SortOrderInput | Prisma.SortOrder
+  optimizationStatus?: Prisma.SortOrder
+  optimizedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
   uploadedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -358,6 +425,11 @@ export type MediaItemScalarWhereWithAggregatesInput = {
   path?: Prisma.StringWithAggregatesFilter<"MediaItem"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"MediaItem"> | string
   sizeBytes?: Prisma.IntWithAggregatesFilter<"MediaItem"> | number
+  originalSizeBytes?: Prisma.IntNullableWithAggregatesFilter<"MediaItem"> | number | null
+  width?: Prisma.IntNullableWithAggregatesFilter<"MediaItem"> | number | null
+  height?: Prisma.IntNullableWithAggregatesFilter<"MediaItem"> | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusWithAggregatesFilter<"MediaItem"> | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MediaItem"> | Date | string | null
   altText?: Prisma.StringNullableWithAggregatesFilter<"MediaItem"> | string | null
   uploadedById?: Prisma.BigIntNullableWithAggregatesFilter<"MediaItem"> | bigint | number | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MediaItem"> | Date | string | null
@@ -372,6 +444,11 @@ export type MediaItemCreateInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   createdAt?: Date | string | null
   updatedAt?: Date | string | null
@@ -388,6 +465,11 @@ export type MediaItemUncheckedCreateInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   uploadedById?: bigint | number | null
   createdAt?: Date | string | null
@@ -402,6 +484,11 @@ export type MediaItemUpdateInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -418,6 +505,11 @@ export type MediaItemUncheckedUpdateInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -433,6 +525,11 @@ export type MediaItemCreateManyInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   uploadedById?: bigint | number | null
   createdAt?: Date | string | null
@@ -447,6 +544,11 @@ export type MediaItemUpdateManyMutationInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -461,6 +563,11 @@ export type MediaItemUncheckedUpdateManyInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -492,6 +599,11 @@ export type MediaItemCountOrderByAggregateInput = {
   path?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  originalSizeBytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  optimizationStatus?: Prisma.SortOrder
+  optimizedAt?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -502,6 +614,9 @@ export type MediaItemAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  originalSizeBytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
 }
 
@@ -514,6 +629,11 @@ export type MediaItemMaxOrderByAggregateInput = {
   path?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  originalSizeBytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  optimizationStatus?: Prisma.SortOrder
+  optimizedAt?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -529,6 +649,11 @@ export type MediaItemMinOrderByAggregateInput = {
   path?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  originalSizeBytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  optimizationStatus?: Prisma.SortOrder
+  optimizedAt?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -539,6 +664,9 @@ export type MediaItemSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  originalSizeBytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
 }
 
@@ -630,6 +758,18 @@ export type EnumUploadedFileTypeFieldUpdateOperationsInput = {
   set?: $Enums.UploadedFileType
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type EnumMediaOptimizationStatusFieldUpdateOperationsInput = {
+  set?: $Enums.MediaOptimizationStatus
+}
+
 export type NullableBigIntFieldUpdateOperationsInput = {
   set?: bigint | number | null
   increment?: bigint | number
@@ -646,6 +786,11 @@ export type MediaItemCreateWithoutUploadedByInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   createdAt?: Date | string | null
   updatedAt?: Date | string | null
@@ -661,6 +806,11 @@ export type MediaItemUncheckedCreateWithoutUploadedByInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   createdAt?: Date | string | null
   updatedAt?: Date | string | null
@@ -704,6 +854,11 @@ export type MediaItemScalarWhereInput = {
   path?: Prisma.StringFilter<"MediaItem"> | string
   mimeType?: Prisma.StringFilter<"MediaItem"> | string
   sizeBytes?: Prisma.IntFilter<"MediaItem"> | number
+  originalSizeBytes?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  width?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  height?: Prisma.IntNullableFilter<"MediaItem"> | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFilter<"MediaItem"> | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.DateTimeNullableFilter<"MediaItem"> | Date | string | null
   altText?: Prisma.StringNullableFilter<"MediaItem"> | string | null
   uploadedById?: Prisma.BigIntNullableFilter<"MediaItem"> | bigint | number | null
   createdAt?: Prisma.DateTimeNullableFilter<"MediaItem"> | Date | string | null
@@ -718,6 +873,11 @@ export type MediaItemCreateWithoutFolderInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   createdAt?: Date | string | null
   updatedAt?: Date | string | null
@@ -732,6 +892,11 @@ export type MediaItemUncheckedCreateWithoutFolderInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   uploadedById?: bigint | number | null
   createdAt?: Date | string | null
@@ -773,6 +938,11 @@ export type MediaItemCreateManyUploadedByInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   createdAt?: Date | string | null
   updatedAt?: Date | string | null
@@ -786,6 +956,11 @@ export type MediaItemUpdateWithoutUploadedByInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -801,6 +976,11 @@ export type MediaItemUncheckedUpdateWithoutUploadedByInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -815,6 +995,11 @@ export type MediaItemUncheckedUpdateManyWithoutUploadedByInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -828,6 +1013,11 @@ export type MediaItemCreateManyFolderInput = {
   path: string
   mimeType: string
   sizeBytes: number
+  originalSizeBytes?: number | null
+  width?: number | null
+  height?: number | null
+  optimizationStatus?: $Enums.MediaOptimizationStatus
+  optimizedAt?: Date | string | null
   altText?: string | null
   uploadedById?: bigint | number | null
   createdAt?: Date | string | null
@@ -842,6 +1032,11 @@ export type MediaItemUpdateWithoutFolderInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -856,6 +1051,11 @@ export type MediaItemUncheckedUpdateWithoutFolderInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -870,6 +1070,11 @@ export type MediaItemUncheckedUpdateManyWithoutFolderInput = {
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  originalSizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  optimizationStatus?: Prisma.EnumMediaOptimizationStatusFieldUpdateOperationsInput | $Enums.MediaOptimizationStatus
+  optimizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uploadedById?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -887,6 +1092,11 @@ export type MediaItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   path?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
+  originalSizeBytes?: boolean
+  width?: boolean
+  height?: boolean
+  optimizationStatus?: boolean
+  optimizedAt?: boolean
   altText?: boolean
   uploadedById?: boolean
   createdAt?: boolean
@@ -906,13 +1116,18 @@ export type MediaItemSelectScalar = {
   path?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
+  originalSizeBytes?: boolean
+  width?: boolean
+  height?: boolean
+  optimizationStatus?: boolean
+  optimizedAt?: boolean
   altText?: boolean
   uploadedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MediaItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "folderId" | "type" | "originalName" | "filename" | "path" | "mimeType" | "sizeBytes" | "altText" | "uploadedById" | "createdAt" | "updatedAt", ExtArgs["result"]["mediaItem"]>
+export type MediaItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "folderId" | "type" | "originalName" | "filename" | "path" | "mimeType" | "sizeBytes" | "originalSizeBytes" | "width" | "height" | "optimizationStatus" | "optimizedAt" | "altText" | "uploadedById" | "createdAt" | "updatedAt", ExtArgs["result"]["mediaItem"]>
 export type MediaItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folder?: boolean | Prisma.MediaItem$folderArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.MediaItem$uploadedByArgs<ExtArgs>
@@ -933,6 +1148,11 @@ export type $MediaItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     path: string
     mimeType: string
     sizeBytes: number
+    originalSizeBytes: number | null
+    width: number | null
+    height: number | null
+    optimizationStatus: $Enums.MediaOptimizationStatus
+    optimizedAt: Date | null
     altText: string | null
     uploadedById: bigint | null
     createdAt: Date | null
@@ -1316,6 +1536,11 @@ export interface MediaItemFieldRefs {
   readonly path: Prisma.FieldRef<"MediaItem", 'String'>
   readonly mimeType: Prisma.FieldRef<"MediaItem", 'String'>
   readonly sizeBytes: Prisma.FieldRef<"MediaItem", 'Int'>
+  readonly originalSizeBytes: Prisma.FieldRef<"MediaItem", 'Int'>
+  readonly width: Prisma.FieldRef<"MediaItem", 'Int'>
+  readonly height: Prisma.FieldRef<"MediaItem", 'Int'>
+  readonly optimizationStatus: Prisma.FieldRef<"MediaItem", 'MediaOptimizationStatus'>
+  readonly optimizedAt: Prisma.FieldRef<"MediaItem", 'DateTime'>
   readonly altText: Prisma.FieldRef<"MediaItem", 'String'>
   readonly uploadedById: Prisma.FieldRef<"MediaItem", 'BigInt'>
   readonly createdAt: Prisma.FieldRef<"MediaItem", 'DateTime'>

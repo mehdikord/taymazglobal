@@ -11,6 +11,8 @@ export type DataTableColumn<T> = {
   key: string;
   header: string;
   className?: string;
+  /** خصیصه data-tour که فقط روی سلول ردیف اول اعمال می‌شود. */
+  tour?: string;
   render: (row: T) => React.ReactNode;
 };
 
@@ -52,9 +54,14 @@ export function DataTable<T>({
   return (
     <div className={cn("overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm", className)}>
       {(onSearch || toolbar) ? (
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          data-tour="list-toolbar"
+          className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between"
+        >
           {onSearch ? (
-            <SearchInput value={searchValue} onChange={onSearch} className="w-full sm:max-w-xs" />
+            <div data-tour="list-search" className="w-full sm:max-w-xs">
+              <SearchInput value={searchValue} onChange={onSearch} className="w-full" />
+            </div>
           ) : (
             <div />
           )}
@@ -62,7 +69,7 @@ export function DataTable<T>({
         </div>
       ) : null}
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" data-tour="list-table">
         <table className="w-full min-w-[640px] border-collapse text-start">
           <thead>
             <tr className="border-b border-slate-100 bg-slate-50/70">
@@ -102,10 +109,18 @@ export function DataTable<T>({
                 </td>
               </tr>
             ) : (
-              rows.map((row) => (
-                <tr key={rowKey(row)} className="transition-colors hover:bg-slate-50/60">
+              rows.map((row, rowIndex) => (
+                <tr
+                  key={rowKey(row)}
+                  data-tour={rowIndex === 0 ? "table-row-first" : undefined}
+                  className="transition-colors hover:bg-slate-50/60"
+                >
                   {columns.map((column) => (
-                    <td key={column.key} className={cn("px-4 py-3.5 text-sm", column.className)}>
+                    <td
+                      key={column.key}
+                      data-tour={rowIndex === 0 ? column.tour : undefined}
+                      className={cn("px-4 py-3.5 text-sm", column.className)}
+                    >
                       {column.render(row)}
                     </td>
                   ))}
@@ -116,7 +131,10 @@ export function DataTable<T>({
         </table>
       </div>
 
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 sm:flex-row">
+      <div
+        data-tour="list-pagination"
+        className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 sm:flex-row"
+      >
         <p className="text-xs font-medium text-slate-500">
           نمایش {from} تا {to} از {total} مورد
         </p>

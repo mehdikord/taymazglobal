@@ -17,9 +17,10 @@ type SpecsEditorProps = {
   label: string;
   value: SpecRow[];
   onChange: (next: SpecRow[]) => void;
+  tour?: string;
 };
 
-export function SpecsEditor({ label, value, onChange }: SpecsEditorProps) {
+export function SpecsEditor({ label, value, onChange, tour }: SpecsEditorProps) {
   function addRow() {
     onChange([...value, { label: { ...EMPTY_LOCALE }, value: { ...EMPTY_LOCALE } }]);
   }
@@ -33,7 +34,7 @@ export function SpecsEditor({ label, value, onChange }: SpecsEditorProps) {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-tour={tour}>
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-slate-700">{label}</span>
         <Button type="button" variant="outline" size="sm" onClick={addRow}>

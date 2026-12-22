@@ -61,6 +61,7 @@ export function ServiceInquiriesTable({ rows, total, page, q, filters }: Service
     {
       key: "name",
       header: "متقاضی",
+      tour: "leads-inquiry-row-name",
       render: (row: ServiceInquiryAdminRow) => (
         <div className="flex flex-col">
           <span className="font-bold text-slate-800">{row.name}</span>
@@ -73,6 +74,7 @@ export function ServiceInquiriesTable({ rows, total, page, q, filters }: Service
     {
       key: "service",
       header: "خدمت",
+      tour: "leads-inquiry-row-service",
       render: (row: ServiceInquiryAdminRow) => (
         <span className="font-medium text-slate-700">{row.serviceName}</span>
       ),
@@ -101,6 +103,7 @@ export function ServiceInquiriesTable({ rows, total, page, q, filters }: Service
     {
       key: "status",
       header: "وضعیت",
+      tour: "leads-inquiry-row-status",
       render: (row: ServiceInquiryAdminRow) => (
         <span className="inline-flex rounded-full bg-brand-navy/10 px-2.5 py-1 text-xs font-bold text-brand-navy">
           {LEAD_STATUS_LABELS[row.status]}
@@ -111,6 +114,7 @@ export function ServiceInquiriesTable({ rows, total, page, q, filters }: Service
       key: "actions",
       header: "اکشن‌ها",
       className: "w-56",
+      tour: "leads-inquiry-row-actions",
       render: (row: ServiceInquiryAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/leads/inquiry/${row.id}`}>

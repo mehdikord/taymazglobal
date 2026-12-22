@@ -65,7 +65,7 @@ export function TagForm({ defaultValues }: Readonly<{ defaultValues?: TagFormVal
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-col gap-2 sm:max-w-sm">
+        <div className="flex flex-col gap-2 sm:max-w-sm" data-tour="tag-slug">
           <Label htmlFor="slug">اسلاگ</Label>
           <Input
             id="slug"
@@ -80,12 +80,12 @@ export function TagForm({ defaultValues }: Readonly<{ defaultValues?: TagFormVal
           {errors.slug ? <p className="text-xs font-medium text-red-600">{errors.slug.message}</p> : null}
         </div>
         <div className="mt-6">
-          <TranslationsEditor label="نام تگ" value={watch("name")} onChange={(v) => setValue("name", v)} />
+          <TranslationsEditor tour="tag-name" label="نام تگ" value={watch("name")} onChange={(v) => setValue("name", v)} />
         </div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <label className="flex cursor-pointer items-center justify-between gap-4">
+        <label className="flex cursor-pointer items-center justify-between gap-4" data-tour="tag-active">
           <div>
             <p className="text-sm font-bold text-slate-800">تگ فعال</p>
             <p className="mt-0.5 text-xs text-slate-500">تگ‌های غیرفعال در فرم‌های عمومی نمایش داده نمی‌شوند.</p>
@@ -94,7 +94,7 @@ export function TagForm({ defaultValues }: Readonly<{ defaultValues?: TagFormVal
         </label>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

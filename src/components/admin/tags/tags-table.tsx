@@ -56,6 +56,7 @@ export function TagsTable({ rows, total, page, q, filters }: TagsTableProps) {
     {
       key: "slug",
       header: "اسلاگ",
+      tour: "tags-row-slug",
       render: (row: TagAdminRow) => (
         <code className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-bold text-brand-navy">
           {row.slug}
@@ -65,6 +66,7 @@ export function TagsTable({ rows, total, page, q, filters }: TagsTableProps) {
     {
       key: "name",
       header: "نام",
+      tour: "tags-row-name",
       render: (row: TagAdminRow) => (
         <div className="flex items-center gap-2">
           <span className="font-bold text-slate-800">{row.nameFa || "—"}</span>
@@ -76,6 +78,7 @@ export function TagsTable({ rows, total, page, q, filters }: TagsTableProps) {
       key: "status",
       header: "وضعیت",
       className: "w-28",
+      tour: "tags-row-status",
       render: (row: TagAdminRow) => (
         <StatusBadge status={row.isActive ? "active" : "inactive"} />
       ),
@@ -84,6 +87,7 @@ export function TagsTable({ rows, total, page, q, filters }: TagsTableProps) {
       key: "actions",
       header: "اکشن‌ها",
       className: "w-48",
+      tour: "tags-row-actions",
       render: (row: TagAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/tags/${row.id}/edit`}>

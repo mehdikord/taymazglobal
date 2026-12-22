@@ -70,6 +70,7 @@ export function ServicesTable({ rows, total, page, q, filters }: ServicesTablePr
     {
       key: "title",
       header: "عنوان",
+      tour: "services-row-title",
       render: (row: ServiceAdminRow) => (
         <div className="flex flex-col">
           <span className="font-bold text-slate-800">{row.titleFa || "—"}</span>
@@ -102,6 +103,7 @@ export function ServicesTable({ rows, total, page, q, filters }: ServicesTablePr
       key: "status",
       header: "وضعیت",
       className: "w-28",
+      tour: "services-row-status",
       render: (row: ServiceAdminRow) => (
         <StatusBadge status={row.isActive ? "active" : "inactive"} />
       ),
@@ -110,6 +112,7 @@ export function ServicesTable({ rows, total, page, q, filters }: ServicesTablePr
       key: "actions",
       header: "اکشن‌ها",
       className: "w-48",
+      tour: "services-row-actions",
       render: (row: ServiceAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/services/${row.id}/edit`}>

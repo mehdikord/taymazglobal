@@ -27,6 +27,7 @@ type TranslationsEditorProps = {
   onChange: (value: LocalizedText) => void;
   type?: "text" | "textarea";
   rows?: number;
+  tour?: string;
 };
 
 export function TranslationsEditor({
@@ -35,9 +36,10 @@ export function TranslationsEditor({
   onChange,
   type = "text",
   rows = 4,
+  tour,
 }: TranslationsEditorProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" data-tour={tour}>
       <Label className="text-sm font-bold text-slate-700">{label}</Label>
       <Tabs defaultValue="fa" className="w-full">
         <TabsList className="w-full sm:w-auto">
@@ -83,6 +85,7 @@ type LocalizedListEditorProps = {
   onChange: (value: LocalizedText[]) => void;
   addLabel?: string;
   maxItems?: number;
+  tour?: string;
 };
 
 export function LocalizedListEditor({
@@ -91,6 +94,7 @@ export function LocalizedListEditor({
   onChange,
   addLabel = "افزودن مورد",
   maxItems = 12,
+  tour,
 }: LocalizedListEditorProps) {
   const canAdd = value.length < maxItems;
 
@@ -101,7 +105,7 @@ export function LocalizedListEditor({
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" data-tour={tour}>
       <div className="flex items-center justify-between">
         <Label className="text-sm font-bold text-slate-700">{label}</Label>
         <span className="text-xs font-medium text-slate-400">{value.length} مورد</span>

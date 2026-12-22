@@ -31,6 +31,7 @@ export default async function OrdersPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="orders"
         title="سفارش‌ها"
         description="سفارش‌های ثبت‌شده مشتریان برای محصولات."
         breadcrumb={[{ label: "مدیریت فروش", href: "/admins/dashboard" }, { label: "سفارش‌ها" }]}

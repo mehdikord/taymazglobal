@@ -10,16 +10,17 @@ type MultiCheckboxProps = {
   selected: string[];
   onChange: (next: string[]) => void;
   className?: string;
+  tour?: string;
 };
 
-export function MultiCheckbox({ label, options, selected, onChange, className }: MultiCheckboxProps) {
+export function MultiCheckbox({ label, options, selected, onChange, className, tour }: MultiCheckboxProps) {
   function toggle(value: string) {
     onChange(selected.includes(value) ? selected.filter((v) => v !== value) : [...selected, value]);
   }
 
   if (options.length === 0) {
     return (
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2" data-tour={tour}>
         <Label className="text-sm font-bold text-slate-700">{label}</Label>
         <p className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">
           گزینه‌ای برای انتخاب وجود ندارد.
@@ -29,7 +30,7 @@ export function MultiCheckbox({ label, options, selected, onChange, className }:
   }
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-2", className)} data-tour={tour}>
       <Label className="text-sm font-bold text-slate-700">{label}</Label>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {options.map((option) => {

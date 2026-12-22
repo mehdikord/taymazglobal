@@ -41,6 +41,7 @@ export default async function CountriesPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="countries"
         title="کشورها"
         description="کشورهای هدف بازار؛ در خدمات، نمونه‌کارها و دفاتر استفاده می‌شوند."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "کشورها" }]}

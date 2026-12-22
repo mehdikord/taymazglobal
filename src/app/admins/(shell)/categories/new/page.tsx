@@ -23,6 +23,7 @@ export default async function NewCategoryPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="categories-new"
         title={parentLabel ? "افزودن زیردسته" : "افزودن دسته‌بندی"}
         description={
           parentLabel

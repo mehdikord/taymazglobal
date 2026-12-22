@@ -1,13 +1,27 @@
+import {
+  DEFAULT_MEDIA_PAGE_SIZE,
+  type MediaOptimizationStatusValue,
+  type MediaPageSize,
+  type MediaTypeValue,
+} from "@/lib/media/constants";
+
+export type { MediaOptimizationStatusValue, MediaPageSize, MediaTypeValue };
+
 export type MediaItemClient = {
   id: string;
-  type: "image" | "video" | "pdf" | "other";
+  type: MediaTypeValue;
   name: string;
   path: string;
   mimeType: string;
   sizeBytes: number;
+  originalSizeBytes: number | null;
+  width: number | null;
+  height: number | null;
+  optimizationStatus: MediaOptimizationStatusValue;
+  optimizedAt: string | null;
   folderId: string | null;
   folderName: string | null;
-  createdAt: string;
+  createdAt: string | null;
 };
 
 export type MediaFolderClient = {
@@ -17,22 +31,74 @@ export type MediaFolderClient = {
   itemCount: number;
 };
 
+export type MediaCountsClient = {
+  all: number;
+  uncategorized: number;
+};
+
+export type MediaStatsClient = {
+  total: number;
+  totalSizeBytes: number;
+  counts: Record<MediaTypeValue, number>;
+  optimizing: number;
+};
+
+export type MediaLibraryData = {
+  items: MediaItemClient[];
+  total: number;
+  page: number;
+  pageSize: MediaPageSize;
+  totalPages: number;
+  folders: MediaFolderClient[];
+  counts: MediaCountsClient;
+  stats: MediaStatsClient;
+};
+
 export type MediaLibraryResponse = {
   ok: boolean;
-  data?: {
-    items: MediaItemClient[];
-    total: number;
-    folders: MediaFolderClient[];
-  };
+  data?: MediaLibraryData;
   error?: { message?: string };
 };
 
-export const MEDIA_TYPE_LABELS: Record<string, string> = {
+export type MediaStatusClient = Pick<
+  MediaItemClient,
+  | "id"
+  | "type"
+  | "path"
+  | "mimeType"
+  | "sizeBytes"
+  | "originalSizeBytes"
+  | "width"
+  | "height"
+  | "optimizationStatus"
+  | "optimizedAt"
+>;
+
+export type MediaStatusResponse = {
+  ok: boolean;
+  data?: { items: MediaStatusClient[] };
+  error?: { message?: string };
+};
+
+export const MEDIA_TYPE_LABELS: Record<MediaTypeValue, string> = {
   image: "تصویر",
   video: "ویدیو",
   pdf: "PDF",
   other: "سایر",
 };
+
+export const MEDIA_TYPE_OPTIONS: Array<{ value: "" | MediaTypeValue; label: string }> = [
+  { value: "", label: "همه انواع" },
+  { value: "image", label: "تصویر" },
+  { value: "video", label: "ویدیو" },
+  { value: "pdf", label: "PDF" },
+];
+
+const numberFormatter = new Intl.NumberFormat("fa-IR");
+
+export function formatNumberFa(value: number): string {
+  return numberFormatter.format(value);
+}
 
 export function formatBytes(bytes: number): string {
   if (!bytes || bytes <= 0) return "—";
@@ -47,52 +113,54 @@ export function formatBytes(bytes: number): string {
   return `${value.toFixed(digits)} ${units[unit]}`;
 }
 
-export function fileAcceptFor(type: string): string {
-  if (type === "image") return "image/*";
-  if (type === "video") return "video/*";
-  if (type === "pdf") return "application/pdf";
-  return "image/*,video/*,application/pdf";
+export function savingsPercent(originalSizeBytes: number | null, sizeBytes: number): number {
+  if (!originalSizeBytes || originalSizeBytes <= 0 || sizeBytes <= 0) return 0;
+  if (sizeBytes >= originalSizeBytes) return 0;
+  return Math.round(((originalSizeBytes - sizeBytes) / originalSizeBytes) * 100);
 }
 
 export function buildMediaQuery(params: {
   q?: string;
   type?: string;
+  types?: readonly string[];
   folderId?: string;
   page?: number;
   pageSize?: number;
 }): string {
   const search = new URLSearchParams();
   if (params.q) search.set("q", params.q);
-  if (params.type) search.set("type", params.type);
+  if (params.types && params.types.length > 0) search.set("types", params.types.join(","));
+  else if (params.type) search.set("type", params.type);
   if (params.folderId) search.set("folderId", params.folderId);
   search.set("page", String(params.page ?? 1));
-  search.set("pageSize", String(params.pageSize ?? 24));
+  search.set("pageSize", String(params.pageSize ?? DEFAULT_MEDIA_PAGE_SIZE));
   return search.toString();
 }
 
 export async function fetchMediaLibrary(query: string): Promise<MediaLibraryResponse> {
-  const response = await fetch(`/admins/api/media?${query}`, { cache: "no-store" });
-  return (await response.json()) as MediaLibraryResponse;
+  try {
+    const response = await fetch(`/admins/api/media?${query}`, { cache: "no-store" });
+    const result = (await response.json()) as MediaLibraryResponse;
+    if (!response.ok && result.ok) {
+      return { ok: false, error: { message: "خطا در دریافت رسانه." } };
+    }
+    return result;
+  } catch {
+    return { ok: false, error: { message: "خطا در ارتباط با سرور." } };
+  }
 }
 
-export async function uploadMediaFile(
-  file: File,
-  options: { mediaFolderId?: string | null; folder?: string } = {},
-): Promise<{ url: string; media: MediaItemClient } | { error: string }> {
-  const form = new FormData();
-  form.append("file", file);
-  if (options.folder) form.append("folder", options.folder);
-  if (options.mediaFolderId) form.append("mediaFolderId", options.mediaFolderId);
-
-  const response = await fetch("/admins/api/uploads", { method: "POST", body: form });
-  const result = (await response.json()) as {
-    ok: boolean;
-    data?: { url: string; media: MediaItemClient };
-    error?: { message?: string };
-  };
-
-  if (!response.ok || !result.ok || !result.data) {
-    return { error: result.error?.message ?? "آپلود ناموفق بود." };
+export async function fetchMediaStatuses(ids: string[]): Promise<MediaStatusResponse> {
+  if (ids.length === 0) return { ok: true, data: { items: [] } };
+  try {
+    const search = new URLSearchParams({ ids: ids.join(",") });
+    const response = await fetch(`/admins/api/media/status?${search.toString()}`, { cache: "no-store" });
+    const result = (await response.json()) as MediaStatusResponse;
+    if (!response.ok && result.ok) {
+      return { ok: false, error: { message: "خطا در دریافت وضعیت رسانه." } };
+    }
+    return result;
+  } catch {
+    return { ok: false, error: { message: "خطا در ارتباط با سرور." } };
   }
-  return { url: result.data.url, media: result.data.media };
 }

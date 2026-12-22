@@ -37,6 +37,7 @@ export default async function TagsPage({ searchParams }: PageProps) {
   return (
     <div>
       <PageHeader
+        tour="tags"
         title="تگ‌ها"
         description="تگ‌ها برای جست‌وجوی محصولات و خدمات استفاده می‌شوند."
         breadcrumb={[{ label: "مدیریت محتوا", href: "/admins/dashboard" }, { label: "تگ‌ها" }]}

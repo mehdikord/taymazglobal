@@ -30,6 +30,7 @@ const localized = z.object({
 });
 
 const metricRow = z.object({ value: z.string().min(1, "مقدار را وارد کنید"), label: localized });
+const galleryRow = z.object({ path: z.string().min(1), type: z.enum(["image", "video"]) });
 
 const schema = z.object({
   slug: z.string().min(2, "اسلاگ را وارد کنید"),
@@ -47,13 +48,14 @@ const schema = z.object({
   outcome: localized,
   route: localized,
   metrics: z.array(metricRow).default([]),
-  gallery: z.array(z.string()).default([]),
+  gallery: z.array(galleryRow).default([]),
 });
 
 type FormInput = z.input<typeof schema>;
 type FormData = z.output<typeof schema>;
 
 const EMPTY_LOCALE = { fa: "", en: "", tr: "", ru: "" };
+const GALLERY_MEDIA_TYPES = ["image", "video"] as const;
 
 type PortfolioDefaults = {
   id: string;
@@ -72,7 +74,7 @@ type PortfolioDefaults = {
   outcome: LocalizedText;
   route: LocalizedText;
   metrics: Array<{ value: string; label: LocalizedText }>;
-  gallery: string[];
+  gallery: Array<{ path: string; type: "image" | "video" }>;
 };
 
 export function PortfolioForm({
@@ -151,12 +153,12 @@ export function PortfolioForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات پایه</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="portfolio-slug">
             <Label htmlFor="slug">اسلاگ</Label>
             <Input id="slug" dir="ltr" placeholder="chemical-export-2024" disabled={editing} {...register("slug")} />
             {errors.slug ? <p className="text-xs font-medium text-red-600">{errors.slug.message}</p> : null}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="portfolio-service">
             <Label htmlFor="serviceId">خدمت مرتبط</Label>
             <Select id="serviceId" {...register("serviceId")}>
               <option value="">انتخاب خدمت…</option>
@@ -168,7 +170,7 @@ export function PortfolioForm({
             </Select>
             {errors.serviceId ? <p className="text-xs font-medium text-red-600">{errors.serviceId.message}</p> : null}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="portfolio-country">
             <Label htmlFor="countryId">کشور</Label>
             <Select id="countryId" {...register("countryId")}>
               <option value="">بدون کشور</option>
@@ -179,19 +181,19 @@ export function PortfolioForm({
               ))}
             </Select>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="portfolio-year">
             <Label htmlFor="year">سال</Label>
             <Input id="year" type="number" min={1990} max={2100} {...register("year")} />
             {errors.year ? <p className="text-xs font-medium text-red-600">{errors.year.message}</p> : null}
           </div>
         </div>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="portfolio-gradient">
             <Label htmlFor="gradient">گرادیان (اختیاری)</Label>
             <Input id="gradient" dir="ltr" placeholder="linear-gradient(…)" {...register("gradient")} />
           </div>
-          <div className="flex items-end gap-8">
-            <div className="flex flex-col gap-2">
+          <div className="flex items-end gap-8" data-tour="portfolio-meta">
+            <div className="flex flex-col gap-2" data-tour="portfolio-sort-order">
               <Label htmlFor="sortOrder">ترتیب نمایش</Label>
               <Input id="sortOrder" type="number" min={0} className="max-w-28" {...register("sortOrder")} />
             </div>
@@ -210,16 +212,19 @@ export function PortfolioForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">محتوا (۴ زبان)</h2>
         <div className="grid gap-6 lg:grid-cols-2">
-          <TranslationsEditor label="عنوان" value={watch("title")} onChange={handleTitleChange} />
-          <TranslationsEditor label="خلاصه" type="textarea" rows={3} value={watch("summary")} onChange={(v) => setValue("summary", v)} />
-          <TranslationsEditor label="چالش" type="textarea" rows={3} value={watch("challenge")} onChange={(v) => setValue("challenge", v)} />
-          <TranslationsEditor label="راه‌حل" type="textarea" rows={3} value={watch("solution")} onChange={(v) => setValue("solution", v)} />
-          <TranslationsEditor label="نتیجه" type="textarea" rows={3} value={watch("outcome")} onChange={(v) => setValue("outcome", v)} />
-          <TranslationsEditor label="مسیر ترانزیت" value={watch("route")} onChange={(v) => setValue("route", v)} />
+          <TranslationsEditor tour="portfolio-title" label="عنوان" value={watch("title")} onChange={handleTitleChange} />
+          <TranslationsEditor tour="portfolio-summary" label="خلاصه" type="textarea" rows={3} value={watch("summary")} onChange={(v) => setValue("summary", v)} />
+          <TranslationsEditor tour="portfolio-challenge" label="چالش" type="textarea" rows={3} value={watch("challenge")} onChange={(v) => setValue("challenge", v)} />
+          <TranslationsEditor tour="portfolio-solution" label="راه‌حل" type="textarea" rows={3} value={watch("solution")} onChange={(v) => setValue("solution", v)} />
+          <TranslationsEditor tour="portfolio-outcome" label="نتیجه" type="textarea" rows={3} value={watch("outcome")} onChange={(v) => setValue("outcome", v)} />
+          <TranslationsEditor tour="portfolio-route" label="مسیر ترانزیت" value={watch("route")} onChange={(v) => setValue("route", v)} />
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div
+        data-tour="portfolio-metrics"
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      >
         <div className="flex items-center justify-between">
           <h2 className="text-base font-extrabold text-slate-900">شاخص‌ها</h2>
           <Button
@@ -284,17 +289,20 @@ export function PortfolioForm({
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-4 text-base font-extrabold text-slate-900">گالری تصاویر</h2>
+        <h2 className="mb-4 text-base font-extrabold text-slate-900">گالری تصاویر و ویدیو</h2>
         <MediaManager
-          label="افزودن تصویر"
+          tour="portfolio-gallery"
+          mode="typed"
+          label="افزودن تصویر یا ویدیو"
           value={watch("gallery") ?? []}
-          onChange={(v) => setValue("gallery", v)}
+          onChange={(items) => setValue("gallery", items)}
           folder="portfolio"
           maxItems={10}
+          allowedTypes={GALLERY_MEDIA_TYPES}
         />
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

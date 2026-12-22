@@ -118,6 +118,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
+        tour="dashboard"
         title={`خوش آمدید، ${admin.name}`}
         description="نمای کلی وضعیت فروش، درخواست‌ها و پیام‌های اخیر"
         actions={
@@ -131,7 +132,11 @@ export default async function AdminDashboardPage() {
       />
 
       {/* آمار */}
-      <section aria-label="آمار کلی" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <section
+        data-tour="dashboard-stats"
+        aria-label="آمار کلی"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5"
+      >
         <StatCard icon={ShoppingCart} label="کل سفارش‌ها" value={faDigits(totalOrders)} tone="brand" />
         <StatCard icon={ArrowUpRight} label="سفارش‌های فعال" value={faDigits(activeOrders)} tone="amber" />
         <StatCard icon={LifeBuoy} label="درخواست مشاوره جدید" value={faDigits(newInquiries)} tone="violet" />
@@ -142,6 +147,7 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-3">
         {/* نمودار ۳۰ روز اخیر */}
         <section
+          data-tour="dashboard-chart"
           aria-label="سفارش‌های ۳۰ روز اخیر"
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm xl:col-span-2"
         >
@@ -177,7 +183,11 @@ export default async function AdminDashboardPage() {
         </section>
 
         {/* اکشن‌های سریع */}
-        <section aria-label="اکشن‌های سریع" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section
+          data-tour="dashboard-quick-actions"
+          aria-label="اکشن‌های سریع"
+          className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
           <h2 className="text-base font-extrabold text-slate-900">اکشن‌های سریع</h2>
           <div className="flex flex-col gap-2">
             {quickActions.map((action) => {
@@ -202,6 +212,7 @@ export default async function AdminDashboardPage() {
       {/* لیست‌های اخیر */}
       <div className="grid gap-6 xl:grid-cols-3">
         <RecentSection
+          tour="dashboard-recent-orders"
           title="آخرین سفارش‌ها"
           href="/admins/orders"
           count={recentOrders.length}
@@ -219,6 +230,7 @@ export default async function AdminDashboardPage() {
         </RecentSection>
 
         <RecentSection
+          tour="dashboard-recent-inquiries"
           title="آخرین درخواست‌های مشاوره"
           href="/admins/inquiries"
           count={recentInquiries.length}
@@ -241,6 +253,7 @@ export default async function AdminDashboardPage() {
         </RecentSection>
 
         <RecentSection
+          tour="dashboard-recent-messages"
           title="آخرین پیام‌ها"
           href="/admins/messages"
           count={recentMessages.length}
@@ -272,15 +285,17 @@ function RecentSection({
   count,
   empty,
   children,
+  tour,
 }: {
   title: string;
   href: string;
   count: number;
   empty: string;
   children: React.ReactNode;
+  tour?: string;
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section data-tour={tour} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-base font-extrabold text-slate-900">{title}</h2>
         <Link

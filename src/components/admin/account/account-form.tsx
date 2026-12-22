@@ -41,19 +41,21 @@ export function AccountForm() {
           <CardTitle>تغییر رمز عبور</CardTitle>
         </CardHeader>
         <CardContent className="max-w-md space-y-5">
-          <div>
+          <div data-tour="account-current-password">
             <Label htmlFor="current-password">رمز فعلی</Label>
             <Input id="current-password" dir="ltr" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
           </div>
-          <div>
+          <div data-tour="account-new-password">
             <Label htmlFor="new-password">رمز جدید</Label>
             <Input id="new-password" dir="ltr" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="حداقل ۸ کاراکتر" />
           </div>
-          <div>
+          <div data-tour="account-confirm-password">
             <Label htmlFor="confirm-password">تکرار رمز جدید</Label>
             <Input id="confirm-password" dir="ltr" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
           </div>
-          <Button type="submit" disabled={pending}>تغییر رمز عبور</Button>
+          <Button type="submit" disabled={pending} data-tour="account-submit">
+            تغییر رمز عبور
+          </Button>
         </CardContent>
       </Card>
     </form>

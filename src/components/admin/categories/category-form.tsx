@@ -137,7 +137,7 @@ export function CategoryForm({
           برای ساخت دسته‌ی اصلی «بدون والد» را انتخاب کنید؛ در غیر این صورت این دسته زیرمجموعه‌ی دسته‌ی انتخابی می‌شود.
         </p>
         <div className="grid gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-end">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="category-parent">
             <Label htmlFor="parentId">دسته‌ی والد</Label>
             <Select id="parentId" {...register("parentId")}>
               <option value="">— بدون والد (دسته‌ی اصلی) —</option>
@@ -148,7 +148,10 @@ export function CategoryForm({
               ))}
             </Select>
           </div>
-          <div className="flex min-h-11 flex-wrap items-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm">
+          <div
+            data-tour="category-path"
+            className="flex min-h-11 flex-wrap items-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm"
+          >
             <FolderTree aria-hidden="true" className="size-4 shrink-0 text-brand-navy" />
             <span className="font-medium text-slate-500">مسیر:</span>
             {selectedParent ? (
@@ -170,20 +173,20 @@ export function CategoryForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">اطلاعات پایه</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="category-slug">
             <Label htmlFor="slug">اسلاگ</Label>
             <Input id="slug" dir="ltr" placeholder="construction-materials" disabled={editing} {...register("slug")} />
             {errors.slug ? <p className="text-xs font-medium text-red-600">{errors.slug.message}</p> : null}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="category-sort-order">
             <Label htmlFor="sortOrder">ترتیب نمایش</Label>
             <Input id="sortOrder" type="number" min={0} {...register("sortOrder")} />
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-tour="category-gradient">
             <Label htmlFor="gradient">گرادیان نمایش (CSS)</Label>
             <Input id="gradient" dir="ltr" placeholder="linear-gradient(…)" {...register("gradient")} />
           </div>
-          <div className="flex items-end gap-4 pb-1">
+          <div className="flex items-end gap-4 pb-1" data-tour="category-style">
             <div className="flex flex-col gap-1.5">
               <Label>رنگ تم</Label>
               <Input type="color" className="h-11 w-14 p-1" {...register("accent")} />
@@ -199,12 +202,12 @@ export function CategoryForm({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-base font-extrabold text-slate-900">محتوا (۴ زبان)</h2>
         <div className="flex flex-col gap-6">
-          <TranslationsEditor label="عنوان" value={watch("title")} onChange={handleTitleChange} />
-          <TranslationsEditor label="توضیحات" type="textarea" rows={3} value={watch("description")} onChange={(v) => setValue("description", v)} />
+          <TranslationsEditor tour="category-title" label="عنوان" value={watch("title")} onChange={handleTitleChange} />
+          <TranslationsEditor tour="category-description" label="توضیحات" type="textarea" rows={3} value={watch("description")} onChange={(v) => setValue("description", v)} />
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2" data-tour="form-actions">
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={pending}>
           انصراف
         </Button>

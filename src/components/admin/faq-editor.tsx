@@ -12,9 +12,10 @@ type FaqEditorProps = {
   label: string;
   value: FaqItem[];
   onChange: (next: FaqItem[]) => void;
+  tour?: string;
 };
 
-export function FaqEditor({ label, value, onChange }: FaqEditorProps) {
+export function FaqEditor({ label, value, onChange, tour }: FaqEditorProps) {
   function addItem() {
     onChange([...value, { question: { ...EMPTY_LOCALE }, answer: { ...EMPTY_LOCALE } }]);
   }
@@ -28,7 +29,7 @@ export function FaqEditor({ label, value, onChange }: FaqEditorProps) {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-tour={tour}>
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-slate-700">{label}</span>
         <Button type="button" variant="outline" size="sm" onClick={addItem}>

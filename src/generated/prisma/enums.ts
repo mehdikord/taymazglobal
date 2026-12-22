@@ -63,6 +63,16 @@ export const UploadedFileType = {
 export type UploadedFileType = (typeof UploadedFileType)[keyof typeof UploadedFileType]
 
 
+export const MediaOptimizationStatus = {
+  pending: 'pending',
+  processing: 'processing',
+  ready: 'ready',
+  failed: 'failed'
+} as const
+
+export type MediaOptimizationStatus = (typeof MediaOptimizationStatus)[keyof typeof MediaOptimizationStatus]
+
+
 export const TeamDepartment = {
   leadership: 'leadership',
   operations: 'operations',

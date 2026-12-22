@@ -54,30 +54,30 @@ export function AdminForm({
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <div>
+            <div data-tour="admin-name">
               <Label htmlFor="name">نام و نام خانوادگی</Label>
               <Input id="name" value={form.name} onChange={(e) => set({ name: e.target.value })} placeholder="نام مدیر" />
             </div>
-            <div>
+            <div data-tour="admin-phone">
               <Label htmlFor="phone">موبایل</Label>
               <Input id="phone" dir="ltr" value={form.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="+98912xxxxxxx" />
             </div>
-            <div>
+            <div data-tour="admin-email">
               <Label htmlFor="email">ایمیل</Label>
               <Input id="email" dir="ltr" type="email" value={form.email} onChange={(e) => set({ email: e.target.value })} placeholder="admin@taymazglobal.com" />
             </div>
-            <div>
+            <div data-tour="admin-password">
               <Label htmlFor="password">{editing ? "رمز جدید (اختیاری)" : "رمز عبور"}</Label>
               <Input id="password" dir="ltr" type="password" value={form.password} onChange={(e) => set({ password: e.target.value })} placeholder="حداقل ۸ کاراکتر" />
             </div>
           </div>
-          <label className="flex items-center gap-2">
+          <label className="flex items-center gap-2" data-tour="admin-active">
             <Checkbox checked={form.isActive} onChange={(event) => set({ isActive: event.target.checked })} />
             <span className="text-sm font-bold">فعال</span>
           </label>
         </CardContent>
       </Card>
-      <div className="mt-6 flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-3" data-tour="form-actions">
         <Button type="submit" disabled={pending}>
           {editing ? "ذخیره تغییرات" : "افزودن مدیر"}
         </Button>

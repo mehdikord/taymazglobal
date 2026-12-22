@@ -106,7 +106,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <ProductGallery
                 media={product.media}
                 locale={locale}
-                videoLabel={t("videoPlaceholder")}
+                videoLabel={t("videoLabel")}
                 fallback={
                   <ProductShowcase
                     title={title}

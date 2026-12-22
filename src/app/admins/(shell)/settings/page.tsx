@@ -12,6 +12,7 @@ export default async function SettingsPage() {
   return (
     <div>
       <PageHeader
+        tour="settings"
         title="تنظیمات سایت"
         description="اطلاعات تماس، شبکه‌های اجتماعی و معرفی سایت در چهار زبان."
         breadcrumb={[{ label: "تنظیمات" }]}

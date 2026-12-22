@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin, Play } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { getLocalizedText } from "@/lib/i18n/get-localized-text";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
-import type { PortfolioItem } from "@/types";
+import type { PortfolioGalleryItem, PortfolioItem } from "@/types";
 
 type PortfolioCardProps = {
   item: PortfolioItem;
@@ -23,7 +23,7 @@ export function PortfolioCard({ item, locale }: PortfolioCardProps) {
   const title = getLocalizedText(item.title, locale);
   const summary = getLocalizedText(item.summary, locale);
   const country = getLocalizedText(item.country, locale);
-  const cover = item.gallery[0];
+  const cover = item.gallery.find((gallery) => gallery.type === "image" && gallery.imageUrl) ?? item.gallery[0];
   const coverAlt = cover ? getLocalizedText(cover.alt, locale) : title;
   const serviceTitle = item.serviceName ? getLocalizedText(item.serviceName, locale) : null;
 
@@ -35,15 +35,33 @@ export function PortfolioCard({ item, locale }: PortfolioCardProps) {
         aria-label={title}
       >
         {cover?.imageUrl ? (
-          <Image
-            src={cover.imageUrl}
-            alt={coverAlt}
-            fill
-            sizes="(min-width: 1280px) 320px, (min-width: 640px) 45vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover/image:scale-[1.05]"
-          />
+          cover.type === "video" ? (
+            <>
+              <video
+                src={cover.imageUrl}
+                muted
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover/image:scale-[1.05]"
+              />
+              <span className="pointer-events-none absolute inset-0 grid place-items-center bg-brand-navy/15">
+                <span className="grid size-10 place-items-center rounded-full bg-white/90 text-brand-navy shadow-lg">
+                  <Play aria-hidden="true" className="ms-0.5 size-4 fill-current" />
+                </span>
+              </span>
+            </>
+          ) : (
+            <Image
+              src={cover.imageUrl}
+              alt={coverAlt}
+              fill
+              sizes="(min-width: 1280px) 320px, (min-width: 640px) 45vw, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover/image:scale-[1.05]"
+            />
+          )
         ) : (
-          <PortfolioVisual item={item} />
+          <PortfolioVisual cover={cover} />
         )}
 
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
@@ -95,8 +113,7 @@ export function PortfolioCard({ item, locale }: PortfolioCardProps) {
   );
 }
 
-function PortfolioVisual({ item }: { item: PortfolioItem }) {
-  const cover = item.gallery[0];
+function PortfolioVisual({ cover }: { cover?: PortfolioGalleryItem }) {
   return (
     <>
       <div className={cn("absolute inset-0 bg-gradient-to-br", cover?.gradient ?? "from-brand-navy to-brand-navy-soft")} />

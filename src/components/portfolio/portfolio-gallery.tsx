@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -15,9 +15,16 @@ type PortfolioGalleryProps = {
   locale: AppLocale;
   closeLabel: string;
   openLabel: string;
+  videoLabel: string;
 };
 
-export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: PortfolioGalleryProps) {
+export function PortfolioGallery({
+  gallery,
+  locale,
+  closeLabel,
+  openLabel,
+  videoLabel,
+}: PortfolioGalleryProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const active = lightboxIndex !== null ? gallery[lightboxIndex] : null;
 
@@ -27,6 +34,8 @@ export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: Por
     setLightboxIndex((index) => (index === null ? null : (index + 1) % gallery.length));
 
   if (gallery.length === 0) return null;
+
+  const activeAlt = active ? getLocalizedText(active.alt, locale) : "";
 
   return (
     <>
@@ -40,7 +49,7 @@ export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: Por
               "group relative aspect-[4/3] overflow-hidden rounded-[1.4rem] border border-slate-200/80 bg-[#f1f3f5] shadow-[var(--shadow-soft)] focus-visible:outline-3 focus-visible:outline-brand-red",
               index === 0 && gallery.length > 2 && "col-span-2 lg:row-span-2 lg:aspect-auto",
             )}
-            aria-label={`${openLabel}: ${getLocalizedText(item.alt, locale)}`}
+            aria-label={`${item.type === "video" ? videoLabel : openLabel}: ${getLocalizedText(item.alt, locale)}`}
           >
             <GalleryVisual
               item={item}
@@ -49,11 +58,19 @@ export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: Por
               className="transition-transform duration-500 group-hover:scale-105"
             />
 
-            <div className="absolute inset-0 flex items-center justify-center bg-brand-navy/0 transition-colors group-hover:bg-brand-navy/30">
-              <span className="grid size-11 scale-75 place-items-center rounded-full bg-white/90 text-brand-navy opacity-0 shadow-xl transition-all group-hover:scale-100 group-hover:opacity-100">
-                <ZoomIn aria-hidden="true" className="size-5" />
+            {item.type === "video" ? (
+              <span className="pointer-events-none absolute inset-0 grid place-items-center bg-brand-navy/15 transition-colors group-hover:bg-brand-navy/30">
+                <span className="grid size-11 place-items-center rounded-full bg-white/90 text-brand-navy shadow-xl backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                  <Play aria-hidden="true" className="ms-0.5 size-5 fill-current" />
+                </span>
               </span>
-            </div>
+            ) : (
+              <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-brand-navy/0 transition-colors group-hover:bg-brand-navy/30">
+                <span className="grid size-11 scale-75 place-items-center rounded-full bg-white/90 text-brand-navy opacity-0 shadow-xl transition-all group-hover:scale-100 group-hover:opacity-100">
+                  <ZoomIn aria-hidden="true" className="size-5" />
+                </span>
+              </span>
+            )}
 
             <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-navy-dark/90 to-transparent p-3.5 pt-6 text-start text-sm font-medium text-white">
               {getLocalizedText(item.alt, locale)}
@@ -67,11 +84,11 @@ export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: Por
           closeLabel={closeLabel}
           className="!w-[min(calc(100vw_-_2rem),60rem)] !max-w-none !max-h-[calc(100vh_-_2rem)] overflow-hidden !rounded-3xl border-0 bg-brand-navy-dark/95 p-0"
         >
-          <DialogTitle className="sr-only">{active ? getLocalizedText(active.alt, locale) : openLabel}</DialogTitle>
+          <DialogTitle className="sr-only">{activeAlt || openLabel}</DialogTitle>
           {active && (
             <div className="flex max-h-[calc(100vh_-_2rem)] flex-col">
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 pe-16">
-                <p className="truncate text-sm font-medium text-white">{getLocalizedText(active.alt, locale)}</p>
+                <p className="truncate text-sm font-medium text-white">{activeAlt}</p>
                 <span className="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-black tracking-widest text-white">
                   {(lightboxIndex ?? 0) + 1} / {gallery.length}
                 </span>
@@ -79,13 +96,26 @@ export function PortfolioGallery({ gallery, locale, closeLabel, openLabel }: Por
 
               <div className="relative min-h-[40vh] w-full flex-1">
                 {active.imageUrl ? (
-                  <Image
-                    src={active.imageUrl}
-                    alt={getLocalizedText(active.alt, locale)}
-                    fill
-                    sizes="(min-width: 960px) 960px, 100vw"
-                    className="object-contain"
-                  />
+                  active.type === "video" ? (
+                    <video
+                      key={active.id}
+                      src={active.imageUrl}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      aria-label={activeAlt || videoLabel}
+                      className="absolute inset-0 size-full bg-black object-contain"
+                    />
+                  ) : (
+                    <Image
+                      key={active.id}
+                      src={active.imageUrl}
+                      alt={activeAlt}
+                      fill
+                      sizes="(min-width: 960px) 960px, 100vw"
+                      className="object-contain"
+                    />
+                  )
                 ) : (
                   <div className="absolute inset-0">
                     <div className="absolute inset-0" style={{ background: active.gradient }} />
@@ -135,6 +165,20 @@ function GalleryVisual({
   className?: string;
 }) {
   if (item.imageUrl) {
+    if (item.type === "video") {
+      return (
+        <video
+          src={item.imageUrl}
+          muted
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+          aria-hidden="true"
+          className={cn("absolute inset-0 size-full object-cover", className)}
+        />
+      );
+    }
+
     return (
       <Image
         src={item.imageUrl}

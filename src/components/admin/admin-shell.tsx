@@ -22,7 +22,10 @@ export function AdminShell({ admin, children }: Readonly<{ admin: AdminShellAdmi
     <div className="flex min-h-screen">
       {/* سایدبار دسکتاپ (در RTL سمت راست) */}
       <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 flex-col overflow-y-auto border-e border-slate-200 bg-white lg:flex">
-        <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-5">
+        <div
+          data-tour="shell-logo"
+          className="flex items-center gap-3 border-b border-slate-100 px-5 py-5"
+        >
           <div className="flex size-10 items-center justify-center rounded-xl bg-brand-navy text-xl font-black text-white shadow-sm">
             T
           </div>
@@ -50,13 +53,22 @@ export function AdminShell({ admin, children }: Readonly<{ admin: AdminShellAdmi
             {/* دکمه منو موبایل */}
             <Sheet open={navOpen} onOpenChange={setNavOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden" aria-label="باز کردن منو">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="lg:hidden"
+                  aria-label="باز کردن منو"
+                  data-tour="shell-menu-toggle"
+                >
                   {navOpen ? <X className="size-5" /> : <Menu className="size-5" />}
                 </Button>
               </SheetTrigger>
               <SheetContent side="start" closeLabel="بستن منو" className="w-[300px] p-0">
                 <SheetTitle className="sr-only">منوی پنل مدیریت</SheetTitle>
-                <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-5">
+                <div
+                  data-tour="shell-logo"
+                  className="flex items-center gap-3 border-b border-slate-100 px-5 py-5"
+                >
                   <div className="flex size-10 items-center justify-center rounded-xl bg-brand-navy text-xl font-black text-white">
                     T
                   </div>
@@ -71,21 +83,30 @@ export function AdminShell({ admin, children }: Readonly<{ admin: AdminShellAdmi
               </SheetContent>
             </Sheet>
 
-            <div className="hidden min-w-0 flex-1 items-center gap-2 sm:flex">
+            <div
+              data-tour="shell-title"
+              className="hidden min-w-0 flex-1 items-center gap-2 sm:flex"
+            >
               <p className="truncate text-sm font-bold text-slate-500">
                 پنل مدیریت محتوا
               </p>
             </div>
 
             <div className="ms-auto flex items-center gap-2">
-              <Button asChild variant="ghost" size="sm" className="hidden text-slate-600 sm:inline-flex">
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="hidden text-slate-600 sm:inline-flex"
+                data-tour="shell-view-site"
+              >
                 <Link href="/fa" target="_blank">
                   <ExternalLink className="size-4" aria-hidden="true" />
                   مشاهده سایت
                 </Link>
               </Button>
               <span className="hidden h-6 w-px bg-slate-200 sm:block" />
-              <div className="hidden items-center gap-2.5 sm:flex">
+              <div data-tour="shell-account" className="hidden items-center gap-2.5 sm:flex">
                 <div className="flex size-9 items-center justify-center rounded-full bg-brand-red/10 text-sm font-extrabold text-brand-red">
                   {admin.name.trim().charAt(0) || "م"}
                 </div>
@@ -96,7 +117,7 @@ export function AdminShell({ admin, children }: Readonly<{ admin: AdminShellAdmi
                   </p>
                 </div>
               </div>
-              <form action="/admins/api/auth/logout" method="post">
+              <form action="/admins/api/auth/logout" method="post" data-tour="shell-logout">
                 <Button
                   type="submit"
                   variant="outline"

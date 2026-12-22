@@ -179,7 +179,13 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">{t("galleryTitle")}</h2>
             <p className="mt-3 text-base leading-8 text-muted">{t("galleryDescription")}</p>
             <div className="mt-8">
-              <PortfolioGallery gallery={item.gallery} locale={locale} closeLabel={common("closeMenu")} openLabel={t("openGallery")} />
+              <PortfolioGallery
+                gallery={item.gallery}
+                locale={locale}
+                closeLabel={common("closeMenu")}
+                openLabel={t("openGallery")}
+                videoLabel={t("videoLabel")}
+              />
             </div>
           </div>
         </section>

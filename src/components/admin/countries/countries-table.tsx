@@ -56,6 +56,7 @@ export function CountriesTable({ rows, total, page, q, filters }: CountriesTable
     {
       key: "code",
       header: "کد",
+      tour: "countries-row-code",
       render: (row: CountryAdminRow) => (
         <code className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-bold text-brand-navy">
           {row.code}
@@ -65,6 +66,7 @@ export function CountriesTable({ rows, total, page, q, filters }: CountriesTable
     {
       key: "name",
       header: "نام",
+      tour: "countries-row-name",
       render: (row: CountryAdminRow) => (
         <div className="flex items-center gap-2">
           <span className="font-bold text-slate-800">{row.nameFa || "—"}</span>
@@ -89,6 +91,7 @@ export function CountriesTable({ rows, total, page, q, filters }: CountriesTable
       key: "status",
       header: "وضعیت",
       className: "w-28",
+      tour: "countries-row-status",
       render: (row: CountryAdminRow) => (
         <StatusBadge status={row.isActive ? "active" : "inactive"} />
       ),
@@ -97,6 +100,7 @@ export function CountriesTable({ rows, total, page, q, filters }: CountriesTable
       key: "actions",
       header: "اکشن‌ها",
       className: "w-48",
+      tour: "countries-row-actions",
       render: (row: CountryAdminRow) => (
         <div className="flex items-center gap-1.5">
           <Link href={`/admins/countries/${row.id}/edit`}>
