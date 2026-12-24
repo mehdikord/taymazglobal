@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Check, X } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -13,8 +14,13 @@ import {
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { Button } from "@/components/ui/button";
-import { deleteProduct, toggleProductActive } from "@/app/admins/(shell)/products/actions";
+import {
+  deleteProduct,
+  toggleProductActive,
+  toggleProductFeatured,
+} from "@/app/admins/(shell)/products/actions";
 import type { ProductAdminRow } from "@/lib/repositories/products.admin";
+import { cn } from "@/lib/utils";
 
 const TYPE_LABELS: Record<string, string> = { physical: "فیزیکی", service: "خدمتی" };
 
@@ -30,11 +36,24 @@ export function ProductsTable({ rows, total, page, q, filters }: ProductsTablePr
   const router = useRouter();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [featuredBusyId, setFeaturedBusyId] = useState<string | null>(null);
 
   async function handleToggle(row: ProductAdminRow) {
     const result = await toggleProductActive(row.id, !row.isActive);
     if (result.ok) {
       toast.success(row.isActive ? "محصول غیرفعال شد" : "محصول فعال شد");
+      router.refresh();
+    } else {
+      toast.error(result.error);
+    }
+  }
+
+  async function handleToggleFeatured(row: ProductAdminRow) {
+    setFeaturedBusyId(row.id);
+    const result = await toggleProductFeatured(row.id, !row.isFeatured);
+    setFeaturedBusyId(null);
+    if (result.ok) {
+      toast.success(row.isFeatured ? "محصول از منتخب‌ها حذف شد" : "محصول به منتخب‌ها اضافه شد");
       router.refresh();
     } else {
       toast.error(result.error);
@@ -113,14 +132,30 @@ export function ProductsTable({ rows, total, page, q, filters }: ProductsTablePr
     },
     {
       key: "featured",
-      header: "ویژه",
+      header: "منتخب",
       className: "w-20",
-      render: (row: ProductAdminRow) =>
-        row.isFeatured ? (
-          <StatusBadge status="featured" label="ویژه" />
-        ) : (
-          <span className="text-xs text-slate-400">—</span>
-        ),
+      render: (row: ProductAdminRow) => (
+        <button
+          type="button"
+          onClick={() => handleToggleFeatured(row)}
+          disabled={featuredBusyId === row.id}
+          title={row.isFeatured ? "حذف از منتخب‌ها" : "افزودن به منتخب‌ها"}
+          aria-label={row.isFeatured ? "حذف از منتخب‌ها" : "افزودن به منتخب‌ها"}
+          aria-pressed={row.isFeatured}
+          className={cn(
+            "inline-flex size-8 items-center justify-center rounded-lg border transition disabled:opacity-50",
+            row.isFeatured
+              ? "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
+              : "border-slate-200 bg-white text-red-500 hover:bg-red-50",
+          )}
+        >
+          {row.isFeatured ? (
+            <Check aria-hidden="true" className="size-4" />
+          ) : (
+            <X aria-hidden="true" className="size-4" />
+          )}
+        </button>
+      ),
     },
     {
       key: "status",

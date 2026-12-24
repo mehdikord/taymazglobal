@@ -72,12 +72,6 @@ export function ProductGallery({ media, locale, videoLabel, fallback = null }: P
             {safeIndex + 1} / {media.length}
           </span>
         )}
-
-        {!activeIsVideo && activeAlt ? (
-          <div className="pointer-events-none absolute bottom-4 start-4 end-4 rounded-xl bg-white/10 p-3 text-sm font-medium text-white backdrop-blur-md">
-            {activeAlt}
-          </div>
-        ) : null}
       </div>
 
       {media.length > 1 && (

@@ -32,7 +32,6 @@ function mapProduct(
       id: { toString(): string };
       type: "image" | "video";
       path: string | null;
-      translations: Array<{ locale: string; alt: string | null }>;
     }>;
   },
   categoryNodes: CategoryNode[] = [],
@@ -60,7 +59,7 @@ function mapProduct(
     media: product.media.map((media) => ({
       id: media.id.toString(),
       type: media.type,
-      alt: fromRows(media.translations, (row) => row.alt ?? ""),
+      alt: { fa: product.slug, en: product.slug, tr: product.slug, ru: product.slug },
       gradient: "linear-gradient(135deg,#123977,#0b5e8a)",
       imageUrl: media.path ?? undefined,
     })),
@@ -73,7 +72,7 @@ const BASE_INCLUDE = {
   translations: true,
   tags: { include: { tag: { include: { translations: true } } } },
   specs: { include: { translations: true }, orderBy: { sortOrder: "asc" } },
-  media: { include: { translations: true }, orderBy: { sortOrder: "asc" } },
+  media: { orderBy: { sortOrder: "asc" } },
 } as const;
 
 function matchesQuery(product: Product, query: string, locale: AppLocale): boolean {
@@ -120,7 +119,6 @@ export async function getFeaturedProducts(): Promise<Product[]> {
       where: { isActive: true, isFeatured: true },
       include: BASE_INCLUDE,
       orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
-      take: 6,
     }),
     loadCategoryNodes(),
   ]);

@@ -167,37 +167,6 @@ export const ADVANTAGES: Advantage[] = [
   },
 ];
 
-export const FEATURED_PRODUCT_TEASERS: HomeTeaser[] = [
-  {
-    slug: "industrial-steel-pipes",
-    title: { fa: "لوله فولادی صنعتی", en: "Industrial Steel Pipes", tr: "Endüstriyel Çelik Boru", ru: "Промышленные стальные трубы" },
-    summary: { fa: "لوله‌های فولادی برای پروژه‌های ساختمانی و صنعتی.", en: "Steel pipes for construction and industrial projects.", tr: "İnşaat ve endüstriyel projeler için çelik borular.", ru: "Стальные трубы для строительных и промышленных проектов." },
-    href: "/products/industrial-steel-pipes",
-    category: { fa: "مصالح ساختمانی", en: "Construction", tr: "İnşaat", ru: "Строительство" },
-  },
-  {
-    slug: "food-grade-packaging",
-    title: { fa: "بسته‌بندی مواد غذایی", en: "Food-Grade Packaging", tr: "Gıda Ambalajı", ru: "Пищевая упаковка" },
-    summary: { fa: "راهکار بسته‌بندی استاندارد برای صادرات مواد غذایی.", en: "Standard packaging solutions for food exports.", tr: "Gıda ihracatı için standart ambalaj çözümleri.", ru: "Стандартная упаковка для экспорта продуктов питания." },
-    href: "/products/food-grade-packaging",
-    category: { fa: "مواد غذایی", en: "Food", tr: "Gıda", ru: "Продукты питания" },
-  },
-  {
-    slug: "textile-machinery",
-    title: { fa: "ماشین‌آلات نساجی", en: "Textile Machinery", tr: "Tekstil Makineleri", ru: "Текстильное оборудование" },
-    summary: { fa: "تجهیزات نساجی با پشتیبانی نصب و راه‌اندازی.", en: "Textile equipment with installation support.", tr: "Kurulum desteğiyle tekstil ekipmanları.", ru: "Текстильное оборудование с поддержкой установки." },
-    href: "/products/textile-machinery",
-    category: { fa: "ماشین‌آلات", en: "Machinery", tr: "Makine", ru: "Оборудование" },
-  },
-  {
-    slug: "industrial-pumps",
-    title: { fa: "پمپ صنعتی", en: "Industrial Pumps", tr: "Endüstriyel Pompa", ru: "Промышленные насосы" },
-    summary: { fa: "پمپ‌های صنعتی با تست عملکرد و حمل بیمه‌شده.", en: "Industrial pumps with performance testing and insured shipping.", tr: "Performans testi ve sigortalı sevkiyatlı endüstriyel pompalar.", ru: "Промышленные насосы с испытаниями и страхованной доставкой." },
-    href: "/products/industrial-pumps",
-    category: { fa: "تجهیزات صنعتی", en: "Industrial equipment", tr: "Endüstriyel ekipman", ru: "Промышленное оборудование" },
-  },
-];
-
 export const FEATURED_PORTFOLIO_TEASERS: HomeTeaser[] = [
   {
     slug: "iraq-construction-supply",

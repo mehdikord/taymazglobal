@@ -13,13 +13,14 @@ import {
   ADVANTAGES,
   COUNTRY_MARKETS,
   FEATURED_PORTFOLIO_TEASERS,
-  FEATURED_PRODUCT_TEASERS,
   PROCESS_STEPS,
   STATS,
 } from "@/data/home";
 import type { AppLocale } from "@/i18n/routing";
 import { getOffices } from "@/lib/repositories/offices";
+import { getFeaturedProducts } from "@/lib/repositories/products";
 import { getFeaturedServices } from "@/lib/repositories/services";
+import type { HomeTeaser } from "@/types";
 
 type HomePageProps = { params: Promise<{ locale: AppLocale }> };
 
@@ -27,10 +28,22 @@ export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const home = await getTranslations({ locale, namespace: "Home" });
-  const [featuredServices, offices] = await Promise.all([
+  const [featuredServices, featuredProducts, offices] = await Promise.all([
     getFeaturedServices(),
+    getFeaturedProducts(),
     getOffices(),
   ]);
+  const featuredProductTeasers: HomeTeaser[] = featuredProducts.map((product) => {
+    const cover = product.media.find((item) => item.type === "image" && item.imageUrl) ?? product.media[0];
+    return {
+      slug: product.slug,
+      title: product.title,
+      summary: product.summary,
+      href: `/products/${product.slug}`,
+      category: product.categoryTitle ?? { fa: "", en: "", tr: "", ru: "" },
+      imageUrl: cover?.imageUrl,
+    };
+  });
 
   return (
     <>
@@ -65,14 +78,16 @@ export default async function HomePage({ params }: HomePageProps) {
         title={home("markets.title")}
         description={home("markets.description")}
       />
-      <FeaturedProductsSection
-        items={FEATURED_PRODUCT_TEASERS}
-        locale={locale}
-        eyebrow={home("products.eyebrow")}
-        title={home("products.title")}
-        description={home("products.description")}
-        viewAllLabel={home("products.viewAll")}
-      />
+      {featuredProductTeasers.length > 0 ? (
+        <FeaturedProductsSection
+          items={featuredProductTeasers}
+          locale={locale}
+          eyebrow={home("products.eyebrow")}
+          title={home("products.title")}
+          description={home("products.description")}
+          viewAllLabel={home("products.viewAll")}
+        />
+      ) : null}
       <ProcessSection
         steps={PROCESS_STEPS}
         locale={locale}

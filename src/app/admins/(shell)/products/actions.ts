@@ -22,7 +22,7 @@ export type ProductFormValues = {
   summary: LocalizedText;
   description: LocalizedText;
   specs: Array<{ label: LocalizedText; value: LocalizedText }>;
-  media: Array<{ path: string; type: "image" | "video"; alt: LocalizedText }>;
+  media: Array<{ path: string; type: "image" | "video" }>;
 };
 
 const PRICE_TYPES = ["fixed", "inquiry", "range"] as const;
@@ -66,6 +66,7 @@ export async function createProduct(values: ProductFormValues) {
     return { ok: false as const, error: "مقادیر نامعتبر است." };
 
   try {
+    const slug = slugify(values.slug);
     const created = await prisma.product.create({
       data: {
         ...productData(values),
@@ -93,7 +94,7 @@ export async function createProduct(values: ProductFormValues) {
             path: media.path || null,
             sortOrder: index,
             translations: {
-              create: buildTranslations({ alt: media.alt }) as Prisma.ProductMediaTranslationCreateWithoutMediaInput[],
+              create: buildTranslations({ alt: slug }) as Prisma.ProductMediaTranslationCreateWithoutMediaInput[],
             },
           })),
         },
@@ -157,7 +158,7 @@ export async function updateProduct(id: string, values: ProductFormValues) {
             path: media.path || null,
             sortOrder: index,
             translations: {
-              create: buildTranslations({ alt: media.alt }) as Prisma.ProductMediaTranslationCreateWithoutMediaInput[],
+              create: buildTranslations({ alt: nextSlug }) as Prisma.ProductMediaTranslationCreateWithoutMediaInput[],
             },
           },
         });
@@ -199,6 +200,23 @@ export async function toggleProductActive(id: string, isActive: boolean) {
     const updated = await prisma.product.update({
       where: { id: BigInt(id) },
       data: { isActive },
+      select: { slug: true },
+    });
+    revalidateFrontend(productFrontendPaths([updated.slug]));
+    return { ok: true as const };
+  } catch (error) {
+    return actionError(error);
+  }
+}
+
+export async function toggleProductFeatured(id: string, isFeatured: boolean) {
+  const admin = await getCurrentAdmin();
+  if (!admin) return { ok: false as const, error: "ابتدا وارد شوید." };
+
+  try {
+    const updated = await prisma.product.update({
+      where: { id: BigInt(id) },
+      data: { isFeatured },
       select: { slug: true },
     });
     revalidateFrontend(productFrontendPaths([updated.slug]));

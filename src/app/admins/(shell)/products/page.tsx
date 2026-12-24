@@ -72,11 +72,11 @@ export default async function ProductsPage({ searchParams }: PageProps) {
     },
     {
       key: "featured",
-      label: "ویژه",
+      label: "منتخب",
       allLabel: "همه",
       options: [
-        { value: "featured", label: "فقط ویژه" },
-        { value: "regular", label: "عادی" },
+        { value: "featured", label: "فقط منتخب" },
+        { value: "regular", label: "غیرمنتخب" },
       ],
       value: params.featured ?? "all",
     },

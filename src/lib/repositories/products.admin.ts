@@ -35,7 +35,7 @@ export type ProductAdminDetail = {
   summary: Record<Locale, string>;
   description: Record<Locale, string>;
   specs: Array<{ label: Record<Locale, string>; value: Record<Locale, string> }>;
-  media: Array<{ path: string; type: "image" | "video"; alt: Record<Locale, string> }>;
+  media: Array<{ path: string; type: "image" | "video" }>;
 };
 
 type ListParams = {
@@ -148,7 +148,7 @@ export async function getProductAdmin(id: string): Promise<ProductAdminDetail | 
     include: {
       translations: true,
       specs: { include: { translations: true }, orderBy: { sortOrder: "asc" } },
-      media: { include: { translations: true }, orderBy: { sortOrder: "asc" } },
+      media: { orderBy: { sortOrder: "asc" } },
       tags: true,
     },
   });
@@ -180,11 +180,7 @@ export async function getProductAdmin(id: string): Promise<ProductAdminDetail | 
       }
       return { label, value };
     }),
-    media: item.media.map((media) => {
-      const alt = empty();
-      for (const t of media.translations) alt[t.locale] = t.alt ?? "";
-      return { path: media.path ?? "", type: media.type, alt };
-    }),
+    media: item.media.map((media) => ({ path: media.path ?? "", type: media.type })),
   };
 
   for (const t of item.translations) {

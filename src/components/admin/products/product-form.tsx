@@ -32,7 +32,7 @@ const localized = z.object({
 });
 
 const specRow = z.object({ label: localized, value: localized });
-const mediaRow = z.object({ path: z.string().min(1), type: z.enum(["image", "video"]), alt: localized });
+const mediaRow = z.object({ path: z.string().min(1), type: z.enum(["image", "video"]) });
 
 const schema = z.object({
   slug: z.string().min(2, "اسلاگ را وارد کنید"),
@@ -109,14 +109,7 @@ export function ProductForm({
   }
 
   function handleMediaChange(items: Array<{ path: string; type: "image" | "video" }>) {
-    const current = watch("media") ?? [];
-    const next = items.map((item) => {
-      const existing = current.find((media) => media.path === item.path);
-      return existing
-        ? { ...existing, type: item.type }
-        : { path: item.path, type: item.type, alt: { ...EMPTY_LOCALE } };
-    });
-    setValue("media", next);
+    setValue("media", items.map((item) => ({ path: item.path, type: item.type })));
   }
 
   async function onSubmit(data: FormData) {
@@ -220,7 +213,7 @@ export function ProductForm({
           <div className="flex items-end gap-8" data-tour="product-flags">
             <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700">
               <Checkbox {...register("isFeatured")} />
-              ویژه
+              منتخب
             </label>
             <label className="flex cursor-pointer items-center gap-2 pb-1 text-sm font-bold text-slate-700">
               <Checkbox {...register("isActive")} />
@@ -255,23 +248,6 @@ export function ProductForm({
           maxItems={10}
           allowedTypes={GALLERY_MEDIA_TYPES}
         />
-        {media.length > 0 ? (
-          <div className="mt-4 flex flex-col gap-4">
-            {media.map((item, index) => (
-              <TranslationsEditor
-                key={item.path}
-                label={`متن جایگزین ${item.type === "video" ? "ویدیو" : "تصویر"} ${index + 1}`}
-                value={item.alt}
-                onChange={(alt) =>
-                  setValue(
-                    "media",
-                    media.map((m, i) => (i === index ? { ...m, alt } : m)),
-                  )
-                }
-              />
-            ))}
-          </div>
-        ) : null}
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
