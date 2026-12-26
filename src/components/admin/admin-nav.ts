@@ -3,6 +3,7 @@ import {
   Briefcase,
   Building2,
   Component,
+  FileText,
   Globe2,
   Images,
   LayoutDashboard,
@@ -42,6 +43,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
   {
     label: "مدیریت محتوا",
     items: [
+      { title: "مدیریت صفحات", href: "/admins/pages", icon: FileText, matchPrefix: "/admins/pages" },
       { title: "رسانه", href: "/admins/media", icon: Images, matchPrefix: "/admins/media" },
       { title: "خدمات", href: "/admins/services", icon: Ship, matchPrefix: "/admins/services" },
       { title: "محصولات", href: "/admins/products", icon: Package, matchPrefix: "/admins/products" },

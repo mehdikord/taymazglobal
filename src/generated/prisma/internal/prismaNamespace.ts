@@ -431,6 +431,8 @@ export const ModelName = {
   TeamMemberTranslation: 'TeamMemberTranslation',
   Office: 'Office',
   OfficeTranslation: 'OfficeTranslation',
+  Page: 'Page',
+  PageTranslation: 'PageTranslation',
   ContactMessage: 'ContactMessage',
   ServiceInquiry: 'ServiceInquiry',
   Order: 'Order',
@@ -451,7 +453,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "country" | "countryTranslation" | "tag" | "tagTranslation" | "admin" | "mediaFolder" | "mediaItem" | "user" | "passwordResetToken" | "session" | "setting" | "service" | "serviceTranslation" | "serviceCountry" | "serviceTag" | "productCategory" | "productCategoryTranslation" | "product" | "productTranslation" | "productSpec" | "productSpecTranslation" | "productMedia" | "productMediaTranslation" | "productTag" | "portfolioItem" | "portfolioTranslation" | "portfolioMetric" | "portfolioMetricTranslation" | "portfolioGalleryItem" | "portfolioGalleryItemTranslation" | "teamMember" | "teamMemberTranslation" | "office" | "officeTranslation" | "contactMessage" | "serviceInquiry" | "order" | "orderLog" | "orderLogTranslation"
+    modelProps: "country" | "countryTranslation" | "tag" | "tagTranslation" | "admin" | "mediaFolder" | "mediaItem" | "user" | "passwordResetToken" | "session" | "setting" | "service" | "serviceTranslation" | "serviceCountry" | "serviceTag" | "productCategory" | "productCategoryTranslation" | "product" | "productTranslation" | "productSpec" | "productSpecTranslation" | "productMedia" | "productMediaTranslation" | "productTag" | "portfolioItem" | "portfolioTranslation" | "portfolioMetric" | "portfolioMetricTranslation" | "portfolioGalleryItem" | "portfolioGalleryItemTranslation" | "teamMember" | "teamMemberTranslation" | "office" | "officeTranslation" | "page" | "pageTranslation" | "contactMessage" | "serviceInquiry" | "order" | "orderLog" | "orderLogTranslation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2699,6 +2701,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Page: {
+      payload: Prisma.$PagePayload<ExtArgs>
+      fields: Prisma.PageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        findFirst: {
+          args: Prisma.PageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        findMany: {
+          args: Prisma.PageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>[]
+        }
+        create: {
+          args: Prisma.PageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        createMany: {
+          args: Prisma.PageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        update: {
+          args: Prisma.PageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        deleteMany: {
+          args: Prisma.PageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PagePayload>
+        }
+        aggregate: {
+          args: Prisma.PageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePage>
+        }
+        groupBy: {
+          args: Prisma.PageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageCountAggregateOutputType> | number
+        }
+      }
+    }
+    PageTranslation: {
+      payload: Prisma.$PageTranslationPayload<ExtArgs>
+      fields: Prisma.PageTranslationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PageTranslationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PageTranslationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload>
+        }
+        findFirst: {
+          args: Prisma.PageTranslationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PageTranslationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload>
+        }
+        findMany: {
+          args: Prisma.PageTranslationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload>[]
+        }
+        create: {
+          args: Prisma.PageTranslationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload>
+        }
+        createMany: {
+          args: Prisma.PageTranslationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PageTranslationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload>
+        }
+        update: {
+          args: Prisma.PageTranslationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload>
+        }
+        deleteMany: {
+          args: Prisma.PageTranslationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PageTranslationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PageTranslationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageTranslationPayload>
+        }
+        aggregate: {
+          args: Prisma.PageTranslationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePageTranslation>
+        }
+        groupBy: {
+          args: Prisma.PageTranslationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageTranslationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PageTranslationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageTranslationCountAggregateOutputType> | number
+        }
+      }
+    }
     ContactMessage: {
       payload: Prisma.$ContactMessagePayload<ExtArgs>
       fields: Prisma.ContactMessageFieldRefs
@@ -3533,6 +3667,29 @@ export const OfficeTranslationScalarFieldEnum = {
 export type OfficeTranslationScalarFieldEnum = (typeof OfficeTranslationScalarFieldEnum)[keyof typeof OfficeTranslationScalarFieldEnum]
 
 
+export const PageScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PageScalarFieldEnum = (typeof PageScalarFieldEnum)[keyof typeof PageScalarFieldEnum]
+
+
+export const PageTranslationScalarFieldEnum = {
+  id: 'id',
+  pageId: 'pageId',
+  locale: 'locale',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PageTranslationScalarFieldEnum = (typeof PageTranslationScalarFieldEnum)[keyof typeof PageTranslationScalarFieldEnum]
+
+
 export const ContactMessageScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -3909,6 +4066,20 @@ export const OfficeTranslationOrderByRelevanceFieldEnum = {
 } as const
 
 export type OfficeTranslationOrderByRelevanceFieldEnum = (typeof OfficeTranslationOrderByRelevanceFieldEnum)[keyof typeof OfficeTranslationOrderByRelevanceFieldEnum]
+
+
+export const PageOrderByRelevanceFieldEnum = {
+  slug: 'slug'
+} as const
+
+export type PageOrderByRelevanceFieldEnum = (typeof PageOrderByRelevanceFieldEnum)[keyof typeof PageOrderByRelevanceFieldEnum]
+
+
+export const PageTranslationOrderByRelevanceFieldEnum = {
+  content: 'content'
+} as const
+
+export type PageTranslationOrderByRelevanceFieldEnum = (typeof PageTranslationOrderByRelevanceFieldEnum)[keyof typeof PageTranslationOrderByRelevanceFieldEnum]
 
 
 export const ContactMessageOrderByRelevanceFieldEnum = {
@@ -4288,6 +4459,8 @@ export type GlobalOmitConfig = {
   teamMemberTranslation?: Prisma.TeamMemberTranslationOmit
   office?: Prisma.OfficeOmit
   officeTranslation?: Prisma.OfficeTranslationOmit
+  page?: Prisma.PageOmit
+  pageTranslation?: Prisma.PageTranslationOmit
   contactMessage?: Prisma.ContactMessageOmit
   serviceInquiry?: Prisma.ServiceInquiryOmit
   order?: Prisma.OrderOmit

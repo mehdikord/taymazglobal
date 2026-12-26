@@ -1223,12 +1223,26 @@ const createdOrder = await prisma.order.create({
 }
 
 // ============================================================
+// Pages
+// ============================================================
+
+async function seedPages() {
+  await prisma.page.upsert({
+    where: { slug: "about" },
+    update: {},
+    create: { slug: "about", isActive: true },
+  });
+  console.log("✔ Pages seeded");
+}
+
+// ============================================================
 // Entry
 // ============================================================
 
 export async function seed() {
   console.log("Seeding database…");
   await seedSettings();
+  await seedPages();
   await seedAdmins();
   await seedCountries();
   await seedTags();

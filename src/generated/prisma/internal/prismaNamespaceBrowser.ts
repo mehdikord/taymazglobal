@@ -85,6 +85,8 @@ export const ModelName = {
   TeamMemberTranslation: 'TeamMemberTranslation',
   Office: 'Office',
   OfficeTranslation: 'OfficeTranslation',
+  Page: 'Page',
+  PageTranslation: 'PageTranslation',
   ContactMessage: 'ContactMessage',
   ServiceInquiry: 'ServiceInquiry',
   Order: 'Order',
@@ -573,6 +575,29 @@ export const OfficeTranslationScalarFieldEnum = {
 export type OfficeTranslationScalarFieldEnum = (typeof OfficeTranslationScalarFieldEnum)[keyof typeof OfficeTranslationScalarFieldEnum]
 
 
+export const PageScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PageScalarFieldEnum = (typeof PageScalarFieldEnum)[keyof typeof PageScalarFieldEnum]
+
+
+export const PageTranslationScalarFieldEnum = {
+  id: 'id',
+  pageId: 'pageId',
+  locale: 'locale',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PageTranslationScalarFieldEnum = (typeof PageTranslationScalarFieldEnum)[keyof typeof PageTranslationScalarFieldEnum]
+
+
 export const ContactMessageScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -949,6 +974,20 @@ export const OfficeTranslationOrderByRelevanceFieldEnum = {
 } as const
 
 export type OfficeTranslationOrderByRelevanceFieldEnum = (typeof OfficeTranslationOrderByRelevanceFieldEnum)[keyof typeof OfficeTranslationOrderByRelevanceFieldEnum]
+
+
+export const PageOrderByRelevanceFieldEnum = {
+  slug: 'slug'
+} as const
+
+export type PageOrderByRelevanceFieldEnum = (typeof PageOrderByRelevanceFieldEnum)[keyof typeof PageOrderByRelevanceFieldEnum]
+
+
+export const PageTranslationOrderByRelevanceFieldEnum = {
+  content: 'content'
+} as const
+
+export type PageTranslationOrderByRelevanceFieldEnum = (typeof PageTranslationOrderByRelevanceFieldEnum)[keyof typeof PageTranslationOrderByRelevanceFieldEnum]
 
 
 export const ContactMessageOrderByRelevanceFieldEnum = {

@@ -188,6 +188,16 @@ export type Office = Prisma.OfficeModel
  */
 export type OfficeTranslation = Prisma.OfficeTranslationModel
 /**
+ * Model Page
+ * 
+ */
+export type Page = Prisma.PageModel
+/**
+ * Model PageTranslation
+ * 
+ */
+export type PageTranslation = Prisma.PageTranslationModel
+/**
  * Model ContactMessage
  * 
  */

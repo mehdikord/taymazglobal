@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { AboutGeography } from "@/components/about/about-geography";
-import { AboutStory } from "@/components/about/about-story";
 import { AboutTeam } from "@/components/about/about-team";
 import { AboutTimeline } from "@/components/about/about-timeline";
 import { AboutValues } from "@/components/about/about-values";
@@ -12,6 +11,7 @@ import { ABOUT_TIMELINE } from "@/data/home";
 import type { AppLocale } from "@/i18n/routing";
 import { getLocalizedText } from "@/lib/i18n/get-localized-text";
 import { getOffices } from "@/lib/repositories/offices";
+import { getPageContent } from "@/lib/repositories/pages";
 import { getTeamMembers } from "@/lib/repositories/team";
 
 type AboutPageProps = { params: Promise<{ locale: AppLocale }> };
@@ -27,7 +27,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
   setRequestLocale(locale);
   const about = await getTranslations({ locale, namespace: "About" });
   const home = await getTranslations({ locale, namespace: "Home" });
-  const [offices, members] = await Promise.all([getOffices(), getTeamMembers()]);
+  const [offices, members, storyContent] = await Promise.all([
+    getOffices(),
+    getTeamMembers(),
+    getPageContent("about", locale),
+  ]);
 
   const milestones = [
     ...ABOUT_TIMELINE.map((item) => ({
@@ -48,7 +52,19 @@ export default async function AboutPage({ params }: AboutPageProps) {
         breadcrumbLabel={about("breadcrumbLabel")}
       />
 
-      <AboutStory locale={locale} officesCount={offices.length} />
+      {storyContent ? (
+        <section
+          aria-label={about("storyTitle")}
+          className="relative overflow-hidden bg-white py-20 sm:py-28"
+        >
+          <div className="container-shell">
+            <article
+              className="page-content"
+              dangerouslySetInnerHTML={{ __html: storyContent }}
+            />
+          </div>
+        </section>
+      ) : null}
 
       <AboutTeam locale={locale} members={members} />
 

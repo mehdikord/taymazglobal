@@ -77,6 +77,7 @@ export async function getCurrentAdminProfile() {
       phone: true,
       email: true,
       isActive: true,
+      createdAt: true,
     },
   });
 }

@@ -1,8 +1,8 @@
 import { ArrowLeft, ArrowRight, Crown, FileCheck2, Settings2, TrendingUp, Truck, type LucideIcon } from "lucide-react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { formatNumber } from "@/components/about/about-format";
+import { AboutMemberAvatar } from "@/components/about/about-member-avatar";
 import { LinkedinIcon } from "@/components/icons/linkedin-icon";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -16,16 +16,6 @@ const DEPARTMENT_ICON: Record<TeamDepartment, LucideIcon> = {
   sales: TrendingUp,
   logistics: Truck,
 };
-
-function getInitials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("‌")
-    .toUpperCase();
-}
 
 type AboutTeamProps = { locale: AppLocale; members: TeamMember[] };
 
@@ -71,13 +61,7 @@ export async function AboutTeam({ locale, members }: AboutTeamProps) {
             const Icon = DEPARTMENT_ICON[member.department];
             return (
               <li key={member.id} className="about-member group" data-department={member.department}>
-                <span className="about-member-avatar">
-                  {member.imageUrl ? (
-                    <Image src={member.imageUrl} alt={name} fill sizes="136px" className="object-cover" />
-                  ) : (
-                    <span aria-hidden="true">{getInitials(name)}</span>
-                  )}
-                </span>
+                <AboutMemberAvatar imageUrl={member.imageUrl} alt={name} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-lg font-extrabold">{name}</span>
                   <span className="mt-1 block truncate text-sm text-white/65">{getLocalizedText(member.role, locale)}</span>

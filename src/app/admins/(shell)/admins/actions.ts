@@ -92,6 +92,50 @@ export async function toggleAdminActive(id: string, isActive: boolean) {
   }
 }
 
+export type OwnProfileValues = {
+  name: string;
+  phone: string;
+  email: string;
+};
+
+export async function updateOwnProfile(values: OwnProfileValues) {
+  const admin = await getCurrentAdmin();
+  if (!admin) return { ok: false as const, error: "ابتدا وارد شوید." };
+
+  const name = values.name.trim();
+  if (name.length < 2) {
+    return { ok: false as const, error: "نام و نام خانوادگی را کامل وارد کنید." };
+  }
+
+  const phone = normalizePhone(values.phone).trim();
+  if (!/^\d{6,}$/.test(phone)) {
+    return { ok: false as const, error: "شماره موبایل معتبر نیست." };
+  }
+
+  const email = values.email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false as const, error: "ایمیل معتبر نیست." };
+  }
+
+  try {
+    await prisma.admin.update({
+      where: { id: BigInt(admin.id) },
+      data: { name, phone, email },
+    });
+    revalidatePath("/admins", "layout");
+    return { ok: true as const };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (message.includes("Unique") || message.includes("Duplicate")) {
+      return {
+        ok: false as const,
+        error: "این شماره موبایل یا ایمیل قبلاً برای حساب دیگری ثبت شده است.",
+      };
+    }
+    return { ok: false as const, error: "خطا در ذخیره اطلاعات حساب." };
+  }
+}
+
 export async function changeOwnPassword(currentPassword: string, newPassword: string) {
   const admin = await getCurrentAdmin();
   if (!admin) return { ok: false as const, error: "ابتدا وارد شوید." };
